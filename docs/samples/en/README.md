@@ -2,7 +2,7 @@ English | [简体中文](../zh-CN/README.md) | [日本語](../../../skills/expla
 
 # Samples
 
-This page lists the 24 samples and what each one shows. They are English versions of the Japanese samples in the skill: the layout is the same, and only the text is translated. The screenshots embedded in the design-before-after sample are still in Japanese.
+This page lists the 25 samples and what each one shows. They are English versions of the Japanese samples in the skill: the layout is the same, and only the text is translated. The screenshots embedded in the design-before-after sample are still in Japanese.
 
 The skill itself ships only the Japanese samples and their [Japanese list](../../../skills/explanatory-diagrams/samples/README.md). The agent reaches that list from [SKILL.md](../../../skills/explanatory-diagrams/SKILL.md) and borrows ways of showing things from the samples. The samples are examples of what can be expressed, not templates to fill in. This page is not part of the skill.
 
@@ -171,6 +171,12 @@ Example: logic decided by what happens after how many minutes, such as deadlines
 Example: show what a PR checks, one row per user, action, and condition. Group the rows by what they check, such as who can use the feature, which values are accepted, and the effect on other screens. Give each row an expected result and how it is checked, and use chips to tell automated tests (with their layer) from checks a person does in an environment. For rows a person checks, add the steps in small text under the expected result. This sample gives the chips for manual checks an orange border.
 
 ![Table of test items for the cancel-order API, grouped into who can cancel, which orders can be canceled, refund and stock, and effect on other screens](test-items.drawio.svg)
+
+### Test items across layers
+
+Example: in a change split into one PR per layer (DB, functions, API), show which behaviors this PR's tests check, and which of them a lower PR also checks. Make rows behaviors and columns layers, and write in each cell how that layer checks it (the number of tests and the expected result). Put "―" in cells the layer does not check. Rows whose lower-PR columns are all "―" are the behaviors this PR checks for the first time. "Test items" gives one row per test; this one gives one row per behavior and lines up how each layer checks it. With only one layer there is only one column, so "Test items" fits better. This sample gives the header of this PR's column a thick border, and writes in each lower-PR cell the row ID from that PR's table. Successful results have a blue border, rejections an orange fill, results where nothing happens stay white, and "―" cells are gray. A behavior whose result kind differs by layer, such as another buyer's order (C-02), stays on one row.
+
+![Table of test items for the cancel-order API, with behaviors as rows and the DB permission, order function, and API layers as columns](test-items-by-layer.drawio.svg)
 
 ## Adding a sample
 
