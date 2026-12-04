@@ -1,69 +1,69 @@
-# skill の eval
+# スキルの評価（eval）
 
-skill に同じ依頼を渡し、モデルごとに返ってくる成果物を並べて比べるための仕組みである。依頼文、入力ファイル、skill の中身、読み込ませる指示を固定し、モデルと effort だけを変える。
+スキルに同じ依頼を渡し、モデルごとの出力を並べて比較する仕組みである。依頼文・入力ファイル・スキル本体・システム指示を固定し、モデルと effort だけを変えて実行する。
 
-いまは `explanatory-diagrams`（図解の skill）のケースだけがある。skill の本体は [skills/explanatory-diagrams/](../../skills/explanatory-diagrams/) にあり、`explanatory-diagrams/suite.json` の `skill` がこの場所を指す。モデルごとの出力は [explanatory-diagrams/README.md](explanatory-diagrams/README.md) に並べている。
+現在は `explanatory-diagrams`（図解スキル）のケースを収録している。スキル本体は [skills/explanatory-diagrams/](../../skills/explanatory-diagrams/) にあり、`explanatory-diagrams/suite.json` の `skill` がそのパスを参照する。モデルごとの出力は [explanatory-diagrams/README.md](explanatory-diagrams/README.md) にまとめている。
 
-## 固定するもの
+## 固定する条件
 
-| 固定するもの | 置き場所・方法 |
+| 対象 | 配置場所・方法 |
 |---|---|
-| 依頼文 | `cases/<case>/prompt.md` の本文。ふだん打つ短い依頼にし、出力の置き場所だけを指定する |
-| 依頼の前提になる資料 | `cases/<case>/input/`。説明する対象のメモや、添付する画像。`setup.sh` が作業場所に置く |
-| skill の中身 | 実行の最初に `results/<日時>/_skill/` へ写し、すべての実行でその写しを使う。commit と sha256 を記録する |
-| 読み込ませる指示 | この skill と、環境の注意書き（下記）だけ。自分の CLAUDE.md、AGENTS.md、メモリ、ほかの skill、MCP は読ませない |
-| 実行環境 | Claude も Codex も OS のサンドボックスの中で動かし、draw.io の書き出しだけを外で動かす |
+| 依頼文 | `cases/<case>/prompt.md` の本文。普段どおりの短い指示とし、出力先ディレクトリだけを指定する |
+| 前提資料 | `cases/<case>/input/`。説明対象のメモや添付画像。`setup.sh` が作業ディレクトリへ配置する |
+| スキル本体 | 実行開始時に `results/<日時>/_skill/` へコピーし、全実行で同じスナップショットを使う。commit と sha256 を記録する |
+| 読み込む指示 | このスキルと環境上の注意書き（後述）のみ。ユーザー側の `CLAUDE.md`・`AGENTS.md`・メモリ・他スキル・MCP は読み込まない |
+| 実行環境 | OS のサンドボックス内で実行し、draw.io の書き出しコマンドだけをサンドボックス外で動かす |
 
-モデルの出力は毎回ぶれるので、入力を固定しても同じ図にはならない。ばらつきを見るときは `--runs 2` 以上で実行する。
+モデルの出力にはばらつきがあるため、同じ入力でも毎回まったく同じ図にはならない。再現性やばらつきを見る場合は `--runs 2` 以上を指定する。
 
-### 隔離の方法
+### 隔離の仕組み
 
-- **Claude**：`CLAUDE_CODE_DISABLE_CLAUDE_MDS`、`CLAUDE_CODE_DISABLE_AUTO_MEMORY`、`CLAUDE_CODE_DISABLE_BUNDLED_SKILLS` を `1` にし、`--setting-sources project` でユーザー設定と skill を外す。skill は plugin の形に包んで `--plugin-dir` で渡す。Bash はサンドボックスの中で動かし、`excludedCommands` で draw.io だけを外に出す。書き込める場所は Codex にそろえ、作業場所・`$TMPDIR`・`/tmp` にする。
-- **Codex**：実行ごとに一時的な `HOME` と `CODEX_HOME` を作る。`auth.json` は写さずにリンクだけを置き、実行後にディレクトリごと消す。`skills.bundled.enabled=false` と `--disable apps --disable plugins` で、この skill 以外を外す。使えるツールを Claude（シェル・ファイル編集・画像を見る）にそろえるため、`web_search="disabled"` と `--disable image_generation` で Web と画像生成を外す。`--sandbox workspace-write` で動かし、`rules/drawio.rules` で `draw.io -x` だけをサンドボックスの外で動かす。
-- **環境の注意書き**：draw.io がサンドボックスの外で動くのは、ほかのコマンドとつなげずに単独で実行したときだけ。つなげるとサンドボックスの中で異常終了する。ふだんの環境にはない制約なので、同じ文を Claude には `--append-system-prompt`、Codex には一時的な `CODEX_HOME/AGENTS.md` で伝える。文は `run_skill_eval.py` の `ENV_NOTE` にあり、結果のページにも載る。
+- **Claude**：`CLAUDE_CODE_DISABLE_CLAUDE_MDS`・`CLAUDE_CODE_DISABLE_AUTO_MEMORY`・`CLAUDE_CODE_DISABLE_BUNDLED_SKILLS` を `1` に設定し、`--setting-sources project` でユーザー設定と他スキルを除外する。スキルはプラグイン形式にまとめて `--plugin-dir` で渡す。Bash はサンドボックス内で動かし、`excludedCommands` で draw.io のみ除外する。書き込み先は Codex にそろえ、作業ディレクトリ・`$TMPDIR`・`/tmp` に限る。
+- **Codex**：実行ごとに一時的な `HOME` と `CODEX_HOME` を作成する。`auth.json` はコピーせずシンボリックリンクのみを張り、終了後に一時ディレクトリごと削除する。`skills.bundled.enabled=false` と `--disable apps --disable plugins` で他スキルを除外し、ツール構成を Claude（シェル・ファイル編集・画像閲覧）にそろえるため `web_search="disabled"` と `--disable image_generation` を指定する。`--sandbox workspace-write` で実行し、`rules/drawio.rules` で `draw.io -x` のみサンドボックス外での実行を許可する。
+- **環境上の注意書き**：draw.io がサンドボックス外で動くのは、他のコマンドと連結せず単独で実行した場合に限る（連結するとサンドボックス内で異常終了する）。評価環境特有の制約であるため、同じ文面を Claude には `--append-system-prompt`、Codex には一時的な `CODEX_HOME/AGENTS.md` として渡す。文面は `run_skill_eval.py` の `ENV_NOTE` に定義し、結果ページにも記載する。
 
 ## 使い方
 
-リポジトリのルートで実行する。
+リポジトリのルートディレクトリで実行する。
 
 ```bash
 python3 tests/skill-evals/run_skill_eval.py run explanatory-diagrams
 ```
 
-- `--model opus-5.5 gpt-6-sol` のように、`suite.json` の `models[].id` で絞れる。
-- `--case 'design-*'` でケースを絞れる。
-- `--jobs` は同時に動かす数（既定 3）。Claude の実行はどれも同じ利用上限を使う。
-- 結果は `explanatory-diagrams/results/<日時>/` に出る。そこの `README.md` に、依頼文と入力、関連するサンプル、モデルごとの出力の図・時間・費用・skill を読んだかが、公開ページと同じ書き方で並ぶ。
-- 結果のページだけを作り直すときは `run_skill_eval.py report <結果のディレクトリ>`。
+- `--model opus-5.5 gpt-6-sol` のように、`suite.json` の `models[].id` で対象モデルを絞れる。
+- `--case 'design-*'` で対象ケースを絞れる。
+- `--jobs` は並列実行数（既定 3）。Claude 系モデルは共通の利用上限を消費する点に注意する。
+- 実行結果は `explanatory-diagrams/results/<日時>/` に出力される。同ディレクトリの `README.md` に、依頼文・入力・関連サンプル・各モデルの出力図・所要時間・費用目安・スキル参照の有無が公開ページと同じ形式でまとまる。
+- 結果ページのみ再生成する場合は `run_skill_eval.py report <結果ディレクトリ>` を実行する。
 
-`results/` はコミットしない。残したい結果は `publish` で `explanatory-diagrams/outputs/` に写し、[explanatory-diagrams/README.md](explanatory-diagrams/README.md) を作り直してからコミットする。写すのは各モデルが `out/` に置いたファイルと、時間・費用・最後の返答などの記録（`runs.json`）。やり取りの記録（`transcript.jsonl`）は大きいので写さない。
+`results/` は Git にコミットしない。公開したい結果だけ `publish` で `explanatory-diagrams/outputs/` へコピーし、[explanatory-diagrams/README.md](explanatory-diagrams/README.md) を再生成してからコミットする。コピー対象は各モデルが `out/` に出力したファイルと実行記録（`runs.json`）のみで、サイズが大きい `transcript.jsonl` は含めない。
 
 ```bash
 python3 tests/skill-evals/run_skill_eval.py publish tests/skill-evals/explanatory-diagrams/results/<日時>
 ```
 
-- 公開済みのほかのモデルの結果は残り、同じモデルの結果は置き換わる。Claude と Codex を別々に実行しても、1 つの README に並ぶ。
-- 依頼文・入力・skill の中身のどれかが公開済みの結果と違うときは、混ぜずに止まる。
-- 依頼文・入力・skill を直したら、全モデルを実行し直す。最初の publish の前に一度だけ `outputs/<case>/` を消す。Claude と Codex を別々に publish するときも、消すのは 1 回でよい。同じ依頼文・入力・skill で実行した結果は、止まらずに並ぶ。
-- 最後の返答に残る、実行ごとの一時ディレクトリの絶対パスは、`<workspace>` に置き換えて写す。
-- 出力を skill のフォルダに置かないのは、skill と一緒に配られるのを避けるためと、次の eval でモデルがサンプルと取り違えて写さないようにするため。
+- 公開済みの他モデルの結果は保持され、同一モデルの結果だけが上書きされる。異なるベンダーを別々に実行しても 1 つの README に統合される。
+- 依頼文・入力・スキル本体のいずれかが公開済みデータと一致しない場合は、異なる条件の結果を混ぜないようエラーで停止する。
+- 依頼文・入力・スキル本体を変更した場合は全モデルを再実行し、初回の `publish` 前に一度だけ `outputs/<case>/` を削除する。同一条件での実行結果であれば、複数回に分けて `publish` してもそのまま統合される。
+- 最終応答に含まれる一時ディレクトリの絶対パスは、`<workspace>` へ置換して保存する。
+- 出力ファイルをスキル配下に置かないのは、スキル配布物への混入と、次回評価時にモデルが過去出力をサンプルと混同して流用する事態を防ぐためである。
 
-Claude Code に組み込みの `claude plugin eval` でも、同じケースを実行できる（Claude のモデルだけ）。ケースはその形式（`prompt.md`、`case.yaml`、`graders/`）で書いてある。合格条件は、Skill ツールを使ったこと（`graders/skill-used.md`）と、`out/` に `.drawio.svg` があること（`graders/diagram-svg.md`）。
+Claude Code 組み込みの `claude plugin eval` でも同じケースを実行できる（Claude 系モデルのみ）。各ケースはその形式（`prompt.md`・`case.yaml`・`graders/`）に準拠しており、合格条件は Skill ツールの使用（`graders/skill-used.md`）と `out/` 配下への `.drawio.svg` 出力（`graders/diagram-svg.md`）である。
 
 ```bash
 python3 tests/skill-evals/run_skill_eval.py official explanatory-diagrams --model sonnet-5
 ```
 
-## ケースを足す
+## ケースを追加する
 
-1. `explanatory-diagrams/cases/<case>/` を作り、`prompt.md`（frontmatter と依頼文）、`case.yaml`、`setup.sh`、`input/`、`graders/` を置く。既存のケースを複製するのが早い。
-2. 関連するサンプルがあれば、`suite.json` の `cases.<case>.references` に skill の中のパス（`samples/<name>/<name>.drawio.svg`）を書く。結果のページと公開ページに、関連するサンプルとして載る。
-3. `setup.sh` が `input/` をそのまま写すだけでないときは、作業場所に何を置くかを `suite.json` の `cases.<case>.workspace` に書く。README の入力の欄に載る。たとえば `refactor-dependency-inversion` は、`input/before` と `input/after` から git リポジトリを組み立て、モデルには main との差分を読ませている。
-4. 入力には実在の会社・人・業務の資料を使わず、架空の題材にする。画面の画像が必要なら、`sources/mock-admin-ui/` のような架空の画面から撮る。
+1. `explanatory-diagrams/cases/<case>/` を作成し、`prompt.md`（frontmatter と依頼文）・`case.yaml`・`setup.sh`・`input/`・`graders/` を配置する（既存ケースを複製すると早い）。
+2. 関連サンプルがある場合は、`suite.json` の `cases.<case>.references` にスキル内のパス（`samples/<name>/<name>.drawio.svg`）を指定する。結果ページと公開ページに関連サンプルとして表示される。
+3. `setup.sh` が `input/` の単純コピー以外の準備を行う場合は、作業ディレクトリに何を配置するかを `suite.json` の `cases.<case>.workspace` に記載する（README の入力欄へ反映される）。たとえば `refactor-dependency-inversion` では、`input/before` と `input/after` から Git リポジトリを組み立てて `main` との差分を読ませている。
+4. 入力データに実在の企業・人物・業務資料は使わず、架空の題材を用意する。画面キャプチャが必要なら `sources/mock-admin-ui/` のような架空画面から撮影する。
 
-## 画面の画像の作り方
+## 画面キャプチャの生成方法
 
-`explanatory-diagrams/sources/mock-admin-ui/` は、AntD で作った架空の雑貨店の管理画面である。ケース `design-token-change` の入力画像と、skill のサンプル `design-before-after` はここから撮った。店、人名、住所、電話番号、注文は、すべて架空のものである。ケースの入力（`cases/*/input/`）にある人名・住所・数値・業務のルールも架空である。
+`explanatory-diagrams/sources/mock-admin-ui/` は、AntD で構築した架空の雑貨店管理画面である。ケース `design-token-change` の入力画像およびスキルのサンプル `design-before-after` はここから撮影した。店舗名・人名・住所・電話番号・注文データはいずれも架空であり、`cases/*/input/` のデータや業務ルールもすべて架空である。
 
 ```bash
 cd tests/skill-evals/explanatory-diagrams/sources/mock-admin-ui
@@ -71,10 +71,10 @@ npm install
 node shoot.js shots
 ```
 
-## 前提
+## 前提条件
 
-- 公開している記録は、macOS と draw.io デスクトップ版（`/Applications/draw.io.app`）を使って実行した。ほかの OS では試していない。
-- `official`（`claude plugin eval`）は、skill をこのリポジトリに移してから、まだ実行していない。
-- Claude Code、Codex CLI、draw.io デスクトップ版が入っていること。
-- gpt-6 系のモデルは、古い Codex CLI では動かなかった。どの版から動くかは確かめていない。公開している記録は codex-cli 0.157.1 で実行した。使った版は結果のページと、[explanatory-diagrams/README.md](explanatory-diagrams/README.md) の「実行の条件」の表に記録される。
-- 確かめた Mac では、`~/.docker` の中にシンボリックリンクがあると、Bash を許可した `claude plugin eval` が実行前に止まった。
+- 公開している結果は macOS と draw.io デスクトップ版（`/Applications/draw.io.app`）で実行したものであり、他 OS では未検証。
+- `official`（`claude plugin eval`）はスキルをこのリポジトリへ移行した後は未実行。
+- 対象モデルの CLI と draw.io デスクトップ版がインストール済みであること。
+- `gpt-6` 系モデルは古い Codex CLI では動作しない（公開記録では `codex-cli 0.157.1` を使用。実際の CLI バージョンは結果ページと [explanatory-diagrams/README.md](explanatory-diagrams/README.md) の「実行の条件」表に記録される）。
+- 検証環境の Mac では、`~/.docker` 配下にシンボリックリンクがあると Bash 許可付きの `claude plugin eval` が実行前に停止する事象を確認している。
