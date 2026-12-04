@@ -163,6 +163,26 @@ def codex_command(model: dict, prompt: str, workspace: Path, home: Path) -> tupl
     return cmd, env
 
 
+def agy_command(model: dict, prompt: str, workspace: Path, skill_snapshot: Path, drawio: str) -> tuple[list[str], dict]:
+    """Antigravity CLI（agy）用に作業ディレクトリ配下へ skill スナップショットとルールを置く。"""
+    skills_dir = workspace / ".agents" / "skills"
+    skills_dir.mkdir(parents=True, exist_ok=True)
+    copy_tree(skill_snapshot, skills_dir / skill_snapshot.name)
+    (workspace / "GEMINI.md").write_text(
+        ENV_NOTE.format(drawio=drawio) + "\n"
+        f"作業ディレクトリ配下の `.agents/skills/{skill_snapshot.name}/SKILL.md` を正として使う。"
+        "Web 検索・ブラウザ操作・画像生成ツールは使わず、作業ディレクトリ内で完結させる。\n"
+    )
+    settings = {"enableTerminalSandbox": False}
+    cmd = ["agy", "-p", prompt,
+           "--model", model["model"],
+           "--output-format", "stream-json",
+           "--dangerously-skip-permissions",
+           "--disable-slash-commands",
+           "--settings", json.dumps(settings)]
+    return cmd, {**os.environ}
+
+
 def summarize_claude(lines: list[dict], skill_name: str) -> dict:
     s = {"final_message": "", "cost_usd": None, "turns": None, "tool_calls": 0, "skill_used": False, "usage": None}
     for e in lines:
@@ -199,6 +219,28 @@ def summarize_codex(lines: list[dict], skill_name: str) -> dict:
     return s
 
 
+def summarize_agy(lines: list[dict], skill_name: str) -> dict:
+    s = {"final_message": "", "cost_usd": None, "turns": None, "tool_calls": 0, "skill_used": False,
+         "usage": None, "errors": []}
+    for e in lines:
+        if e.get("event") == "step_update":
+            su = e.get("step_update") or {}
+            if su.get("state") == "DONE" and su.get("step_type") == "tool":
+                s["tool_calls"] += 1
+                blob = json.dumps(su.get("tool_info") or {}, ensure_ascii=False)
+                if skill_name in blob and "SKILL.md" in blob:
+                    s["skill_used"] = True
+        if e.get("event") == "result":
+            res = e.get("result") or {}
+            s.update(final_message=res.get("response") or "", turns=res.get("num_turns"),
+                     usage=res.get("usage"))
+            if res.get("error"):
+                s["errors"].append(str(res["error"]))
+            elif res.get("status") not in (None, "SUCCESS"):
+                s["errors"].append(f"status={res.get('status')}")
+    return s
+
+
 def claude_plugin(tmp: Path, skill_snapshot: Path) -> Path:
     """skill を plugin の形に包む。名前は公開している plugin（PLUGIN_NAME）にそろえる。"""
     plugin = tmp / "plugin"
@@ -222,6 +264,8 @@ def run_once(job: dict) -> dict:
 
     if model["vendor"] == "claude":
         cmd, env = claude_command(model, case["prompt"], claude_plugin(tmp, job["skill_snapshot"]), job["drawio"])
+    elif model["vendor"] == "antigravity":
+        cmd, env = agy_command(model, case["prompt"], workspace, job["skill_snapshot"], job["drawio"])
     else:
         home = codex_home(tmp / "home", job["skill_snapshot"], job["drawio"])
         cmd, env = codex_command(model, case["prompt"], workspace, home)
@@ -244,9 +288,9 @@ def run_once(job: dict) -> dict:
                 proc.wait()
     elapsed = time.time() - started
 
-    # 作業場所に残ったもの（入力を除く）を結果として残す
+    # 作業場所に残ったもの（入力と skill 配置物を除く）を結果として残す
     shutil.copytree(workspace, run_dir / "workspace",
-                    ignore=lambda d, names: [n for n in names if Path(d) == workspace and n in ("input", ".claude")],
+                    ignore=lambda d, names: [n for n in names if Path(d) == workspace and n in ("input", ".claude", ".agents", "GEMINI.md")],
                     symlinks=True)
     shutil.rmtree(tmp, ignore_errors=True)
 
@@ -256,8 +300,8 @@ def run_once(job: dict) -> dict:
             events.append(json.loads(line))
         except json.JSONDecodeError:
             continue
-    summarize = summarize_claude if model["vendor"] == "claude" else summarize_codex
-    summary = summarize(events, job["skill_name"])
+    summarizers = {"claude": summarize_claude, "codex": summarize_codex, "antigravity": summarize_agy}
+    summary = summarizers[model["vendor"]](events, job["skill_name"])
     outputs = sorted(str(p.relative_to(run_dir)) for p in (run_dir / "workspace").rglob("*") if p.suffix in IMAGE_SUFFIXES)
     meta = {"case": case["name"], "model": model, "run": run_no, "command": cmd[:1] + [a if a != case["prompt"] else "<prompt>" for a in cmd[1:]],
             "exit_code": proc.returncode, "timed_out": timed_out, "seconds": round(elapsed, 1),
@@ -302,7 +346,9 @@ def cmd_run(args):
                    "input_files": [str(p.relative_to(c["dir"] / "input")) for p in tree_files(c["dir"] / "input")],
                    "references": suite.get("cases", {}).get(c["name"], {}).get("references", [])} for c in cases],
         "models": models, "runs": args.runs,
-        "tools": {"claude": tool_version(["claude", "--version"]), "codex": tool_version(["codex", "--version"]),
+        "tools": {"claude": tool_version(["claude", "--version"]),
+                  "codex": tool_version(["codex", "--version"]),
+                  "antigravity": "agy " + tool_version(["agy", "--version"]),
                   "drawio": suite["drawio"]},
         "environment_note": ENV_NOTE.format(drawio=suite["drawio"]),
         "isolation": {
@@ -313,6 +359,9 @@ def cmd_run(args):
                      "--disable apps/plugins/image_generation, web_search=disabled, "
                      "--sandbox workspace-write（draw.io -x だけ rules で外へ）, "
                      "環境の注意書きを CODEX_HOME/AGENTS.md で渡す",
+            "antigravity": "作業ディレクトリ配下の .agents/skills/ へ skill スナップショットを最優先配置し、"
+                           "GEMINI.md に環境の注意書きと Web・ブラウザ・画像生成を使わない制約を記載。"
+                           "--disable-slash-commands, enableTerminalSandbox=false, --dangerously-skip-permissions",
         },
     }
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
@@ -348,7 +397,7 @@ def scrub_paths(text: str) -> str:
 
     Markdown のリンク先を `(</abs/.../out/a.svg>)` のように山かっこで囲んだパスは、囲みごと置き換える。
     パスの前半だけを置き換えると `<<workspace>/out/a.svg>` になるため。山かっこの中はスペースを含んでよい。"""
-    workspace = r"(?:/private)?(?:/var/folders/[^\s)`\]]*?|/tmp)/work-[^/\s)`\]]+/work"
+    workspace = r"(?:file://)?(?:/private)?(?:/var/folders/[^\s)`\]]*?|/tmp)/work-[^/\s)`\]]+/work"
     text = re.sub(rf"<{workspace}([^<>\n]*)>", r"<workspace>\1", text)
     return re.sub(workspace, "<workspace>", text)
 
@@ -358,6 +407,8 @@ def token_counts(vendor: str, usage: dict | None) -> tuple[int | None, int | Non
         return None, None
     if vendor == "claude":
         total_in = sum(usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+    elif vendor == "antigravity":
+        total_in = sum(usage.get(k, 0) for k in ("input_tokens", "cache_read_tokens"))
     else:
         total_in = usage.get("input_tokens", 0)
     return total_in, usage.get("output_tokens")
@@ -461,7 +512,7 @@ def write_suite_readme(suite_dir: Path, suite: dict):
              "ケースの題材（雑貨店の EC サイトと管理画面）、人名・住所・電話番号・注文番号・数値・業務のルールは、どれもこの eval のために作った架空のものである。", "",
              "どのモデルも 1 回ずつしか実行していないので、同じモデルでも実行し直せば図は変わる。"
              "時間は複数の実行を同時に動かして測ったので、目安として見てほしい。"
-             "Codex CLI は費用を返さないので、Codex のモデルの費用は「—」にしている。"
+             "Codex CLI・Antigravity CLI は費用を返さないため、該当モデルの費用は「—」にしている。"
              "この README と `outputs/` は `python3 tests/skill-evals/run_skill_eval.py publish <結果のディレクトリ>` で作り直すので、手では編集しない。", ""]
     for case_dir in case_dirs:
         meta, _ = split_front_matter((case_dir / "prompt.md").read_text())
@@ -484,7 +535,7 @@ def write_run_readme(out: Path):
              "公開する前に見るためのページ。残す結果は `python3 tests/skill-evals/run_skill_eval.py publish "
              f"{os.path.relpath(out, REPO)}` で outputs/ に写す。", "",
              f"- skill：`{sk['path']}`、sha256 `{sk['sha256'][:12]}`、commit `{sk['commit'][:7]}`{'（未コミットの変更あり）' if sk['dirty'] else ''}",
-             f"- CLI：{manifest['tools'].get('claude')}／{manifest['tools'].get('codex')}"]
+             f"- CLI：{manifest['tools'].get('claude')}／{manifest['tools'].get('codex')}／{manifest['tools'].get('antigravity')}"]
     lines += [f"- {vendor} の隔離：{text}" for vendor, text in manifest["isolation"].items()]
     lines.append("")
     by_name = {d.name: d for d in (suite_dir / "cases").iterdir()}

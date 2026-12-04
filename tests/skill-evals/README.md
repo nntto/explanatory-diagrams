@@ -20,6 +20,7 @@
 
 - **Claude**：`CLAUDE_CODE_DISABLE_CLAUDE_MDS`・`CLAUDE_CODE_DISABLE_AUTO_MEMORY`・`CLAUDE_CODE_DISABLE_BUNDLED_SKILLS` を `1` に設定し、`--setting-sources project` でユーザー設定と他スキルを除外する。スキルはプラグイン形式にまとめて `--plugin-dir` で渡す。Bash はサンドボックス内で動かし、`excludedCommands` で draw.io のみ除外する。書き込み先は Codex にそろえ、作業ディレクトリ・`$TMPDIR`・`/tmp` に限る。
 - **Codex**：実行ごとに一時的な `HOME` と `CODEX_HOME` を作成する。`auth.json` はコピーせずシンボリックリンクのみを張り、終了後に一時ディレクトリごと削除する。`skills.bundled.enabled=false` と `--disable apps --disable plugins` で他スキルを除外し、ツール構成を Claude（シェル・ファイル編集・画像閲覧）にそろえるため `web_search="disabled"` と `--disable image_generation` を指定する。`--sandbox workspace-write` で実行し、`rules/drawio.rules` で `draw.io -x` のみサンドボックス外での実行を許可する。
+- **Antigravity（`agy`）**：作業ディレクトリ配下の `.agents/skills/` へスキルのスナップショットを最優先配置し、`GEMINI.md` に環境上の注意書きと Web 検索・ブラウザ・画像生成を使わない制約を記載する。`--disable-slash-commands`・`--dangerously-skip-permissions`・`enableTerminalSandbox=false` で非対話実行する。
 - **環境上の注意書き**：draw.io がサンドボックス外で動くのは、他のコマンドと連結せず単独で実行した場合に限る（連結するとサンドボックス内で異常終了する）。評価環境特有の制約であるため、同じ文面を Claude には `--append-system-prompt`、Codex には一時的な `CODEX_HOME/AGENTS.md` として渡す。文面は `run_skill_eval.py` の `ENV_NOTE` に定義し、結果ページにも記載する。
 
 ## 使い方

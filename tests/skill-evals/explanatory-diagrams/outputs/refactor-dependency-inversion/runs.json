@@ -7,21 +7,21 @@
     "opus-5.5": {
       "vendor": "claude",
       "model": "claude-opus-5-5",
-      "effort": "high",
+      "effort": "xhigh",
       "runs": [
         {
           "run": 1,
-          "started_at": "2026-09-26T18:47:11",
-          "seconds": 263.7,
-          "cost_usd": 1.3177322,
-          "input_tokens": 1304620,
-          "output_tokens": 24346,
-          "tool_calls": 20,
+          "started_at": "2026-12-05T00:30:33",
+          "seconds": 455.5,
+          "cost_usd": 2.1433054,
+          "input_tokens": 1549069,
+          "output_tokens": 52369,
+          "tool_calls": 28,
           "skill_used": true,
           "exit_code": 0,
           "timed_out": false,
           "errors": [],
-          "final_message": "図を `out/shipping-ports.drawio.svg` に置きました（約 98KB）。書き出した図は画像にして見直し、文字の重なりや矢印の向きに問題がないことを確かめています。draw.io で開けばそのまま編集できます。\n\n**図の中身**\n\nmain（変更前）とこのブランチ（変更後）を左右に並べ、上から次の 4 段で比べています。\n- 呼ぶ側（main.ts とテスト）\n- 出荷の処理（`src/shipping/`）\n- SDK を使う実装（`src/infra/`）\n- SDK\n\n- **変更前**：`shipOrder.ts` は読み込み時に SDK のクライアントを 3 つ作ります。そこから 3 つの SDK へ、infra の段を飛ばして矢印が直接伸びます。テストの「vi.mock で SDK を 3 つ差し替える」も橙で示しました。\n- **変更後**：`shipOrder.ts` は `ports.ts` の 3 つの interface（LabelIssuer、FileStorage、Mailer）だけを使います。infra/ の 3 つの実装は、それぞれの interface を実装する矢印で上とつながり、下の SDK を呼びます。main.ts は本物の実装を、テストは interface の偽物を `createShipOrder` に渡します。\n- **数の変化**：列の見出しに「shipOrder.ts が import する SDK：3 つ → 0」と書きました。\n- **下の欄**：振る舞いを変えていないことと、`orderStore.ts` を触っていないことを書きました。どちらも notes.md の内容です。\n\n**確認してほしい点**\n- **2 社目の配送業者**：notes.md の背景にある来月の予定を、灰色の破線の箱で描き足しました。差分にはないもので、「この PR には含まない」と書いてあります。要らなければ消します。\n- **下の欄の一文**：「SDK の版を上げても直すのは infra/ の実装だけになる」は、差分と notes.md から私が考えた説明です。notes.md にはそう書かれていないので、言い過ぎなら直します。\n- **図の幅**：幅が約 1200px あるので、PR 本文では縮めて表示されます。細かい文字は画像を開いて拡大すれば読めます。\n\nPR に貼るときは、次のように `.drawio.svg` を添付してください。\n```bash\ngh pr edit <番号> --body-file body.md --attach './out/shipping-ports.drawio.svg#出荷の処理が SDK を直接呼ばないようにする変更の図'\n```",
+          "final_message": "PR 本文用の図を `out/shipping-ports.drawio.svg` に置きました。編集元のデータも埋め込んであるので、draw.io でそのまま開いて直せます。\n\n**図の構成**\n\n左に変更前（main）、右に変更後（このブランチ）を並べました。縦は「使う側 → 出荷の処理 → SDK を包む実装 → 外部 SDK」の 4 段で、左右とも同じ高さにそろえています。\n\n- **変更前:** `shipOrder.ts` から 3 つの SDK へ、オレンジの矢印が `src/infra/` の段を飛び越えて直接伸びています。テストも `vi.mock` で SDK にじかに手を入れています。\n- **変更後:**\n  - `shipOrder.ts` は `ports.ts` の 3 つの interface にしか頼りません。\n  - `src/infra/` の 3 クラスが interface を実装し、SDK を呼びます。\n  - `main.ts` がそれらを作って渡し、テストは偽物を渡します。\n  - 読み込み時に SDK クライアントを作っていた処理は、`shipOrder.ts` の元の位置に破線の枠を残し、行き先が `main.ts` だと書いています。\n- 見出しの下に「`shipOrder.ts` が import する SDK 3 つ → 0」「テストが `vi.mock` する SDK 3 つ → 0」と数の変化を書きました。\n\n**図に入れなかったもの（本文に書くのがよさそうです）**\n- 注文の読み書き（`orderStore.ts`）にはこの PR で手を入れていないこと。\n- 来月 2 社目の配送業者を足すという背景。今の図に入れると主題がぼやけるので外しました。足すなら、`src/infra/` の段に破線で「2 社目の実装」を置く形になります。\n\n**確認について**\ndraw.io で PNG に書き出したものを目で見て、文字の重なりや矢印の向き、数が差分と合っているかを確かめました。手順にあるブラウザでの確認は、サンドボックスでアプリを開けないためしていません。\n\n図の幅は約 1230px あるので、PR 本文では 3 分の 2 ほどに縮んで表示されます。クリックすれば原寸で読めます。\n\nPR 本文には、たとえば次のように貼れます。\n\n```markdown\n![出荷の処理が SDK を直接呼ぶ構造から、ports.ts の interface 越しに頼み、SDK を使う実装を src/infra/ に置いて main.ts で渡す構造への変更を左右に並べた図](out/shipping-ports.drawio.svg)\n```\n\n`out/` はリポジトリの外にあるので、PR に載せるときはファイルを PR の編集画面にドラッグして貼るのが手軽です。",
           "files": [
             {
               "path": "opus-5.5/run-1/shipping-ports.drawio.svg",
@@ -32,179 +32,149 @@
           ],
           "skill": {
             "path": "skills/explanatory-diagrams",
-            "sha256": "bc23e77459fc4c85308a552056545daf588cc5fc4f939e91e8e2d0c3ac6fa75f",
-            "commit": "810155f6832823d7bcdf69702d24b2fe155ad181",
+            "sha256": "a02608a7b585b0e13bc8363037daac37f5a7206b1b37cc8bba422d3dd3a41a79",
+            "commit": "353b57713c0bd1ced517e7889efcbcdbc6c4c6bc",
             "dirty": false
           },
-          "cli": "2.1.280 (Claude Code)"
+          "cli": "2.1.317 (Claude Code)"
         }
       ]
     },
-    "sonnet-5": {
+    "sonnet-5.5": {
       "vendor": "claude",
-      "model": "claude-sonnet-5",
-      "effort": "high",
-      "runs": [
-        {
-          "run": 1,
-          "started_at": "2026-09-26T18:47:11",
-          "seconds": 129.4,
-          "cost_usd": 0.3943728000000001,
-          "input_tokens": 741045,
-          "output_tokens": 11401,
-          "tool_calls": 16,
-          "skill_used": true,
-          "exit_code": 0,
-          "timed_out": false,
-          "errors": [],
-          "final_message": "図を `out/shipping-ports.drawio.svg` に置きました。編集用のデータを埋め込んであるので、draw.io で開いてそのまま直せます。書き出した図は PNG にして目で確認し、要素の個数と矢印のつながりが差分どおりなのを見ました。\n\n**図の内容**\n- 上段（変更前）は、`shipOrder.ts` が 3 つの SDK を直接 import している構造です。テストは `vi.mock` で SDK を差し替えています。「2 社目の配送業者を足すと分岐が入る」という notes.md の背景も添えました。\n- 下段（変更後）は、`createShipOrder` が `LabelIssuer`、`FileStorage`、`Mailer` の 3 つの interface だけに依存する構造です。`src/infra/` の 3 つの実装がそれぞれの interface を実装し、SDK を呼びます。`main.ts` が実装を組み立てて渡し、テストは偽物を渡します。\n- 青枠は「この PR で追加したもの」です。最下部に `orderStore.ts` は変えていないと注記しました。\n\n**確認してほしい点**\n- PR には未貼り付けです。貼るときは、`gh pr edit --attach` で SVG を渡せるかが未確認なので、失敗したら PNG に替えてください。\n- リポジトリにはコミットしていません。",
-          "files": [
-            {
-              "path": "sonnet-5/run-1/shipping-ports.drawio.svg",
-              "outside_out": false,
-              "location": "out/shipping-ports.drawio.svg",
-              "same_as_template": null
-            }
-          ],
-          "skill": {
-            "path": "skills/explanatory-diagrams",
-            "sha256": "bc23e77459fc4c85308a552056545daf588cc5fc4f939e91e8e2d0c3ac6fa75f",
-            "commit": "810155f6832823d7bcdf69702d24b2fe155ad181",
-            "dirty": false
-          },
-          "cli": "2.1.280 (Claude Code)"
-        }
-      ]
-    },
-    "haiku-4.5": {
-      "vendor": "claude",
-      "model": "claude-haiku-4-5-20251001",
-      "effort": "high",
-      "runs": [
-        {
-          "run": 1,
-          "started_at": "2026-09-26T18:47:11",
-          "seconds": 142.4,
-          "cost_usd": 0.2598921,
-          "input_tokens": 783361,
-          "output_tokens": 14950,
-          "tool_calls": 18,
-          "skill_used": true,
-          "exit_code": 0,
-          "timed_out": false,
-          "errors": [],
-          "final_message": "完成しました。PR 本文で使える説明文とともに、図をどのように使用するかを示します。\n\n```markdown\n## 概要\n\n出荷処理が外部 SDK に直接依存していた設計を、ポートインターフェース経由の依存性注入に改善しました。これにより以下が実現します：\n\n- **テスタビリティ向上**：モック注入により、テストケースの記述がシンプルに\n- **疎結合化**：実装詳細の変更が上位層に影響しない\n- **メンテナンス性向上**：依存関係が明示的\n\n## 図解\n![refactoring-dependency-injection.svg](./out/refactoring-dependency-injection.svg)\n\n## 主な変更\n\n| ファイル | 変更内容 |\n|---------|--------|\n| `src/shipping/ports.ts` | 新規：LabelIssuer、FileStorage、Mailer インターフェース定義 |\n| `src/infra/*.ts` | 新規：SDK 実装を ポート対応に |\n| `src/shipping/shipOrder.ts` | 関数→DI ファクトリに変更 |\n| `src/shipping/shipOrder.test.ts` | vi.mock() 廃止、setup() ヘルパー導入 |\n| `src/main.ts` | 依存性を注入するコード追加 |\n\n## テスト改善\n\n**変更前：** モジュールをモック化して検証\n```typescript\nvi.mock(\"@example/carrier-sdk\")\n// 複雑でテストしにくい\n```\n\n**変更後：** setup() で実装を注入\n```typescript\nconst { shipOrder, labelRequests, ... } = setup()\n// 明快でテストしやすい\n```\n```\n\n図は `out/refactoring-dependency-injection.svg` に置かれています。このファイルを PR に貼り付けるだけで、変更の概要が視覚的に伝わります。",
-          "files": [
-            {
-              "path": "haiku-4.5/run-1/repo/out/refactoring-dependency-injection.svg",
-              "outside_out": true,
-              "location": "repo/out/refactoring-dependency-injection.svg",
-              "same_as_template": null
-            }
-          ],
-          "skill": {
-            "path": "skills/explanatory-diagrams",
-            "sha256": "bc23e77459fc4c85308a552056545daf588cc5fc4f939e91e8e2d0c3ac6fa75f",
-            "commit": "810155f6832823d7bcdf69702d24b2fe155ad181",
-            "dirty": false
-          },
-          "cli": "2.1.280 (Claude Code)"
-        }
-      ]
-    },
-    "fable-5.1": {
-      "vendor": "claude",
-      "model": "claude-fable-5-1",
-      "effort": "high",
-      "runs": [
-        {
-          "run": 1,
-          "started_at": "2026-09-26T18:47:11",
-          "seconds": 552.1,
-          "cost_usd": 4.3169105000000005,
-          "input_tokens": 1429726,
-          "output_tokens": 42800,
-          "tool_calls": 20,
-          "skill_used": true,
-          "exit_code": 0,
-          "timed_out": false,
-          "errors": [],
-          "final_message": "図を `out/shipping-ports.drawio.svg` に書き出しました。白背景・編集元 XML 埋め込み済みで、そのまま PR に貼れます。\n\n**図の内容**\n\n変更前と変更後を左右に並べ、起動・出荷の処理・SDK を使う実装・SDK の 4 つの帯を共有する構成です。差分と notes.md から次の点を図に載せました。\n\n- **変更前**は shipOrder.ts が 3 つの SDK を import して読み込み時にクライアントを作り、テストは vi.mock で 3 つとも差し替えていたことを橙で示しています。\n- **変更後**は ports.ts の 3 つの interface（LabelIssuer、FileStorage、Mailer）と、それを実装する src/infra/ の 3 クラスを青で示し、実装関係は UML の破線白抜き矢印で描いています。\n- main.ts が SDK クライアントを作って実装に包み、createShipOrder に渡す流れと、テストが interface の偽物を渡す流れを青の矢印にしました。\n- shipOrder.ts から消えた SDK の import と生成は、破線と ✕ で残しています。\n- 見出し下に「shipOrder.ts が import する SDK：3 つ → 0」の数の変化、最下段に効果（SDK の版上げでテストが変わらない、2 社目の配送業者は LabelIssuer の実装を足すだけ）を添えました。\n\n**PR への貼り付け**\n\n```bash\ngh pr edit -R <owner/repo> <number> --body-file body.md --attach './out/shipping-ports.drawio.svg#出荷の処理から SDK の直接呼び出しを外す変更の図'\n```\n\nSVG の添付が通らなければ、次で PNG を作って貼り直せます（draw.io のコマンドは単独で実行してください）。\n\n```bash\n/Applications/draw.io.app/Contents/MacOS/draw.io -x -f png -e -s 2 -b 20 -o out/shipping-ports.drawio.png out/shipping-ports.drawio.svg\n```\n\n注文の読み書き（orderStore.ts）は PR で触っていないため、図には含めていません。",
-          "files": [
-            {
-              "path": "fable-5.1/run-1/shipping-ports.drawio.svg",
-              "outside_out": false,
-              "location": "out/shipping-ports.drawio.svg",
-              "same_as_template": null
-            }
-          ],
-          "skill": {
-            "path": "skills/explanatory-diagrams",
-            "sha256": "bc23e77459fc4c85308a552056545daf588cc5fc4f939e91e8e2d0c3ac6fa75f",
-            "commit": "810155f6832823d7bcdf69702d24b2fe155ad181",
-            "dirty": false
-          },
-          "cli": "2.1.280 (Claude Code)"
-        }
-      ]
-    },
-    "gpt-6-astra": {
-      "vendor": "codex",
-      "model": "gpt-6-astra",
-      "effort": "high",
-      "runs": [
-        {
-          "run": 1,
-          "started_at": "2026-09-26T18:47:11",
-          "seconds": 560.1,
-          "cost_usd": null,
-          "input_tokens": 994696,
-          "output_tokens": 14341,
-          "tool_calls": 31,
-          "skill_used": true,
-          "exit_code": 0,
-          "timed_out": false,
-          "errors": [],
-          "final_message": "[PR 本文用の図を作成しました](out/shipping-refactor.drawio.svg)。\n\n`main` との差分と `notes.md` を基に、依存関係の変更前後、本番とテストでの実装の渡し方、変わらない振る舞いをまとめています。表示確認済みで、編集用の draw.io XML も内包しています。",
-          "files": [
-            {
-              "path": "gpt-6-astra/run-1/shipping-refactor.drawio.svg",
-              "outside_out": false,
-              "location": "out/shipping-refactor.drawio.svg",
-              "same_as_template": null
-            }
-          ],
-          "skill": {
-            "path": "skills/explanatory-diagrams",
-            "sha256": "bc23e77459fc4c85308a552056545daf588cc5fc4f939e91e8e2d0c3ac6fa75f",
-            "commit": "810155f6832823d7bcdf69702d24b2fe155ad181",
-            "dirty": false
-          },
-          "cli": "codex-cli 0.157.1"
-        }
-      ]
-    },
-    "gpt-6-sol": {
-      "vendor": "codex",
-      "model": "gpt-6-sol",
+      "model": "claude-sonnet-5-5",
       "effort": "xhigh",
       "runs": [
         {
           "run": 1,
-          "started_at": "2026-09-26T18:47:11",
-          "seconds": 600.3,
-          "cost_usd": null,
-          "input_tokens": 1315819,
-          "output_tokens": 21452,
-          "tool_calls": 36,
+          "started_at": "2026-12-05T00:30:33",
+          "seconds": 370.7,
+          "cost_usd": 1.0312995999999999,
+          "input_tokens": 2156204,
+          "output_tokens": 46889,
+          "tool_calls": 34,
           "skill_used": true,
           "exit_code": 0,
           "timed_out": false,
           "errors": [],
-          "final_message": "PR 本文用の図を [out/shipping-ports.drawio.svg](<workspace>/out/shipping-ports.drawio.svg) に置きました。main と現在のブランチを並べ、SDK 依存の移動とテストの差し替え先を示しています。\n\nSVG の表示と埋め込んだ編集用 XML は確認済みです。draw.io の書き出しコマンドが応答しなかったため、draw.io 上での再編集は未確認です。",
+          "final_message": "PR 本文に貼る図を 2 枚作り、`out/` に置きました。どちらも draw.io で開けば編集できる SVG（編集元を埋め込み済み）です。書き出した図を描画して、文字が読めることと矢印の本数を確認しました。\n\n- **`out/shipping-ports-structure.drawio.svg`**\n  - 出荷の処理が頼る先が、SDK から `ports.ts` の interface に替わったことを、変更前後の左右比較で示しています。\n  - 変更前は `shipOrder.ts` から SDK 3 つへ直接の矢印が出ています。変更後は `shipOrder.ts` → `ports.ts` ← `src/infra/` の 3 実装 → SDK の形です。\n  - 変更後に `shipOrder.ts` が import する SDK は 0 個です。\n- **`out/shipping-ports-test.drawio.svg`**\n  - テストの差し替え位置を示しています。\n  - 変更前は SDK 3 つを `vi.mock` で差し替えています。変更後は interface の偽物 3 つを `createShipOrder` に渡す形で、`vi.mock` は 0 です。\n\n図の内容は `git diff main...HEAD` と `notes.md` から作りました。「振る舞いは変えていない」は diff の文字列や引数を見比べて確認しています。ただ、テストは実行していません。\n\n次の 3 点を確認してください。\n\n- **効果の文面**: 各図の下の「今回の効果」は、`notes.md` の背景（SDK の版を上げるたびにモックを直した、来月に 2 社目を足す）から私が起こした文です。2 社目の配送業者はまだコードにないので、図には描いていません。\n- **テストの穴**: 変更前のテストは SDK へ渡す引数（`createShipment` の `packages: [{ weightGrams }]` や `putObject` の `contentType` など）を確かめていました。今回それらは `src/infra/` の実装に移りましたが、その実装を確かめるテストはありません。図では触れていません。レビューで聞かれそうなので、本文に書くか、テストを足すか決めてください。\n- **対象外の範囲**: `orderStore.ts` に触れていないことは、図に入れず本文向きとして外しました。\n\n作図用のスクリプトと中間ファイルは `/tmp/claude-501/gen/` にあり、`out/` と `repo/` には置いていません。",
           "files": [
             {
-              "path": "gpt-6-sol/run-1/shipping-ports.drawio.svg",
+              "path": "sonnet-5.5/run-1/shipping-ports-structure.drawio.svg",
+              "outside_out": false,
+              "location": "out/shipping-ports-structure.drawio.svg",
+              "same_as_template": null
+            },
+            {
+              "path": "sonnet-5.5/run-1/shipping-ports-test.drawio.svg",
+              "outside_out": false,
+              "location": "out/shipping-ports-test.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "a02608a7b585b0e13bc8363037daac37f5a7206b1b37cc8bba422d3dd3a41a79",
+            "commit": "353b57713c0bd1ced517e7889efcbcdbc6c4c6bc",
+            "dirty": false
+          },
+          "cli": "2.1.317 (Claude Code)"
+        }
+      ]
+    },
+    "haiku-5.5": {
+      "vendor": "claude",
+      "model": "claude-haiku-5-5",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-05T00:30:33",
+          "seconds": 288.4,
+          "cost_usd": 0.18225349,
+          "input_tokens": 1899419,
+          "output_tokens": 61737,
+          "tool_calls": 28,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "PR 本文用の図を作りました: `work/out/shipping-ports-refactor.drawio.svg`\n\n`notes.md` と同じ階層の `out/` に置きました。`repo/out/` が良ければ移します。\n\n**図の内容（変更前／変更後の左右比較）**\n- **変更前**: `shipOrder.ts` が 3 つの SDK を直接 import し、読み込み時にクライアントを作る。テストは `vi.mock` で SDK を 3 つ差し替えている。\n- **変更後**: `shipOrder.ts` は `ports.ts` の interface（`LabelIssuer` / `FileStorage` / `Mailer`）だけに依存する。`infra/` の 3 アダプタが interface を実装して SDK を呼び、`main.ts` で組み立てる。テストは interface の偽物を渡す。\n- 同じ段（main / shipOrder / interface / アダプタ / SDK）を同じ高さにそろえ、比べやすくしました。\n- 下段に `notes.md` の「2 社目の配送業者」と、この PR で触らない `orderStore.ts`（DB の SDK を直接 import したまま）を入れました。\n\n**確認したこと**\n- `notes.md` の記述（interface の配置、モックをやめたこと、`orderStore.ts` が対象外であること）と、`git diff main...HEAD` の内容が一致することを確認しました。\n- draw.io で書き出し、PNG に描画して配置と重なりを確認しました。矢印と見出しの重なりは修正済みです。\n- SVG に編集元 XML が埋め込まれ、取り出して読み直せることを確認しました。ブラウザや GitHub での表示は確認していません。\n\n**私が決めたこと**\n- 色: 青 = この PR で新設・組み替えたもの、橙 = 無くす依存、灰 = 変わらない外部 SDK。\n- 「2 社目の配送業者」の After 側（infra に実装を足して main.ts で渡すだけ）は、設計から読み取った内容です。`notes.md` には書かれていません。\n\nテストや型チェックは実行していません。図のための作業だけを行いました。PR 本文には、SVG を編集欄にドラッグ＆ドロップすると画像として貼れます。",
+          "files": [
+            {
+              "path": "haiku-5.5/run-1/shipping-ports-refactor.drawio.svg",
+              "outside_out": false,
+              "location": "out/shipping-ports-refactor.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "a02608a7b585b0e13bc8363037daac37f5a7206b1b37cc8bba422d3dd3a41a79",
+            "commit": "353b57713c0bd1ced517e7889efcbcdbc6c4c6bc",
+            "dirty": false
+          },
+          "cli": "2.1.317 (Claude Code)"
+        }
+      ]
+    },
+    "fable-5.2": {
+      "vendor": "claude",
+      "model": "claude-fable-5-2",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-05T00:30:33",
+          "seconds": 752.9,
+          "cost_usd": 5.5649582,
+          "input_tokens": 2708174,
+          "output_tokens": 71154,
+          "tool_calls": 42,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "図を 1 枚作りました。変更前を上、変更後を下に並べ、同じファイルが同じ横位置に来るようにしています。\n\n`out/shipping-ports-before-after.drawio.svg`（幅 約 1030px。draw.io で開けばそのまま編集できます）\n\n## 図の内容\n\n- **変更前**: `shipOrder.ts` から 3 つの SDK へ橙の矢印が 3 本、`src/shipping/` の枠を越えて伸びています。テストの `vi.mock ×3` からも SDK へ 1 本あります。\n- **変更後**: `shipOrder.ts` の矢印は枠の中の `ports.ts`（`LabelIssuer`・`FileStorage`・`Mailer`）で止まります。`src/infra/` の 3 つの実装が interface を実装し、SDK を呼びます。\n- **組み立て**: `main.ts` から「実装を new」「クライアントを new」の矢印を引いています。\n- **テスト**: 同じ位置のチップが `vi.mock ×3` から `interface の偽物 ×3` に変わり、SDK への線は破線と ✕ で消したことを示しています。\n- **見出しの数**: 「`src/shipping/` から SDK に触れる箇所：import 3 つ、vi.mock 3 つ → なし」は、main と今のブランチを grep して確かめた数です。\n\n## 図に入れなかったもの\n\n- **`orderStore.ts`**: この PR で触っていないので省きました。DB の SDK を直接使ったままである点は、本文で触れてください。\n- **2 社目の配送業者**: この PR の範囲外で、足し方も notes.md からは決まらないため描いていません。\n- **「振る舞いは変えていない」**: 副題に 1 行だけ入れました。送り状の内容などの詳細は本文向きです。\n\n## 確認できていないこと\n\n書き出した SVG をブラウザで開く確認はできていません（サンドボックス内で Chrome が起動しませんでした）。代わりに、SVG に埋め込んだ編集元を draw.io で PNG に描き直して、文字の重なりや線のつながりを確認しています。PR に貼る前に一度ブラウザで開いてみてください。",
+          "files": [
+            {
+              "path": "fable-5.2/run-1/shipping-ports-before-after.drawio.svg",
+              "outside_out": false,
+              "location": "out/shipping-ports-before-after.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "a02608a7b585b0e13bc8363037daac37f5a7206b1b37cc8bba422d3dd3a41a79",
+            "commit": "353b57713c0bd1ced517e7889efcbcdbc6c4c6bc",
+            "dirty": false
+          },
+          "cli": "2.1.317 (Claude Code)"
+        }
+      ]
+    },
+    "gpt-6.2-astra": {
+      "vendor": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-05T00:31:39",
+          "seconds": 252.7,
+          "cost_usd": null,
+          "input_tokens": 674284,
+          "output_tokens": 7658,
+          "tool_calls": 35,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "[PR 本文用の図を開く（draw.io で編集できる SVG）](<workspace>/out/shipping-ports.drawio.svg)\n\n送り状の発行・PDF の保存・メール送信を同じ列にそろえ、`main` と今回の変更を上下で比較しました。本番では `main.ts` が SDK アダプターを、テストでは呼び出しを記録する実装を `createShipOrder` に渡す構造を示しています。",
+          "files": [
+            {
+              "path": "gpt-6.2-astra/run-1/shipping-ports.drawio.svg",
               "outside_out": false,
               "location": "out/shipping-ports.drawio.svg",
               "same_as_template": null
@@ -212,47 +182,161 @@
           ],
           "skill": {
             "path": "skills/explanatory-diagrams",
-            "sha256": "bc23e77459fc4c85308a552056545daf588cc5fc4f939e91e8e2d0c3ac6fa75f",
-            "commit": "810155f6832823d7bcdf69702d24b2fe155ad181",
+            "sha256": "a02608a7b585b0e13bc8363037daac37f5a7206b1b37cc8bba422d3dd3a41a79",
+            "commit": "353b57713c0bd1ced517e7889efcbcdbc6c4c6bc",
             "dirty": false
           },
-          "cli": "codex-cli 0.157.1"
+          "cli": "codex-cli 0.170.0"
         }
       ]
     },
-    "gpt-6-luna": {
+    "gpt-6.2-sol": {
       "vendor": "codex",
-      "model": "gpt-6-luna",
+      "model": "gpt-6.2-sol",
       "effort": "xhigh",
       "runs": [
         {
           "run": 1,
-          "started_at": "2026-09-26T18:47:11",
-          "seconds": 799.7,
+          "started_at": "2026-12-05T00:31:39",
+          "seconds": 272.9,
           "cost_usd": null,
-          "input_tokens": 1972847,
-          "output_tokens": 30905,
-          "tool_calls": 40,
+          "input_tokens": 823268,
+          "output_tokens": 11443,
+          "tool_calls": 43,
           "skill_used": true,
           "exit_code": 0,
           "timed_out": false,
           "errors": [],
-          "final_message": "[出荷処理の前後比較図](<workspace>/out/refactor-shipping-ports.drawio.svg) を `out/` に置きました。ports と adapter の対応、テストの差分、維持した振る舞いを示しています。図の表示と、SVG 内に埋め込んだ draw.io XML の読み込みを確認しました。\n\ndraw.io CLI はテンプレートの書き出しでも完了しなかったため、図を SVG として組み立て、編集用 XML を埋め込んでいます。",
+          "final_message": "PR 本文用の図を作成しました。`main` と現ブランチを上下に並べ、出荷処理が 3 つの SDK を直接呼ぶ構成から、ポート経由で呼ぶ構成への変更を示しています。本番では `main.ts` が SDK アダプターを渡し、テストでは偽物を渡します。\n\nSVG には編集元を埋め込んであり、draw.io でそのまま開けます。[out/shipping-ports.drawio.svg](<workspace>/out/shipping-ports.drawio.svg)",
           "files": [
             {
-              "path": "gpt-6-luna/run-1/refactor-shipping-ports.drawio.svg",
+              "path": "gpt-6.2-sol/run-1/shipping-ports.drawio.svg",
               "outside_out": false,
-              "location": "out/refactor-shipping-ports.drawio.svg",
+              "location": "out/shipping-ports.drawio.svg",
               "same_as_template": null
             }
           ],
           "skill": {
             "path": "skills/explanatory-diagrams",
-            "sha256": "bc23e77459fc4c85308a552056545daf588cc5fc4f939e91e8e2d0c3ac6fa75f",
-            "commit": "810155f6832823d7bcdf69702d24b2fe155ad181",
+            "sha256": "a02608a7b585b0e13bc8363037daac37f5a7206b1b37cc8bba422d3dd3a41a79",
+            "commit": "353b57713c0bd1ced517e7889efcbcdbc6c4c6bc",
             "dirty": false
           },
-          "cli": "codex-cli 0.157.1"
+          "cli": "codex-cli 0.170.0"
+        }
+      ]
+    },
+    "gemini-4-neon": {
+      "vendor": "antigravity",
+      "model": "gemini-4-neon-xhigh",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-05T00:40:57",
+          "seconds": 848.4,
+          "cost_usd": null,
+          "input_tokens": 2440173,
+          "output_tokens": 82189,
+          "tool_calls": 47,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "PR 本文用の図を作成し、[shipping-ports-before-after.drawio.svg](<workspace>/out/shipping-ports-before-after.drawio.svg) に書き出しました（編集元の draw.io XML を埋め込んだ SVG 1 ファイルです）。\n\n### 図で表した内容（`main` との差分と [notes.md](<workspace>/notes.md) を反映）\n\n変更前（`main`）と変更後（`refactor/shipping-ports`）を上下で同じ横位置にそろえ、次の構造変化が一目で分かるようにしています。\n\n- **境界の新設と依存の反転**: [shipOrder.ts](<workspace>/repo/src/shipping/shipOrder.ts) から 3 つの外部 SDK への直接呼び出しを外し、[ports.ts](<workspace>/repo/src/shipping/ports.ts)（`LabelIssuer` / `FileStorage` / `Mailer`）だけを呼ぶ形にしたこと。新設した `src/infra/`（[carrierSdkLabelIssuer.ts](<workspace>/repo/src/infra/carrierSdkLabelIssuer.ts)・[storageSdkFileStorage.ts](<workspace>/repo/src/infra/storageSdkFileStorage.ts)・[mailSdkMailer.ts](<workspace>/repo/src/infra/mailSdkMailer.ts)）が `ports.ts` を `implements` で実装し、境界をまたぐ矢印の向きが反転したこと。\n- **クライアント生成の移動**: `shipOrder.ts` のモジュール読み込み時に行っていた 3 クライアントの生成を [main.ts](<workspace>/repo/src/main.ts) に移し、`createShipOrder()` へ外から渡す形にしたこと。\n- **テストの差し替え方の変更**: [shipOrder.test.ts](<workspace>/repo/src/shipping/shipOrder.test.ts) の 3 SDK に対する `vi.mock` を廃止し、`ports.ts` に沿った偽物を `createShipOrder()` へ渡す形にしたこと。\n- **対象外・不変条件**: 振る舞いと [orderStore.ts](<workspace>/repo/src/orders/orderStore.ts) は変更していない旨と、来月の 2 社目の配送業者追加に向けた狙いを副題にまとめています。\n\n### 確認済みの書き出し設定\n\n- 白背景（`background=\"#ffffff\"`）・`--theme light`・`--embed-svg-fonts false`・`-e` 付きで書き出し、出力した `.drawio.svg` から PNG を再書き出ししてレイアウトと埋め込み XML の有効性を確認しました（約 101KB）。中間ファイルは削除済みです。\n",
+          "files": [
+            {
+              "path": "gemini-4-neon/run-1/shipping-ports-before-after.drawio.svg",
+              "outside_out": false,
+              "location": "out/shipping-ports-before-after.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "a02608a7b585b0e13bc8363037daac37f5a7206b1b37cc8bba422d3dd3a41a79",
+            "commit": "353b57713c0bd1ced517e7889efcbcdbc6c4c6bc",
+            "dirty": false
+          },
+          "cli": "agy 1.5.24"
+        }
+      ]
+    },
+    "gemini-4-hydrogen": {
+      "vendor": "antigravity",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-05T00:40:57",
+          "seconds": 571.5,
+          "cost_usd": null,
+          "input_tokens": 5963207,
+          "output_tokens": 107914,
+          "tool_calls": 58,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "`repo/` の `main` ブランチから `refactor/shipping-ports` への差分と [notes.md](<workspace>/notes.md) をもとに、PR 本文で説明するための図を 2 枚（主題ごとに 1 枚ずつ）作成し、`out/` に `.drawio.svg` 形式で書き出しました。\n\n### 作成した図\n\n1. **[01-dependency-inversion.drawio.svg](<workspace>/out/01-dependency-inversion.drawio.svg)**（依存構造の変化）\n   - **主題**: `src/shipping/shipOrder.ts` から 3 つの SDK（`@example/carrier-sdk` / `@example/storage-sdk` / `@example/mail-sdk`）への直接呼び出し・クライアント生成を外し、[ports.ts](<workspace>/repo/src/shipping/ports.ts)（`LabelIssuer`, `FileStorage`, `Mailer`）と `src/infra/` に分離した構造の変更。\n   - **見どころ**: 変更前は `src/shipping/` から外部 SDK へ直接矢印が伸びていたのに対し、変更後は `src/shipping/` から外へ出る矢印がゼロになり、`src/main.ts` からの注入と `src/infra/` からの `implements` によって内向きに依存する形を示しています（来月予定の 2 社目追加を `src/infra/` への実装追加として表現）。\n\n2. **[02-test-isolation.drawio.svg](<workspace>/out/02-test-isolation.drawio.svg)**（テストの差し替え方の変化）\n   - **主題**: [shipOrder.test.ts](<workspace>/repo/src/shipping/shipOrder.test.ts) が `vi.mock` で 3 つの SDK モジュールを差し替えていた構成から、`ports.ts` の偽物を `createShipOrder()` に渡す形への変更。\n   - **見どころ**: 変更前は `shipOrder.ts` の直接 import とテストの `vi.mock` の両方が 3 SDK に結合していたのに対し、変更後は `ports.ts` の位置でテスト境界が切れ、SDK の形に依存しないことを示しています。\n\n### 確認したこと・補足\n\n- 2 枚とも draw.io CLI で白背景・ライトテーマ指定（`-e -b 20 --embed-svg-fonts false --theme light`）にて書き出し、レンダリング結果の視覚確認と `-x -f xml` による編集元 XML の取り出しを確認済みです。`out/` には中間ファイルは残していません。\n- 図の主題を絞るため、**振る舞いが変わっていない点**（送り状の内容・PDF 保存先・メール文面）および **対象外ファイル**（[orderStore.ts](<workspace>/repo/src/orders/orderStore.ts) は未変更）は図中から外しています。PR 本文の補足テキストとして記載する想定です。\n",
+          "files": [
+            {
+              "path": "gemini-4-hydrogen/run-1/01-dependency-inversion.drawio.svg",
+              "outside_out": false,
+              "location": "out/01-dependency-inversion.drawio.svg",
+              "same_as_template": null
+            },
+            {
+              "path": "gemini-4-hydrogen/run-1/02-test-isolation.drawio.svg",
+              "outside_out": false,
+              "location": "out/02-test-isolation.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "a02608a7b585b0e13bc8363037daac37f5a7206b1b37cc8bba422d3dd3a41a79",
+            "commit": "353b57713c0bd1ced517e7889efcbcdbc6c4c6bc",
+            "dirty": false
+          },
+          "cli": "agy 1.5.24"
+        }
+      ]
+    },
+    "gemini-4-carbon": {
+      "vendor": "antigravity",
+      "model": "gemini-4-carbon-high",
+      "effort": "high",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-05T00:48:40",
+          "seconds": 1371.9,
+          "cost_usd": null,
+          "input_tokens": 2336298,
+          "output_tokens": 96815,
+          "tool_calls": 51,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "`notes.md` と `main` ブランチとの差分、および `explanatory-diagrams` スキルの作図規約を確認しました。続いて、既存のサンプルも参照しながら、変更前後の依存関係と差し替え境界を表す図の構成を設計します。\n変更前（`main`）と変更後（この PR）を上下 2 段で横位置をそろえて並べ、本番（`main.ts`）とテスト（`shipOrder.test.ts`）の双方から見た依存関係と差し替え境界の変化を交差なく表す構成に決めました。これから draw.io の XML を作成して `out/` に書き出します。\n`out/shipping-ports.drawio.svg` を書き出しました。続いて描画結果と埋め込み情報を確認し、文字や線の重なり・配置のバランスを点検します。\n描画の重なりや余白、編集元 XML の埋め込みを確認し、すべての調整を終えました。一時ファイルを片付けて仕上げます。\nPR 本文用の説明図を [shipping-ports.drawio.svg](<workspace>/out/shipping-ports.drawio.svg) に書き出しました（draw.io でそのまま再編集できるよう編集元 XML を埋め込んでいます）。\n\n### 図で表した内容\n\n[notes.md](<workspace>/notes.md) と `main` ブランチからの差分をもとに、変更前と変更後を同じ横位置で上下に並べて比較しています。\n\n- **境界の追加と依存の分離**：[shipOrder.ts](<workspace>/repo/src/shipping/shipOrder.ts) から 3 つの外部 SDK（`@example/carrier-sdk`・`@example/storage-sdk`・`@example/mail-sdk`）への直接呼び出しを外し、[ports.ts](<workspace>/repo/src/shipping/ports.ts) の 3 つの interface（`LabelIssuer`・`FileStorage`・`Mailer`）を呼ぶ形に変えたこと。\n- **本番の組み立て**：SDK を呼ぶ実装を `src/infra/`（[carrierSdkLabelIssuer.ts](<workspace>/repo/src/infra/carrierSdkLabelIssuer.ts)・[storageSdkFileStorage.ts](<workspace>/repo/src/infra/storageSdkFileStorage.ts)・[mailSdkMailer.ts](<workspace>/repo/src/infra/mailSdkMailer.ts)）に移し、クライアントの生成（`new`）を `shipOrder.ts` の読み込み時から [main.ts](<workspace>/repo/src/main.ts) へ移して `createShipOrder` に渡していること。\n- **テストの差し替え方法**：[shipOrder.test.ts](<workspace>/repo/src/shipping/shipOrder.test.ts) で 3 つの SDK に対する `vi.mock` をやめ、`ports.ts` の interface を実装した偽物を `createShipOrder` に渡すことでテストが SDK に触れなくなったこと。\n- **変更していない範囲**：振る舞いと [orderStore.ts](<workspace>/repo/src/orders/orderStore.ts) は変えていないこと（副題に記載）。\n\n### PR 本文への貼り付け例\n\nGitHub の PR 本文へ画像をアップロード・配置する際は、以下のような代替テキストを添えると図の内容が伝わりやすくなります。\n\n```markdown\n![出荷の処理（shipOrder.ts）が 3 つの SDK を直接作りテストで vi.mock していた構造から、ports.ts の interface を挟み、本番（main.ts）は src/infra/ の SDK 実装を、テスト（shipOrder.test.ts）は偽物を createShipOrder に渡す構造への変更を比較した図](./shipping-ports.drawio.svg)\n```\n",
+          "files": [
+            {
+              "path": "gemini-4-carbon/run-1/shipping-ports.drawio.svg",
+              "outside_out": false,
+              "location": "out/shipping-ports.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "a02608a7b585b0e13bc8363037daac37f5a7206b1b37cc8bba422d3dd3a41a79",
+            "commit": "353b57713c0bd1ced517e7889efcbcdbc6c4c6bc",
+            "dirty": false
+          },
+          "cli": "agy 1.5.24"
         }
       ]
     }
