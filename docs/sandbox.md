@@ -1,12 +1,12 @@
 English | [简体中文](sandbox.zh-CN.md) | [日本語](sandbox.ja.md)
 
-# Using the skill in a sandbox
+# Sandbox Configuration
 
-draw.io crashes when it exports inside an OS sandbox. If your agent runs in a sandbox, configure it so that only the draw.io command runs outside. The paths below are for draw.io on macOS.
+draw.io crashes when exporting inside an OS sandbox. If your agent runs in a sandboxed environment, allow only the draw.io export command to run outside the sandbox. The paths below assume macOS.
 
 ## Claude Code
 
-Add the draw.io command to `sandbox.excludedCommands` in your settings.
+Add the draw.io binary to `sandbox.excludedCommands` in your settings:
 
 ```json
 {
@@ -18,12 +18,12 @@ Add the draw.io command to `sandbox.excludedCommands` in your settings.
 
 ## Codex
 
-Add this rule to a `.rules` file under `~/.codex/rules/` (for example, `~/.codex/rules/drawio.rules`).
+Add the following rule to a `.rules` file under `~/.codex/rules/` (for example, `~/.codex/rules/drawio.rules`):
 
 ```python
 prefix_rule(pattern=["/Applications/draw.io.app/Contents/MacOS/draw.io", "-x"], decision="allow")
 ```
 
-## When the settings apply
+## Important Caveat
 
-Both settings apply only when the draw.io command runs on its own. If it is chained with other commands using `&&`, `;`, or a pipe, it runs inside the sandbox and the export fails.
+Both exceptions apply only when the draw.io command is invoked by itself. Chaining it with other commands via `&&`, `;`, or pipes forces it back into the sandbox and causes the export to fail.
