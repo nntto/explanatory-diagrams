@@ -14,9 +14,9 @@ Text-based tools like Mermaid are quick to write, but automatic layout limits yo
 
 ## Examples
 
-The skill ships with 25 curated samples showing techniques you can mix and match. They are visual references rather than rigid templates—the agent builds each diagram around the subject and borrows patterns that fit.
+The skill ships with 27 curated samples showing techniques you can mix and match. They are visual references rather than rigid templates—the agent builds each diagram around the subject and borrows patterns that fit.
 
-- **[Sample Gallery (25 samples)](docs/samples/en/README.md)**: Architecture diagrams, sequence diagrams, state machines, ER diagrams, before/after UI comparisons, and more.
+- **[Sample Gallery (27 samples)](docs/samples/en/README.md)**: Architecture diagrams, sequence diagrams, state machines, ER diagrams, layer-scoped PR diagrams, before/after UI comparisons, and more.
 
 ### AWS Architecture
 
@@ -40,8 +40,8 @@ A side-by-side code comparison showing the files and lines required to add one f
 
 ## Prerequisites
 
-- **draw.io Desktop**: Required to export diagrams (expects the standard macOS application path).
-- **Python 3**: Used to encode and embed screenshots into diagrams.
+- **draw.io Desktop**: Required to export diagrams (auto-detected across standard macOS, Linux, and Windows paths).
+- **Python 3 (standard library only)**: Runs the bundled `scripts/drawio_tool.py` CLI for automated verification (contrast, overlaps, export flags, edge crossings), screenshot cropping/embedding, and XML extraction.
 
 If your agent runs inside an OS sandbox, see [Sandbox Configuration](docs/sandbox.md).
 
