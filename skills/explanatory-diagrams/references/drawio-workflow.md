@@ -1,4 +1,6 @@
-# draw.io での画像の取り込み・書き出し
+# draw.io での画像の取り込み・書き出し・検証
+
+このスキルには、画像の寸法確認・切り出し・data URI 注入・XML 取り出し・体裁と重なりの自動検査を行う標準ライブラリ製 CLI（`scripts/drawio_tool.py`）を同梱している。以下の `<TOOL>` は `<このスキルのディレクトリ>/scripts/drawio_tool.py` を指す。
 
 ## 既存図の再利用
 
@@ -23,32 +25,45 @@ CC BY などのライセンスで公開されている図は、ライセンス�
 
 画像は data URI として図の XML に埋め込む。外部ファイル参照を避けることで図が 1 ファイルで完結し、共有先やリポジトリ移動時に画像が欠落しない。
 
+### 推奨手順：`drawio_tool.py` で切り出し・data URI 注入する
+
+base64 文字列を直接書き出すと出力トークンと時間が膨らみ、`sips` などの OS コマンドはサンドボックス内で失敗することがある。以下の手順を使うと依存ライブラリなしで確実に処理できる。
+
+1. 元画像の寸法（必要なら特定座標のピクセル色）を調べる。
+
+```bash
+python3 <TOOL> image-info input/orders.png --sample 120,84
+```
+
+2. 必要な範囲だけを切り出し、Retina 等の大きすぎる画像は適度な幅へ縮小する（`--display-width` を渡すと図中に置く縦横比固定の `mxGeometry` 寸法も出力される）。
+
+```bash
+python3 <TOOL> crop-png input/orders.png -o /tmp/orders_crop.png --rect 0,80,1200,420 --scale-max-width 960 --display-width 460
+```
+
+3. `.drawio` XML には base64 ではなく `{{IMAGE:...}}` プレースホルダを書く（`height="0"` にしておくと注入時に元画像の縦横比から自動で高さが入る）。
+
 ```xml
 <mxCell id="shot" value=""
-  style="shape=image;html=1;imageAspect=0;image=data:image/png,iVBORw0KGgoAAAANSUhEUg..."
+  style="shape=image;html=1;imageAspect=0;image={{IMAGE:/tmp/orders_crop.png}};"
   vertex="1" parent="1">
-  <mxGeometry x="80" y="200" width="320" height="380" as="geometry" />
+  <mxGeometry x="40" y="160" width="460" height="0" as="geometry" />
 </mxCell>
 ```
 
-data URI は PNG から生成する。
+4. `inject-images` で `data:image/png,<base64>` を注入した `.drawio` を生成する。
 
 ```bash
-python3 -c 'import base64,sys; print("data:image/png," + base64.b64encode(open(sys.argv[1],"rb").read()).decode())' shot.png
+python3 <TOOL> inject-images /tmp/raw.drawio -o /tmp/fig.drawio
 ```
 
-- `image=data:image/png,` の後ろに base64 文字列を続ける。draw.io はカンマ以降を base64 として解釈するため、`data:image/png;base64,` と書くとエラーを出さず空白のまま描画される。
-- `mxGeometry` の `width` と `height` は元画像の縦横比に合わせる。`imageAspect=0` を指定すると指定寸法どおりに描画される。
-- 強調したい範囲には、画像の上に `fillColor=none` の矩形を重ねる。XML で後ろに記述したセルほど前面に描画される。
-- base64 化するとファイルサイズは元の約 1.33 倍になる。数百 KB 程度までは実用上問題ないが、大きい画像は縮小するか必要範囲だけ切り出してから埋め込む。
-- 書き出した図でスクリーンショット内の文字が読めるか確認する。縮小しすぎると文字が潰れる。
+### data URI の仕様と注意点
 
-画面の前後比較のサンプルは [samples/design-before-after](../samples/design-before-after/design-before-after.drawio.svg) にある。
-
-他者の画面や資料を取り込む場合は、既存図の再利用と同様に出典と利用条件を残す。
-
-- 画面要素を強調したいときは、撮影ツールの機能で撮影時に強調する（Playwright CLI なら `highlight`）。図側では番号と説明だけを重ねる。
-- Web ページ上の図を取り込むときは、図の要素だけを撮影する（Playwright CLI なら `screenshot <要素>`）。文字が潰れない解像度で撮影し、出典 URL と撮影日を残す。
+- draw.io の画像スタイルは `image=data:image/png,<base64>` の形式をとる。カンマの手前に `;base64` を入れて `data:image/png;base64,...` と書くと、エラーを出さず空白のまま描画される（`drawio_tool.py check` で検出できる）。
+- 強調したい範囲には、画像セルの後ろ（XML の下側＝前面）に `fillColor=none` の枠セルを重ねる。
+- `.drawio.svg` に `-e` で編集元 XML を埋め込むと、画像データは表示用 `<image>` と編集用 `content` 属性の 2 か所に格納されるため、ファイルサイズが元 PNG の約 2.7 倍になる。全画面のまま埋め込まず、見せたい領域の切り出しと `--scale-max-width` で数百 KB 以内に抑えつつ文字が潰れない解像度を保つ。
+- 画面の前後比較のサンプルは [samples/design-before-after](../samples/design-before-after/design-before-after.drawio.svg) にある。
+- 画面要素そのものを強調して撮りたい場合は Playwright CLI の `highlight` や要素単位の `screenshot` を使い、図側では番号と説明だけを重ねる。
 
 ## 書き出し
 
@@ -61,54 +76,63 @@ python3 -c 'import base64,sys; print("data:image/png," + base64.b64encode(open(s
 | PDF | `.drawio.pdf` | 可 | 文書に添付するとき・印刷するとき |
 | JPG | `.jpg` | 不可 | 編集元を残せないため使わない |
 
-- 編集元 XML が埋め込まれるのは、書き出し時に `-e` を指定した場合に限る。省略すると通常の画像になる。
-- `-e` で埋め込んだ SVG・PNG・PDF は、いずれも同じコマンドで XML を取り出せる（下の「`.drawio.svg` を編集する」を参照。3 形式すべてで確認済み）。
+書き出す前に、XML の `<mxGraphModel>` に `background="#ffffff"` が指定されていることを確認する。
 
-書き出す前に、XML の `<mxGraphModel>` に `background="#ffffff"` を追加する（他の属性はそのまま残す）。サンプルから取り出した XML には最初から含まれている。
+draw.io デスクトップ版で XML から `.drawio.svg` を書き出す（実行ファイルの場所は macOS 標準パス。別環境のパスは `python3 <TOOL> find-drawio` で確認できる）。
 
-```xml
-<mxGraphModel background="#ffffff" ...>
-```
-
-draw.io デスクトップ版で XML から `.drawio.svg` を書き出す。以下は macOS の例であり、他 OS では実行ファイルのパスを置き換える（他 OS では未検証）。
+**重要（サンドボックス対応）**：Claude Code・Codex・Antigravity などのサンドボックス環境では、`draw.io -x` のコマンドを `&&`・`;`・パイプ（`|`）・改行で他のコマンドと連結せず、**必ず単独のコマンドとして実行する**。連結するとサンドボックス除外ルールが適用されず異常終了する。
 
 ```bash
-/Applications/draw.io.app/Contents/MacOS/draw.io -x -f svg -e -b 20 --embed-svg-fonts false --theme light -o fig.drawio.svg fig.drawio
+/Applications/draw.io.app/Contents/MacOS/draw.io -x -f svg -e -b 20 --embed-svg-fonts false --theme light -o fig.drawio.svg /tmp/fig.drawio
 ```
 
-- `-e`：編集元の XML を SVG へ埋め込む。この SVG を draw.io で開けばそのまま再編集でき、1 ファイルで表示と編集元を兼ねる。
-- `-b`：余白（px）。
-- `--embed-svg-fonts false`：必須。省略すると draw.io が文字ラベルを 1 つずつ PNG 画像として埋め込むためファイルサイズが膨らむ（サンプル 1 枚での実測：指定時 71KB、未指定時 1.1MB）。
-- 白背景（`background="#ffffff"`）と `--theme light` は両方指定する。
-  - 白背景がないと背景が透明になり、GitHub のダークモードで暗い背景に暗い文字が乗って読めなくなる。
-  - `--theme light` がないと色が `light-dark()` で閲覧者のテーマに応じて変わり、意図した配色で表示されない。
-- 拡張子は `.drawio.svg` とし、編集元を含む SVG であることを明示する。
-- サイズの目安は [drawio-style.md](drawio-style.md) の「サイズ」を参照する。
-- 書き出した図をブラウザで開き、文字と線の読みやすさ、説明対象との対応・個数・関係の正確さ、文章を箱に並べただけにならず配置・囲み・線から構造が読み取れることを確認する。macOS の Quick Look は図の端が切れて表示されるため、確認には使わない。
-- XML の `fig.drawio` は中間ファイルのため、書き出し後は削除する。
+- `-e`：編集元の XML を埋め込む必須オプション。省略すると再編集できない通常の画像になる。
+- `-b 20`：周囲の余白（px）。
+- `--embed-svg-fonts false`：必須。省略すると文字ラベルが PNG として埋め込まれファイルサイズが十数倍に膨らむ。
+- `background="#ffffff"` と `--theme light` は両方必須。片方でも欠けるとダークモード閲覧時に文字が背景に沈むか、`light-dark()` で意図しない色に反転する。
 
-PNG・PDF は次のように書き出す。白背景と `--theme light` の指定は SVG と同じ。
+PNG・PDF で納品する場合は次のように単独実行で書き出す。
 
 ```bash
-/Applications/draw.io.app/Contents/MacOS/draw.io -x -f png -e -s 2 -b 20 --theme light -o fig.drawio.png fig.drawio
-/Applications/draw.io.app/Contents/MacOS/draw.io -x -f pdf -e --crop -b 20 --theme light -o fig.drawio.pdf fig.drawio
+/Applications/draw.io.app/Contents/MacOS/draw.io -x -f png -e -s 2 -b 20 --theme light -o fig.drawio.png /tmp/fig.drawio
 ```
-
-- PNG の `-s 2` は 2 倍解像度で書き出す指定。拡大してもにじみにくい。
-- PDF の `--crop` はページを図のサイズに切り詰める指定。省略するとレターサイズ（612×792pt）のページに配置される。
-
-## `.drawio.svg` を編集する
-
-既存の図を XML で編集するときは、`.drawio.svg` から XML を取り出し、編集後に `.drawio.svg` へ書き出し直す。サンプルの XML を参照するときも同じコマンドを使う。
 
 ```bash
-/Applications/draw.io.app/Contents/MacOS/draw.io -x -f xml -o fig.drawio fig.drawio.svg
-# fig.drawio を編集する
-/Applications/draw.io.app/Contents/MacOS/draw.io -x -f svg -e -b 20 --embed-svg-fonts false --theme light -o fig.drawio.svg fig.drawio
+/Applications/draw.io.app/Contents/MacOS/draw.io -x -f pdf -e --crop -b 20 --theme light -o fig.drawio.pdf /tmp/fig.drawio
 ```
 
-PNG や PDF も、`fig.drawio.svg` を `fig.drawio.png` / `fig.drawio.pdf` に置き換えれば同じコマンドで XML を取り出せる。
+## 検査と目視確認
 
-取り出した XML は属性の並びや `x="0"` の省略など表記が多少変わることがあるが、図の内容には影響しない。
+書き出し後は、**自動検査**と**レンダリング画像の目視確認**の両方を通す（サンドボックス内ではブラウザ起動がブロックされるため、一時 PNG に書き出して画像読み取りツールで確認する。macOS の Quick Look は端が切れるため使わない）。
+
+1. `drawio_tool.py check` でフォーマット・白背景・コントラスト・文字や箱の重なり・矢印の貫通を検査する。
+
+```bash
+python3 <TOOL> check fig.drawio.svg
+```
+
+2. 2 倍解像度の確認用 PNG を書き出し、エージェントの画像読み取りツール（`Read` / `read_file` など）で開いて見た目を確認する。
+
+```bash
+/Applications/draw.io.app/Contents/MacOS/draw.io -x -f png -s 2 -b 20 --theme light -o /tmp/preview.png fig.drawio.svg
+```
+
+目視では次の点を確認し、問題があれば XML を修正して再出力する。
+
+- 意図しない文字の折り返し、箱からの文字はみ出し、矢印とラベルの交差、余白の偏りがないか。
+- GitHub PR 本文の表示幅（約 814px）に縮小されたときも主ラベルと構造が追えるか。
+- 差分の個数・矢印の向き・設定値が元資料と一致し、文章カードの羅列ではなく配置・囲み・線で構造が表現されているか。
+
+確認が終わったら、一時ファイル（`/tmp/raw.drawio`、`/tmp/fig.drawio`、`/tmp/preview.png`、切り出し PNG など）を削除し、成果物の `.drawio.svg`（または指定形式）だけを残す。
+
+## 既存の `.drawio.svg` / `.drawio.png` を編集する
+
+既存の図やサンプルの XML を取り出すときは、`drawio_tool.py extract-xml` を使う（Electron を起動せず数ミリ秒で完了し、サンドボックス内でもそのまま動く）。
+
+```bash
+python3 <TOOL> extract-xml fig.drawio.svg -o /tmp/fig.drawio
+```
+
+`/tmp/fig.drawio` を編集したあと、上記の書き出しコマンドと `check`・目視確認を実行して `fig.drawio.svg` を更新する。
 
 数値から決まる境界や探索経路などを描く場合は、図が示す条件と結果を原典や計算で検証する。裏付けが取れない主張は根拠のある範囲へ直すか、図から外す。

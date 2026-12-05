@@ -2,7 +2,7 @@ English | [简体中文](../zh-CN/README.md) | [日本語](../../../skills/expla
 
 # Sample Gallery
 
-This page lists all 25 samples and the technique each one demonstrates. These are English translations of the Japanese samples bundled with the skill: the layout is identical and only the labels are translated (screenshots inside `design-before-after` remain in Japanese).
+This page lists all 27 samples and the technique each one demonstrates. These are English translations of the Japanese samples bundled with the skill: the layout is identical and only the labels are translated (screenshots inside `design-before-after` remain in Japanese).
 
 The skill itself ships only the Japanese samples and the [Japanese gallery](../../../skills/explanatory-diagrams/samples/README.md). Agents discover that index from [SKILL.md](../../../skills/explanatory-diagrams/SKILL.md) and borrow visual patterns that fit the subject—the samples are inspiration, not rigid templates. This English page is documentation only and is not bundled in the skill.
 
@@ -76,6 +76,12 @@ Align matching rows horizontally and reserve space for single-sided rows or endp
 
 ![Order details API cards in OpenAPI sections side by side, showing the internal note and cost fields moved out of the member API to the admin-only GET /admin/orders/{order_id}](api-before-after.drawio.svg)
 
+### Stack added parts across layers above an unchanged foundation
+
+Use for domain feature PRs that span multiple layers (UI, domain module, DB) without modifying shared foundations or the design system. Anchor the bottom with a gray band for the unchanged shared foundation, and place existing items (white) beside newly added items (blue) in each upper layer. Draw public module entry points straddling the layer borders so downward call direction and reuse of shared packages are immediately clear.
+
+![Layer scope diagram of the Gift-Wrap Option PR, showing changes stacked across UI, Domain, and DB layers above an unchanged Shared Foundation](layer-stack-pr.drawio.svg)
+
 ## Refactoring explanations
 
 ### Move where state lives
@@ -107,6 +113,12 @@ Use when consolidating duplicated per-component state into a single shared state
 Use when removing a redundant derived value copied across pipeline stages so every consumer reads the source field directly. Divide data, readers, and outputs into horizontal bands and overlay before/after on one diagram, marking removals with orange dashed lines and strikethrough and new direct reads in blue.
 
 ![Before and after overlaid in one diagram, titled "Remove passed-around display_name and read name directly"](refactor-remove-duplicate.drawio.svg)
+
+### Align a single outlier with a shared mechanism
+
+Use when most screens or modules already follow a shared hook or abstraction and a PR brings the remaining outlier into line. Collapse the conforming `N − 1` items into a single grouped box rather than repeating identical boxes, place the `1` outlier beside it, and contrast how all `N` items converge onto one path after the change. Reserve an empty dotted slot in bypassed bands to preserve row alignment, and call out any legitimate out-of-scope exceptions explicitly at the bottom.
+
+![Side-by-side before/after diagram titled "Align a Single Outlier Form with the Shared Save Hook", showing 4 conforming forms plus 1 custom ReturnForm converging onto useSaveAction](refactor-align-outlier.drawio.svg)
 
 ## Diagram types
 
