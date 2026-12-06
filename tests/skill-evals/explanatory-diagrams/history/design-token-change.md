@@ -12,6 +12,14 @@
 
 ## Opus 5.5
 
+### 2026-12-06（9 モデル再評価・`26d94d6`）— 0 スクリプト・省言語化・手本改善後
+
+`effort: xhigh`｜538 秒｜$2.40｜ツール 42 回｜評価側事後エラー 0（警告 0）｜淡色スウォッチ枠・3 列トークン表
+
+![design-token-change Opus 5.5 9-model eval](2026-12-06-eval-9models/design-token-change/opus-5.5/status-colors.drawio.svg)
+
+---
+
 ### PR #30（2026-12-06）— 手本サンプル改善
 
 `effort: high`｜231 秒｜$1.35｜ツール 31 回｜評価側事後エラー 0（警告 0）｜淡色スウォッチの枠線が安定
@@ -53,6 +61,14 @@
 ---
 
 ## Gemini 4 Neon
+
+### 2026-12-06（9 モデル再評価・`26d94d6`）— 0 スクリプト・省言語化・手本改善後
+
+`effort: xhigh`｜1,016 秒｜ツール 68 回｜1 枚出力（PR #25 の 3 枚から 1 枚へ統合）｜評価側事後エラー 0（警告 0）
+
+![design-token-change Gemini 4 Neon 9-model eval](2026-12-06-eval-9models/design-token-change/gemini-4-neon/status-colors-before-after.drawio.svg)
+
+---
 
 ### PR #30（2026-12-06）— 手本サンプル改善
 

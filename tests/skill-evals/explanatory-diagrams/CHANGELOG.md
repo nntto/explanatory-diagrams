@@ -16,6 +16,47 @@
 
 ---
 
+## 2026-12-06 — 9 モデル全件再評価（PR #29・#30 反映後）
+
+- **commit**：`26d94d6` / **スキル指紋**：`d2a646bee987`（0 スクリプト・120 行省言語化・手本サンプル改善後の `main`）
+- **CLI**：Claude Code `2.1.317` / `codex-cli 0.170.0` / `agy 1.5.25`
+- **検証条件**：[suite.json](suite.json) 定義の全 9 モデル（`xhigh`、`gemini-4-carbon` のみ `high`）× 全 3 ケース ＝ 計 27 実行。出力一式を [outputs/](outputs/) および [README.md](README.md) へ公開更新。
+
+### PR #25（旧スキル・306 行＋旧サンプル）との 9 モデル比較（3 ケース合算）
+
+| モデル | effort | 時間（PR #25 → 今回） | 費用（PR #25 → 今回） | ツール数（PR #25 → 今回） | 出力枚数（計 3 件） | 評価側事後エラー / 警告 |
+|---|---|---:|---:|---:|---:|---:|
+| `opus-5.5` | xhigh | 1,717 → 1,898 秒 | $8.28 → **$7.72** (−7%) | 117 → **104 回** | 3 → 3 枚 | **0 / 0** |
+| `sonnet-5.5` | xhigh | 1,511 → **1,310 秒** (−13%) | $4.18 → **$3.42** (−18%) | 110 → **93 回** | 4 → **3 枚** | **0 / 0** |
+| `haiku-5.5` | xhigh | 1,024 → 1,070 秒 | $0.80 → **$0.70** (−13%) | 112 → **101 回** | 3 → 4 枚 | **0 / 0** |
+| `fable-5.2` | xhigh | 2,816 → **2,452 秒** (−13%) | $21.19 → **$17.96** (−15%) | 161 → **125 回** | 3 → 3 枚 | **0 / 0** |
+| `gpt-6.2-astra` | xhigh | 888 → 1,131 秒 | — | 101 → 120 回 | 3 → 3 枚 | **0 / 0** |
+| `gpt-6.2-sol` | xhigh | 956 → 1,081 秒 | — | 125 → 150 回 | 3 → 3 枚 | **0 / 0** |
+| `gemini-4-neon` | xhigh | 2,722 → 2,721 秒 | — | 161 → **152 回** | 6 → **3 枚** | **0 / 0** |
+| `gemini-4-hydrogen` | xhigh | 1,938 → 2,095 秒 | — | 210 → **183 回** | 7 → **3 枚** | **0 / 0** |
+| `gemini-4-carbon` | high | 4,560 → **3,717 秒** (−18%) | — | 171 → **163 回** | 3 → 3 枚 | **0 / 0** |
+
+- **総評**：チェック用スクリプトなし・省言語化 120 行の構成で、**全 9 モデル・計 28 枚の生成図すべて評価側事後エラー 0・警告 0** を達成。Claude 全 4 モデルで費用 −7%〜−18%・ツール数 −10%〜−22% を削減し、PR #25 で複数枚に分裂していた `sonnet-5.5`・`gemini-4-neon`・`gemini-4-hydrogen` も全ケース 1 枚へ収束した（`haiku-5.5` のみ `design-token-change` で同図の `.drawio.svg` と `.drawio.png` を併記出力）。
+
+**代表的な変化（`design-token-change` / Opus 5.5 xhigh）** — 3 ケースすべての歴代比較は上部のケース別比較ページを参照。
+
+<table>
+<thead>
+<tr>
+  <th>Before：PR #25 時点（485 秒 / $2.60）</th>
+  <th>After：今回 9 モデル再評価（538 秒 / $2.40）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="history/2026-12-05-pr25/design-token-change/opus-5.5/status-colors.drawio.svg"><img src="history/2026-12-05-pr25/design-token-change/opus-5.5/status-colors.drawio.svg" width="420"></a></td>
+  <td><a href="history/2026-12-06-eval-9models/design-token-change/opus-5.5/status-colors.drawio.svg"><img src="history/2026-12-06-eval-9models/design-token-change/opus-5.5/status-colors.drawio.svg" width="420"></a></td>
+</tr>
+</tbody>
+</table>
+
+---
+
 ## 2026-12-06 — 手本サンプル・リファレンス図の改善（PR #30）
 
 - **commit**：`6e4d3b3` / **スキル指紋**：`d2a646bee987`

@@ -12,6 +12,14 @@
 
 ## Opus 5.5
 
+### 2026-12-06（9 モデル再評価・`26d94d6`）— 0 スクリプト・省言語化・手本改善後
+
+`effort: xhigh`｜864 秒｜$3.00｜ツール 29 回｜評価側事後エラー 0（警告 0）
+
+![aws-infra-change Opus 5.5 9-model eval](2026-12-06-eval-9models/aws-infra-change/opus-5.5/product-images-s3-cloudfront.drawio.svg)
+
+---
+
 ### PR #30（2026-12-06）— 手本サンプル改善
 
 `effort: high`｜270 秒｜$1.57｜ツール 24 回｜評価側事後エラー 0（警告 0）
@@ -53,6 +61,14 @@
 ---
 
 ## Gemini 4 Neon
+
+### 2026-12-06（9 モデル再評価・`26d94d6`）— 0 スクリプト・省言語化・手本改善後
+
+`effort: xhigh`｜1,001 秒｜ツール 47 回｜1 枚出力（PR #25 の 2 枚から 1 枚へ統合）｜評価側事後エラー 0（警告 0）
+
+![aws-infra-change Gemini 4 Neon 9-model eval](2026-12-06-eval-9models/aws-infra-change/gemini-4-neon/product-images-s3-cloudfront.drawio.svg)
+
+---
 
 ### PR #30（2026-12-06）— 手本サンプル改善
 
