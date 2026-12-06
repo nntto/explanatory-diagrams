@@ -36,7 +36,7 @@ Mermaid 等文本绘图工具固然轻便，但依赖固定图种的自动排版
 
 ![用代码片段左右并排去掉 ProductPage 前后、在商品列表中新增“复制”Server Action 时要写的行](docs/samples/zh-CN/before-after-edit-points.drawio.svg)
 
-*注：以上示例均经人工微调作为参考基准。各模型直接生成的原始输出请参见 [模型评测结果](tests/skill-evals/explanatory-diagrams/README.md)。*
+*注：本仓库中的全部 27 个示例图均由本 skill 搭配 Gemini 4 Neon（high）生成后作为参考范例进行精修，并译为英文和简体中文。如需对比 9 个前沿模型（Opus 5.5、GPT-6.2、Gemini 4 等）在同一题目下的原始输出，请参阅 [模型评测结果](tests/skill-evals/explanatory-diagrams/README.md)（各版本的指标变化见 [基准变更记录](tests/skill-evals/explanatory-diagrams/CHANGELOG.md)）。*
 
 ## 环境要求
 

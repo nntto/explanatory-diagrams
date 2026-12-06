@@ -31,7 +31,7 @@
 python3 tests/skill-evals/run_skill_eval.py run explanatory-diagrams
 ```
 
-- `--model opus-5.5 gpt-6-sol` のように、`suite.json` の `models[].id` で対象モデルを絞れる。
+- `--model opus-5.5 gpt-6.2-sol` のように、`suite.json` の `models[].id` で対象モデルを絞れる。
 - `--case 'design-*'` で対象ケースを絞れる。
 - `--jobs` は並列実行数（既定 3）。Claude 系モデルは共通の利用上限を消費する点に注意する。
 - 実行結果は `explanatory-diagrams/results/<日時>/` に出力される。同ディレクトリの `README.md` に、依頼文・入力・関連サンプル・各モデルの出力図・所要時間・費用目安・スキル参照の有無が公開ページと同じ形式でまとまる。
@@ -52,7 +52,7 @@ python3 tests/skill-evals/run_skill_eval.py publish tests/skill-evals/explanator
 Claude Code 組み込みの `claude plugin eval` でも同じケースを実行できる（Claude 系モデルのみ）。各ケースはその形式（`prompt.md`・`case.yaml`・`graders/`）に準拠しており、合格条件は Skill ツールの使用（`graders/skill-used.md`）と `out/` 配下への `.drawio.svg` 出力（`graders/diagram-svg.md`）である。
 
 ```bash
-python3 tests/skill-evals/run_skill_eval.py official explanatory-diagrams --model sonnet-5
+python3 tests/skill-evals/run_skill_eval.py official explanatory-diagrams --model sonnet-5.5
 ```
 
 ## ケースを追加する
@@ -77,5 +77,5 @@ node shoot.js shots
 - 公開している結果は macOS と draw.io デスクトップ版（`/Applications/draw.io.app`）で実行したものであり、他 OS では未検証。
 - `official`（`claude plugin eval`）はスキルをこのリポジトリへ移行した後は未実行。
 - 対象モデルの CLI と draw.io デスクトップ版がインストール済みであること。
-- `gpt-6` 系モデルは古い Codex CLI では動作しない（公開記録では `codex-cli 0.157.1` を使用。実際の CLI バージョンは結果ページと [explanatory-diagrams/README.md](explanatory-diagrams/README.md) の「実行の条件」表に記録される）。
+- `gpt-6.2` 系モデルは古い Codex CLI では動作しない（公開記録では `codex-cli 0.170.0` を使用。実際の CLI バージョンは結果ページと [explanatory-diagrams/README.md](explanatory-diagrams/README.md) の「実行の条件」表に記録される）。
 - 検証環境の Mac では、`~/.docker` 配下にシンボリックリンクがあると Bash 許可付きの `claude plugin eval` が実行前に停止する事象を確認している。
