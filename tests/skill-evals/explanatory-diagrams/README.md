@@ -26,21 +26,21 @@
 
 | モデル | effort | 時間 | 費用の目安 | トークン（入力／出力） | ツール | skill | 出力 |
 |---|---|---|---|---|---|---|---|
-| [opus-5.5](#aws-infra-change-opus-55) | xhigh | 776 秒 | $3.54 | 2,940,052／79,941 | 39 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
-| [sonnet-5.5](#aws-infra-change-sonnet-55) | xhigh | 706 秒 | $1.91 | 2,724,636／92,266 | 36 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
-| [haiku-5.5](#aws-infra-change-haiku-55) | xhigh | 399 秒 | $0.32 | 2,738,016／81,238 | 39 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
-| [fable-5.2](#aws-infra-change-fable-52) | xhigh | 891 秒 | $6.99 | 3,820,193／83,225 | 50 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
-| [gpt-6.2-astra](#aws-infra-change-gpt-62-astra) | xhigh | 311 秒 | — | 1,024,084／9,483 | 35 回 | 読んだ | product-images.drawio.svg |
-| [gpt-6.2-sol](#aws-infra-change-gpt-62-sol) | xhigh | 331 秒 | — | 1,149,757／14,284 | 40 回 | 読んだ | product-images.drawio.svg |
-| [gemini-4-neon](#aws-infra-change-gemini-4-neon) | xhigh | 1001 秒 | — | 2,916,742／95,103 | 57 回 | 読んだ | aws-architecture-diff.drawio.svg、image-flow-before-after.drawio.svg |
-| [gemini-4-hydrogen](#aws-infra-change-gemini-4-hydrogen) | xhigh | 622 秒 | — | 6,663,403／98,697 | 65 回 | 読んだ | image-flow-before-after.drawio.svg、infra-architecture-diff.drawio.svg |
-| [gemini-4-carbon](#aws-infra-change-gemini-4-carbon) | high | 1415 秒 | — | 3,485,889／101,505 | 54 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
+| [opus-5.5](#aws-infra-change-opus-55) | xhigh | 864 秒 | $3.00 | 2,056,252／71,121 | 29 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
+| [sonnet-5.5](#aws-infra-change-sonnet-55) | xhigh | 588 秒 | $1.48 | 1,678,160／74,048 | 29 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
+| [haiku-5.5](#aws-infra-change-haiku-55) | xhigh | 431 秒 | $0.30 | 2,954,610／89,900 | 34 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
+| [fable-5.2](#aws-infra-change-fable-52) | xhigh | 862 秒 | $6.53 | 2,559,265／80,700 | 47 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
+| [gpt-6.2-astra](#aws-infra-change-gpt-62-astra) | xhigh | 492 秒 | — | 1,831,383／12,690 | 58 回 | 読んだ | product-image-delivery.drawio.svg |
+| [gpt-6.2-sol](#aws-infra-change-gpt-62-sol) | xhigh | 359 秒 | — | 1,380,105／13,904 | 38 回 | 読んだ | product-image-flow.drawio.svg |
+| [gemini-4-neon](#aws-infra-change-gemini-4-neon) | xhigh | 1001 秒 | — | 3,103,289／93,462 | 47 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
+| [gemini-4-hydrogen](#aws-infra-change-gemini-4-hydrogen) | xhigh | 1068 秒 | — | 9,810,880／166,104 | 72 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
+| [gemini-4-carbon](#aws-infra-change-gemini-4-carbon) | high | 1496 秒 | — | 4,589,628／104,119 | 51 回 | 読んだ | product-images-s3-cloudfront.drawio.svg |
 
 <a id="aws-infra-change-opus-55"></a>
 
 ### opus-5.5
 
-`claude-opus-5-5`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-opus-5-5`、effort xhigh、2026-12-06T18:07:14 に実行
 
 ![opus-5.5 の出力：product-images-s3-cloudfront.drawio.svg](outputs/aws-infra-change/opus-5.5/run-1/product-images-s3-cloudfront.drawio.svg)
 
@@ -48,35 +48,40 @@
 <details><summary>最後の返答</summary>
 
 ~~~~text
-図を `out/product-images-s3-cloudfront.drawio.svg` に作りました。draw.io で開くとそのまま編集できます。書き出した SVG を画像にして、文字の重なりや線のずれがないことを確認済みです。
+図を作って `out/product-images-s3-cloudfront.drawio.svg` に置きました。編集元を埋め込んであるので、draw.io で開けばそのまま直せます。書き出した SVG を画像にして見た目を確かめ、作業用のファイルは消してあります。
 
-**図の構成**
+**図の作り**
+- 変更後の構成図に差分を重ねた 1 枚です。上の段が VPC の中（ALB → API → 削除する EFS）、下の段が VPC の外に足すもの（CloudFront・S3・サムネイル Lambda）です。
+- 削除する EFS は S3 の真上に置き、EFS を S3 に置き換えたことが位置で分かるようにしました。ALB と CloudFront も同じ列にそろえています。
+- 色の決まりは次のとおりです。
+  - 追加：青い枠
+  - 削除：灰色の破線と ✕
+  - 値の変更：消し線の付いた前の値 → 青い太字の新しい値
+- 画像の流れは ①〜④ の番号で追えます。
+  - ① 管理画面が API から署名付き URL をもらう
+  - ② 管理画面が `originals/` に直接 PUT する
+  - ③ Lambda が起動してサムネイルを作る
+  - ④ EC と管理画面が CloudFront から画像を取得する
+- 図の中の値は、すべて `infra.diff` と `notes.md` で確かめました。
+  - ALB のアイドルタイムアウト：300 秒 → 60 秒
+  - タスクのメモリ：2 GB → 1 GB
+  - タスクロールの権限：`originals/*` への `s3:PutObject` だけ
+  - サムネイルの幅：400px
+  - 一緒に消す EFS 関係のリソース一式
+  - 変えていないもの：サブネット・NAT ゲートウェイ・RDS
 
-変更前と変更後を上下に並べ、ALB・API・置き場所（EFS / S3）・Lambda・CloudFront の横位置をそろえています。上下を見比べるだけで、何が変わったかが分かります。
+**図に入れず、PR の本文に書くとよいこと**
+- API のコードの変更（署名付き URL を返すエンドポイントの追加と `/images/*` の削除）は別の PR です。
+- 移す順番：S3 を作り、EFS の画像を `originals/` に写してから EFS を消す
+- CORS で PUT を許すのは管理画面のオリジン（`admin_origin`）だけ
+- `thumbnails/` に置いても Lambda は動かないので、処理が繰り返し起動し続けることはない
 
-- **線の太さ:** 太い線は画像のデータが通る経路、細い破線は画像を含まないやり取りです。変更前は太い線が ALB と API を通り、変更後は通らないことが形で分かります。
-- **変更後のアップロード:** ① API から署名付き URL をもらう → ② `originals/` に直接 PUT → ③ Lambda が起動（`originals/` に置かれたときだけ）→ ④ 幅 400px のサムネイルを `thumbnails/` に置く、の順に番号を振りました。
-- **変えた値:** ALB のアイドルタイムアウト（300 秒 → 60 秒）とタスクのメモリ（2 GB → 1 GB）は、上下の同じ位置に並べています。変更後の値は青にしました。
-- **消えるもの:**
-  - 変更前の EFS の下に、一緒に消すリソース（マウントターゲット ×2、SG、アクセスポイント、バックアップ）を書きました。
-  - 変更後は VPC の枠が縮み、画像の置き場所が VPC の外に出ます。
-- **変更前の問題点:** キャッシュとサムネイルがなかったことは、変更後の CloudFront と Lambda と同じ位置に点線の枠で示しました。
-
-**メモから補った点**
-
-- **CloudFront の矢印の注記:** 「バケットを読めるのは CloudFront だけ」とすると誤りになります。Lambda もロールの権限で `originals/` を読むからです。そのため「バケットポリシーで許すのは CloudFront だけ」と書きました。
-- **図に入れなかったこと:** 1 枚に載せる内容を絞るため、次の 3 点は図に入れていません。PR 本文に書いてください。
-  - API のコードの変更は別の PR であること
-  - 既存の画像は、S3 を作って `originals/` に写してから EFS を消すという作業順
-  - `IMAGE_BASE_URL` の変更
-
-PR 本文に貼る例です（画像の中の文字は読み上げソフトに伝わらないことがあるので、要点を代替テキストにも書いています）。
-
+**PR に貼る Markdown（代替テキストつき）**
 ```markdown
-![商品画像の経路の変更。変更前は管理画面のアップロードも、EC の商品ページと管理画面での表示も、ALB と API（ECS）を通って VPC の中の EFS に読み書きしていた。変更後は、管理画面が API から署名付き URL をもらって S3 の originals/ に直接 PUT し、Lambda が幅 400px のサムネイルを thumbnails/ に置く。表示は CloudFront が OAC で S3 から読む。EFS を消し、ALB のアイドルタイムアウトを 300 秒から 60 秒に、タスクのメモリを 2 GB から 1 GB に下げる。](out/product-images-s3-cloudfront.drawio.svg)
+![商品画像の置き場を EFS から S3 に移す変更の構成図。管理画面は API から署名付き URL をもらい、S3 の originals/ に直接アップロードする。置かれた画像から Lambda が幅 400px のサムネイルを thumbnails/ に作る。EC と管理画面は CloudFront から画像を読み、S3 を読めるのは OAC を使う CloudFront だけ。VPC の中では EFS とそのマウントを削除し、ALB のアイドルタイムアウトを 300 秒から 60 秒に、API のメモリを 2 GB から 1 GB に戻し、タスクロールを EFS から S3 への PutObject に替えた](out/product-images-s3-cloudfront.drawio.svg)
 ```
 
-確認用に変換した中間ファイルは消しました。図を作り直すための生成スクリプトだけ `/tmp/claude-501/diag/gen.py` に残しています。
+図の幅は約 1,110px です。GitHub の PR 本文（約 814px）では 7 割ほどに縮みますが、文字は読める大きさです。
 ~~~~
 
 </details>
@@ -85,7 +90,7 @@ PR 本文に貼る例です（画像の中の文字は読み上げソフトに�
 
 ### sonnet-5.5
 
-`claude-sonnet-5-5`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-sonnet-5-5`、effort xhigh、2026-12-06T18:07:14 に実行
 
 ![sonnet-5.5 の出力：product-images-s3-cloudfront.drawio.svg](outputs/aws-infra-change/sonnet-5.5/run-1/product-images-s3-cloudfront.drawio.svg)
 
@@ -93,28 +98,44 @@ PR 本文に貼る例です（画像の中の文字は読み上げソフトに�
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文用の図を `out/product-images-s3-cloudfront.drawio.svg` に書き出しました。draw.io で開けばそのまま再編集できます。ブラウザでは開けないため、同じ XML から書き出した PNG で見た目を確認しています。
+PR 本文用の図を作りました。図の中の数値と文言は `input/infra.diff` と `notes.md` に合わせています。
+
+出力先: `out/product-images-s3-cloudfront.drawio.svg`（draw.io で開けば編集できます）
 
 ## 図の内容
-上段が変更前、下段が変更後で、同じ部品は同じ位置に置いています。
+上に変更前、下に変更後を並べました。利用者・ALB・API・ストレージの列位置をそろえてあるので、変わった所が縦に見比べられます。
 
-- **変更前**: アップロードも画像の取得も ALB と API を通り、API が EFS に読み書きしています。
-- **変更後**: 次の番号の流れで描いています。
-  - ①② 管理画面が API から署名付き URL をもらう。
-  - ③ 管理画面から S3 の `originals/` へ直接 PUT する。
-  - ④⑤ Lambda が起動し、幅 400px のサムネイルを `thumbnails/` に置く。
-  - ⑥ 画像を見る側は CloudFront から取得し、CloudFront は OAC で S3 を読む。
-- API から S3 へは画像の読み書きがないので、灰色の破線に ✕ を付けています。
-- Terraform の差分のうち設定値の変更は、ALB の `idle_timeout` 300→60 秒、メモリ 2→1 GB、タスクロール、EFS ボリュームです。図中では該当する部品の下に枠で示し、画像が API を通らなくなることと結び付けて読めます。
-- 色は、橙の枠が消す・変えるもの、青の枠が足す・変えるものです。
+- **変更前**
+  - 画像のアップロードも表示も ALB → API → EFS を通ります。
+  - ALB の idle timeout は 300 秒、API のメモリは 2048 MB、タスクロールは EFS の読み書きです。
+  - EFS 一式（ファイルシステム、アクセスポイント、マウントターゲット、セキュリティグループ、バックアップ設定、タスクのボリューム）は橙枠で「この PR で消すもの」と示しています。
+  - サムネイルは無いので、Lambda の位置に点線の空枠を置きました。
+- **変更後**
+  - ① 管理画面が API に署名付き URL を要求します。
+  - ② 管理画面が S3 の `originals/` へ URL で直接 PUT します（有効 5 分）。
+  - ③④ Lambda が `originals/` への作成で起動し、幅 400px の縮小版を `thumbnails/` に置きます。
+  - 表示は CloudFront が OAC で S3 を読んで返します。
+  - idle timeout は 60 秒（既定）、メモリは 1024 MB、ロールは `originals/*` への `s3:PutObject` です。
+- **色**
+  - 青枠が追加するリソース、橙枠が削除するリソースです。
+  - 変更する設定値は、変更前が橙文字、変更後が青文字です。
 
-## 注意点
-- ①② の矢印と番号は黒にしています。署名付き URL の発行は API のコード変更で、メモ上は別 PR のためです。図の下に「API のコードは別の PR」と「変更なし：VPC、サブネット、NAT、RDS」を書いています。
-- メモにある「S3 を作って `originals/` に写してから EFS を消す」という順序は図に入れていません。この差分は S3 の追加と EFS の削除を同時に含むので、適用順は PR 本文に書くのがよさそうです。
-- 変更前の右側にある空の点線枠は、変更後にだけ現れる CloudFront と Lambda の位置です。
-- 図の中の文字は、PR 本文の表示幅（約 814px）に縮むと 13px のものが約 10px になります。画像を開けば読めます。
-- スクリーンリーダーには図中の文字が伝わらないので、PR 本文に要旨も書いておくと安全です。例：「画像のアップロードはブラウザから S3 へ直接、配信は CloudFront から行う。API は画像を扱わなくなり、EFS、ALB の 300 秒タイムアウト、2 GB のメモリが不要になる。」
-- `out/` に `.claude` ディレクトリができています。私が作ったものではないので、`out/` をコミットするなら除外してください。
+## 図に入れなかったもの
+主題を「画像の経路」に絞るため、次の 3 点は入れていません。PR 本文に文章で書いてください。
+
+- VPC・サブネット・NAT ゲートウェイ・RDS は変えていないこと。
+- EFS の既存画像を、S3 を先に作って `originals/` に写してから EFS を消すという移行の順序。
+- API コード側の変更（署名付き URL を返すエンドポイントの追加と `/images/*` の削除）が別 PR であること。
+
+## 注意
+「変更後」の絵は、別 PR の API コードが入った状態を前提にしています。この PR だけ先にマージすると、API が `/images/*` を返せなくなる期間が生じるかもしれません。本文に順序を書いておくと安心です。
+
+## PR 本文に貼る alt テキスト例
+```markdown
+![商品画像の保存と配信を、API と EFS から S3・CloudFront・Lambda へ移す変更を、変更前（画像が ALB → API → EFS を通る）と変更後（API は署名付き URL を返し、画像は S3 へ直接アップロード、CloudFront から配信、Lambda がサムネイルを生成）で上下に並べた図](out/product-images-s3-cloudfront.drawio.svg)
+```
+
+幅 1120px の図なので、PR 表示幅（約 814px）に縮むと補足文の 13〜14px はやや小さくなります。
 ~~~~
 
 </details>
@@ -123,7 +144,7 @@ PR 本文用の図を `out/product-images-s3-cloudfront.drawio.svg` に書き出
 
 ### haiku-5.5
 
-`claude-haiku-5-5`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-haiku-5-5`、effort xhigh、2026-12-06T18:07:14 に実行
 
 ![haiku-5.5 の出力：product-images-s3-cloudfront.drawio.svg](outputs/aws-infra-change/haiku-5.5/run-1/product-images-s3-cloudfront.drawio.svg)
 
@@ -131,27 +152,33 @@ PR 本文用の図を `out/product-images-s3-cloudfront.drawio.svg` に書き出
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文用の構成図を `out/product-images-s3-cloudfront.drawio.svg` に作りました。draw.io の編集元が SVG に埋め込まれているので、draw.io で開いてそのまま直せます。
+PR 本文用の図を `out/product-images-s3-cloudfront.drawio.svg` に作りました。draw.io の編集元を SVG に埋め込んでいるので、draw.io で開けばそのまま編集できます。
 
 **図の内容**
-- 上段が変更前、下段が変更後です。同じ役割の部品は同じ列にそろえました。
-- 変更前は、管理画面が ALB 経由で API に画像を POST し、API が EFS に書きます。読み出しも API が EFS から読んで返します。
-- 変更後は、管理画面が ALB 経由で署名付き URL を要求し、そのまま S3 `originals/` へ PUT します。S3 への作成を Lambda が検知して `thumbnails/` にサムネイルを書きます。配信は CloudFront（OAC）が S3 から読みます。
-- 新規の部品と経路は青、削除した EFS は灰の破線と ✕ で示しました。ALB のアイドルタイムアウトと API のメモリの変化も書いています。
-- 下部の注記に、既存画像の移行手順、非同期の点線、API コードの変更が別 PR であること、VPC・NAT・RDS が変わらないことを入れました。
+- 上段「変更前」と下段「変更後」を、利用者・API・CloudFront・保存先の列にそろえました。変わった所だけを見比べられます。
+- 青枠は追加・変更、灰の破線は削除（EFS）です。既存画像を EFS から `originals/` へ移す矢印も入れています。
+- 数値は差分から取りました。ECS メモリは 2 GB から 1 GB、ALB のアイドルタイムアウトは 300 秒から 60 秒、タスクロールは EFS から S3 の `originals/*` への PutObject です。画像 URL は CloudFront のドメインになります。
+- 変更しない VPC・サブネット・NAT・RDS は下部に 1 行で書きました。
 
-**確認したこと**
-- `input/notes.md` と `input/infra.diff` を照合しました。図の数値はすべて差分から取っています。
-- `input/infra/` が差分の変更後の状態と一致することを確かめました。EFS の参照は残っておらず、メモリは 1024 MB、ALB の `idle_timeout` は削除されています。
-- 書き出した SVG を draw.io で再描画し、崩れないことを確認しました。ブラウザでの表示は、サンドボックスが `open` を止めるため確認できていません。
+**確認**
+- `input/infra/` の変更後ファイルと差分を照合し、EFS 関連の記述、`idle_timeout`、`IMAGE_DIR` が消えていること、メモリ 1024 が反映されていることを確認しました。
+- 2 倍解像度の PNG で目視し、文字の重なりや線の貫通がないことを確認しました。
 
-**判断したこと**
-- 変更前後は左右ではなく上下に並べました。左右だと PR 本文の幅で文字が小さくなるためです。
-- 部品は draw.io の公式 AWS アイコンで描きました。
+**PR 本文用の代替テキスト例**
+> 商品画像の保存先の変更。変更前は管理画面から API 経由で EFS に保存し、API が EFS から配信していた。変更後は管理画面が API から署名付き URL をもらい S3 の originals/ へ直接アップロードし、Lambda がサムネイルを作る。配信は CloudFront（OAC）経由で S3 から読む。
 
-**補足**
-- notes.md に書かれていませんが、移行で既存画像を `originals/` に写すと、画像の数だけ Lambda が起動します。PR 本文に一言あると、レビューする人が驚かずに済みます。
-- `out/` に `.claude` ディレクトリが出ていました。作業ディレクトリを切り替えた時点で作られたもので、私が作ったものではありません。
+**要確認：この差分を一度に apply すると、現行 API が動かなくなります**
+差分は EFS のマウントと `IMAGE_DIR` を消す一方で、S3 も同時に作ります。現在デプロイされている API は `/images/*` で EFS を読み書きするコードなので、次のどちらかが必要です。
+- API のコード PR（署名付き URL の発行、`/images/*` の削除）を先にデプロイする。
+- 既存画像を `originals/` へコピーし終えてから EFS を削除する。差分自体はこの順序を強制しません。
+
+メモの手順どおり、(1) S3・CloudFront・Lambda を作って既存画像を移行、(2) API をデプロイ、(3) EFS を削除、の順に apply を分けるか、PR 本文に順序を明記することをおすすめします。
+
+**その他**
+- 図はインフラの変更だけを描いています。API のコード変更は別 PR なので図には入れていません。API 枠の「署名付き URL を発行」は、その PR で入る動きとして描いています。
+- どの画面がサムネイルを使うかはメモに書かれていないため、図には書いていません。
+- 一時ファイルのうち `/tmp` 側は削除しました。システムの一時フォルダにある生成スクリプトと書き出し用 XML の 2 つは、サンドボックスの権限で削除できませんでした。プロジェクトの外にあり、支障はありません。
+- `input/` は変更していません。
 ~~~~
 
 </details>
@@ -160,7 +187,7 @@ PR 本文用の構成図を `out/product-images-s3-cloudfront.drawio.svg` に作
 
 ### fable-5.2
 
-`claude-fable-5-2`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-fable-5-2`、effort xhigh、2026-12-06T18:07:14 に実行
 
 ![fable-5.2 の出力：product-images-s3-cloudfront.drawio.svg](outputs/aws-infra-change/fable-5.2/run-1/product-images-s3-cloudfront.drawio.svg)
 
@@ -168,27 +195,35 @@ PR 本文用の構成図を `out/product-images-s3-cloudfront.drawio.svg` に作
 <details><summary>最後の返答</summary>
 
 ~~~~text
-図を `out/product-images-s3-cloudfront.drawio.svg` に置きました。変更前と変更後を上下に並べた 1 枚で、draw.io で開けばそのまま編集できます。
+図を `out/product-images-s3-cloudfront.drawio.svg` に置きました。変更後の構成に追加・削除・設定変更を重ねた 1 枚で、書き出した画像を見て文字の重なりや線の交差がないことを確認しています。draw.io で開けばそのまま編集できます。
 
-ブラウザでの表示は確認できていません（サンドボックスで Chrome を起動できませんでした）。draw.io で PNG に書き出して、PR 本文の表示幅（約 814px）で文字が読めること、重なりがないことは確認しています。
+## 図の読み方
 
-## 図の内容
+- **上段（アップロード）**：管理画面は ① ALB → API で署名付き URL をもらい、② S3 の `originals/` に直接 PUT します。③ 置かれると Lambda が起動し、④ 幅 400px のサムネイルを `thumbnails/` に置きます。
+- **中段（VPC の中）**：EFS と、API から EFS への読み書きは削除として灰色の破線と ✕ で示しています。ALB と API の下には設定の変更を書いています。
+  - ALB：アイドルタイムアウト 300 秒 → 60 秒
+  - API：メモリ 2 GB → 1 GB、タスクロールを EFS から `originals/*` への PutObject に変更、`IMAGE_BASE_URL` を CloudFront のドメインに変更
+- **下段（配信）**：EC の商品ページと管理画面は CloudFront から画像を読み、CloudFront が OAC で S3 を読みます。`api.example.com/images/…` から読む経路は削除として示しています。
 
-- **変更前**：登録も表示も、画像のデータが ALB → API → EFS を通ります。
-- **変更後**：登録は ① 署名付き URL をもらう、② ブラウザから `originals/` へ直接 PUT、③ Lambda がサムネイルを `thumbnails/` に置く、の順です。表示は ④ CloudFront が OAC でバケットを読みます。
-- **線の太さ**：太線は画像のデータが通る経路、細線は通らない経路です。変更後は API に届く線が細線だけになります。
-- **色と枠**：青はこの PR で足すものと変わる値、灰色の破線と ✕ は消す EFS です。
-- **設定値**：ALB のアイドルタイムアウト（300 → 60 秒）、タスクのメモリ（2 → 1 GB）、タスクロールの権限を、ALB と API の下に上下で同じ位置に書いています。
+色は、青が追加、灰色の破線と ✕ が削除、灰色の実線が変更なしです。
 
-## 図に入れていないもの
+## 図に入れなかったもの
 
-画像の経路に絞ったので、次は図にありません。必要なら PR 本文に文章で書いてください。
+次の内容は図に入れていないので、PR 本文に書いてください。
 
-- VPC・サブネット・NAT ゲートウェイ・RDS は変えていないこと
-- EFS と一緒に消すもの（アクセスポイント、マウントターゲット、セキュリティグループ、バックアップの設定、タスクのボリューム）
-- S3 の CORS 設定と `IMAGE_BASE_URL` の変更
-- 今の画像を S3 に写してから EFS を消す、という移行の順番
-- API のコードの変更は別の PR であること
+- API のコード変更が別 PR であること
+- EFS の画像を `originals/` に写してから EFS を消す移行の順序
+- S3 の CORS 設定（管理画面のオリジンからの PUT だけ許可）
+- Lambda の詳細設定（ランタイム、メモリ、タイムアウト）
+- RDS の箱（VPC の見出しに「変更なし」と書いただけです）
+
+## PR 本文への貼り方
+
+```markdown
+![商品画像の保存先を EFS から S3 に替える変更の構成図。管理画面は API から署名付き URL をもらって S3 の originals/ に直接 PUT し、Lambda が幅 400px のサムネイルを thumbnails/ に置く。EC の商品ページと管理画面は CloudFront から画像を読み、CloudFront だけが OAC で S3 を読む。EFS と、API 経由の画像の読み書きは削除。ALB のアイドルタイムアウトは 300 秒から 60 秒、API タスクのメモリは 2 GB から 1 GB に変更。VPC・サブネット・NAT ゲートウェイ・RDS は変更なし](out/product-images-s3-cloudfront.drawio.svg)
+```
+
+画像のパスは、PR に載せるときの置き場所に合わせて書き換えてください。
 ~~~~
 
 </details>
@@ -197,17 +232,21 @@ PR 本文用の構成図を `out/product-images-s3-cloudfront.drawio.svg` に作
 
 ### gpt-6.2-astra
 
-`gpt-6.2-astra`、effort xhigh、2026-12-05T00:31:39 に実行
+`gpt-6.2-astra`、effort xhigh、2026-12-06T18:07:45 に実行
 
-![gpt-6.2-astra の出力：product-images.drawio.svg](outputs/aws-infra-change/gpt-6.2-astra/run-1/product-images.drawio.svg)
+![gpt-6.2-astra の出力：product-image-delivery.drawio.svg](outputs/aws-infra-change/gpt-6.2-astra/run-1/product-image-delivery.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-[商品画像の登録・配信経路の変更図（SVG）](<workspace>/out/product-images.drawio.svg) を `out/` に作成しました。PR 本文に貼り付けられ、draw.io で再編集できます。
+[商品画像の保存・配信経路の変更図](<workspace>/out/product-image-delivery.drawio.svg) を作成しました。API と EFS を経由していた変更前の構成と、S3 への直接アップロード、Lambda によるサムネイル生成、CloudFront 配信を1枚で見比べられます。SVG は draw.io で編集できます。
 
-従来の API・EFS 経由の構成と、署名付き URL で S3 に直接アップロードし、Lambda でサムネイルを生成して CloudFront から配信する構成を上下で比較できます。既存画像の移行順序と、別 PR で行う API の変更も図に明記しました。
+PR 本文への貼り付け用 Markdown です。
+
+```markdown
+![商品画像の登録・配信経路の変更。管理画面は API が発行した署名付き URL で S3 に直接アップロードし、Lambda が幅 400 px のサムネイルを生成する。商品ページと管理画面は CloudFront から画像を取得する。](out/product-image-delivery.drawio.svg)
+```
 ~~~~
 
 </details>
@@ -216,17 +255,23 @@ PR 本文用の構成図を `out/product-images-s3-cloudfront.drawio.svg` に作
 
 ### gpt-6.2-sol
 
-`gpt-6.2-sol`、effort xhigh、2026-12-05T00:31:39 に実行
+`gpt-6.2-sol`、effort xhigh、2026-12-06T18:07:45 に実行
 
-![gpt-6.2-sol の出力：product-images.drawio.svg](outputs/aws-infra-change/gpt-6.2-sol/run-1/product-images.drawio.svg)
+![gpt-6.2-sol の出力：product-image-flow.drawio.svg](outputs/aws-infra-change/gpt-6.2-sol/run-1/product-image-flow.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文用の [商品画像の保存・配信の構成図](<workspace>/out/product-images.drawio.svg) を `out/` に作成しました。SVG は draw.io で再編集できます。
+PR 本文用の図を `out/` に作成しました。draw.io で再編集できる SVG です。[product-image-flow.drawio.svg](<workspace>/out/product-image-flow.drawio.svg)
 
-API・EFS 経由の旧構成と、S3 への直接アップロード、Lambda によるサムネイル生成、CloudFront 配信を比較しています。変更後は別 PR の API 変更を適用した状態として描き、既存画像を S3 にコピーしてから EFS を削除する順序も添えました。
+API・EFS 経由の構成と、S3 への直接アップロード、Lambda によるサムネイル生成、CloudFront 配信を上下に並べました。変更後の通信経路は API 側の別 PR 適用後として示し、EFS 削除前に既存画像をコピーする順序も添えています。
+
+PR 本文への貼り付け例
+
+```markdown
+![商品画像の保存・配信経路の変更。API・EFS 経由から、S3 への直接アップロード、Lambda によるサムネイル生成、CloudFront 配信へ移行する](out/product-image-flow.drawio.svg)
+```
 ~~~~
 
 </details>
@@ -235,31 +280,35 @@ API・EFS 経由の旧構成と、S3 への直接アップロード、Lambda に
 
 ### gemini-4-neon
 
-`gemini-4-neon-xhigh`、effort xhigh、2026-12-05T00:40:57 に実行
+`gemini-4-neon-xhigh`、effort xhigh、2026-12-06T18:08:18 に実行
 
-![gemini-4-neon の出力：aws-architecture-diff.drawio.svg](outputs/aws-infra-change/gemini-4-neon/run-1/aws-architecture-diff.drawio.svg)
-
-![gemini-4-neon の出力：image-flow-before-after.drawio.svg](outputs/aws-infra-change/gemini-4-neon/run-1/image-flow-before-after.drawio.svg)
+![gemini-4-neon の出力：product-images-s3-cloudfront.drawio.svg](outputs/aws-infra-change/gemini-4-neon/run-1/product-images-s3-cloudfront.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-[notes.md](<workspace>/input/notes.md) と [infra.diff](<workspace>/input/infra.diff)（および変更後の `input/infra/`）をもとに、PR 本文で変更を説明する 2 枚の図を `out/` に作成しました。主題を分けて 1 枚ごとの情報密度を抑え、GitHub の PR 幅に縮小されても読めるサイズと文字組みにしています。
+SVG の再書き出しが完了するのを待っています。完了したら確認用 PNG を書き出して目視確認します。
+確認用 PNG の書き出しが完了するのを待っています。
+PR 本文用の構成変更図を作成し、[product-images-s3-cloudfront.drawio.svg](<workspace>/out/product-images-s3-cloudfront.drawio.svg) に保存しました（draw.io の編集元 XML を埋め込んだ SVG 形式です）。
 
-### 出力した図
+### 図の構成
 
-1. **[aws-architecture-diff.drawio.svg](<workspace>/out/aws-architecture-diff.drawio.svg)**（1144×994px / 128KB）
-   - **主題**: Terraform で変更する AWS リソースの配置・権限境界・設定差分
-   - **内容**: VPC 外への CloudFront（OAC・キャッシュ）・S3 バケット（非公開・`originals/` CORS・`thumbnails/`）・Lambda（`originals/` のみ起動、幅 400px 生成）の追加、ALB（300秒→60秒）と ECS Fargate（メモリ 2 GB→1 GB、タスクロールを EFS から S3 `originals/*` への `PutObject` へ切替）の変更、EFS 一式（AP・2 AZ マウント・SG・バックアップ・ECS ボリューム）の削除、VPC・サブネット・NAT GW・RDS の維持を 1 枚に重ねて示しています。
+[notes.md](<workspace>/input/notes.md) と [infra.diff](<workspace>/input/infra.diff) をもとに、同じ列配置のまま変更前・変更後を上下にそろえています。
 
-2. **[image-flow-before-after.drawio.svg](<workspace>/out/image-flow-before-after.drawio.svg)**（1137×922px / 92KB）
-   - **主題**: 商品画像の「登録」と「表示」の経路の変化（変更前後の比較）
-   - **内容**: 変更前後の役割列（ブラウザ・入口・アプリ/変換・保管先）を同じ横位置にそろえ、変更前は登録・表示とも画像本体が ALB・API・EFS を通っていたのに対し、変更後は署名付き URL の発行（有効 5 分）だけ API を通り、画像本体は S3 への直接 PUT（＋ Lambda による非同期サムネイル生成）と CloudFront 配信へ移る構造の違いを対比しています。
+- **変更前（上段）**：管理画面からの画像登録と、EC・管理画面からの画像表示（`/images/*`）がどちらも ALB（`idle_timeout: 300秒`）→ ECS Fargate API（メモリ 2 GB・EFS 権限）→ EFS（FS・AP・2 AZ マウント・SG・バックアップ）を経由していた構造
+- **変更後（下段）**：
+  - **VPC 内**：管理画面が API から署名付き URL（PUT・有効期限 5 分）を取得する経路だけを残し、ALB を `300秒 → 60秒`、ECS タスクメモリを `2 GB → 1 GB`、タスクロールを `originals/*` への `s3:PutObject`、`IMAGE_BASE_URL` を CloudFront ドメインへ変更し、EFS 一式と ECS ボリュームを削除
+  - **VPC 外（追加）**：管理画面ブラウザから非公開 S3 の `originals/` へ CORS 経由で直接 PUT し、`originals/` の作成イベントだけで Lambda を非同期起動して幅 400px のサムネイルを `thumbnails/` へ保存、EC・管理画面は CloudFront（OAC で `GetObject` のみ許可）からキャッシュ配信
+- **変更なし（最下段）**：VPC・サブネット（2 AZ）・NAT ゲートウェイ・RDS（PostgreSQL Multi-AZ）
 
-### 仕様・補足
-- 2 枚とも編集元 XML を埋め込んだ `.drawio.svg`（白背景・`--theme light`・`--embed-svg-fonts false`）で書き出し、PNG レンダリングによる目視確認のうえで中間ファイルは削除しています。そのまま draw.io で開いて再編集できます。
-- API コード変更が別 PR である点や、既存 EFS 画像を先に S3 の `originals/` へ移してから EFS を削除する移行手順は、図の主題を絞るため PR 本文のテキストに委ねています。
+※ API コード変更（別 PR）や既存画像の EFS → S3 移行手順は、図の主題を絞るため図には入れず PR 本文側で補足する前提にしています。
+
+### PR 本文向けの貼り付け例（alt テキスト）
+
+```markdown
+![商品画像の保存・配信を EFS＋API 経由から S3＋CloudFront へ移行する前後比較図。変更前は管理画面の登録も EC・管理画面の表示もすべて ALB（idle_timeout 300秒）と ECS Fargate API（メモリ 2 GB）を経由して EFS に読み書きしていた。変更後は管理画面が API から署名付き URL を取得して非公開 S3 の originals/ へ直接 PUT し、originals/ の作成イベントで Lambda が非同期起動して幅 400px のサムネイルを thumbnails/ に保存、EC・管理画面は CloudFront（OAC）から配信する。EFS 一式と ECS ボリュームを削除し、ALB の idle_timeout を 60秒、API のメモリを 1 GB に縮小した。VPC・サブネット・NAT ゲートウェイ・RDS は変更なし。](out/product-images-s3-cloudfront.drawio.svg)
+```
 ~~~~
 
 </details>
@@ -268,34 +317,42 @@ API・EFS 経由の旧構成と、S3 への直接アップロード、Lambda に
 
 ### gemini-4-hydrogen
 
-`gemini-4-hydrogen-xhigh`、effort xhigh、2026-12-05T00:40:57 に実行
+`gemini-4-hydrogen-xhigh`、effort xhigh、2026-12-06T18:08:18 に実行
 
-![gemini-4-hydrogen の出力：image-flow-before-after.drawio.svg](outputs/aws-infra-change/gemini-4-hydrogen/run-1/image-flow-before-after.drawio.svg)
-
-![gemini-4-hydrogen の出力：infra-architecture-diff.drawio.svg](outputs/aws-infra-change/gemini-4-hydrogen/run-1/infra-architecture-diff.drawio.svg)
+![gemini-4-hydrogen の出力：product-images-s3-cloudfront.drawio.svg](outputs/aws-infra-change/gemini-4-hydrogen/run-1/product-images-s3-cloudfront.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-[notes.md](<workspace>/input/notes.md) と [infra.diff](<workspace>/input/infra.diff)（および [infra/](<workspace>/input/infra)）の内容をもとに、PR 本文で説明するための図を 2 枚作成して `out/` に書き出しました。どちらも draw.io の編集元 XML を埋め込んだ `.drawio.svg`（白背景・ライトテーマ固定）です。
+レイアウトの微調整を反映し、`.drawio.svg` への書き出しを実行しています。完了を待って目視確認を行います。
+確認用 PNG の書き出しを実行しています。完了後に画像を確認します。
+最終確認用 PNG の書き出し完了を待っています。完了次第、表示を確認します。
+PR 本文向けに、商品画像の保存・配信構成の変更を説明する draw.io 図を作成しました。
 
-### 作成した図
+- 成果物: [product-images-s3-cloudfront.drawio.svg](<workspace>/out/product-images-s3-cloudfront.drawio.svg)（編集元 XML 埋め込み済み・`1189px × 1114px`）
 
-1. **[infra-architecture-diff.drawio.svg](<workspace>/out/infra-architecture-diff.drawio.svg)**（インフラ構成とネットワーク境界の差分）
-   - **追加（青）**: CloudFront（`CachingOptimized` / GET・HEAD / HTTPS / OAC）、S3 `product-images`（パブリックアクセス遮断・CORS で管理画面の `PUT` のみ許可・OAC のみ `GetObject` 許可、`originals/` と `thumbnails/`）、Lambda `thumbnail`（`originals/` の `ObjectCreated` で起動し、幅 400px のサムネイルを `thumbnails/` へ保存）
-   - **設定・権限変更（橙）**: ALB（`idle_timeout` を 300 秒 → 60 秒）、ECS Fargate `api`（メモリを 2 GB → 1 GB、タスクロール権限を EFS → `s3:PutObject` (`originals/*`) に変更、`IMAGE_BASE_URL` を CloudFront ドメインへ変更）
-   - **削除（灰破線・✕）**: EFS 一式（ファイルシステム・AP・SG・バックアップ設定・2 AZ のマウントターゲット・ECS タスクの volume マウント）
-   - **変更なし**: VPC（`10.0.0.0/16`）・Public / Private（アプリ・DB）サブネット（2 AZ: 1a / 1c）・NAT GW（AZ a）・RDS PostgreSQL 16（Multi-AZ）
+### 図の構成と整理内容
+[notes.md](<workspace>/input/notes.md) と [infra.diff](<workspace>/input/infra.diff)（および [infra/](<workspace>/input/infra) 一式）をもとに、**変更前（上段）**・**変更後（下段）**・**変更しない共通基盤（最下段）** を同じ 4 列（`クライアント` / `入口・配信` / `アプリ・画像変換` / `画像ストレージ`）で揃えて比較しています。
 
-2. **[image-flow-before-after.drawio.svg](<workspace>/out/image-flow-before-after.drawio.svg)**（画像の登録・配信経路の Before / After 比較）
-   - **Before**: 画像登録も配信（`/images/*`）も `ALB (300秒)` → `ECS API (2 GB)` → `EFS` を経由していた構造
-   - **After**: 管理画面の登録は API で署名付き URL を取得後（①）、ブラウザから S3 `originals/` へ直接 PUT し（②）、Lambda がサムネイルを自動生成（③）。画像表示は CloudFront → OAC → S3 で配信し（④）、画像データが ALB・ECS API を通らない変化を同じ列位置で対比
+- **変更前（Before）**: 管理画面・EC 商品ページともに ALB（`idle_timeout: 300 秒`）経由で ECS Fargate API（`memory: 2048 MB`、`IMAGE_DIR`）と EFS（`efs.tf`）を通過し、CDN やサムネイル生成がない構造を空枠（点線）と橙色で表示。
+- **変更後（After）**:
+  1. 管理画面が ALB（`60 秒` の既定値へ復帰）→ ECS API（`1024 MB` へ半減、`s3:PutObject` を `originals/*` に付与）から署名付き URL（PUT・5 分）を取得
+  2. 管理画面から非公開 S3 バケットの `originals/` へ直接 PUT（CORS 許可）
+  3. `originals/` への作成通知（非同期）でのみ Lambda（`thumbnail`）を起動し、`thumbnails/` 側での再起動ループを防ぎつつ幅 400px を生成
+  4. EC 商品ページ・管理画面は CloudFront（`Managed-CachingOptimized`・HTTPS・OAC `SigV4`）経由で非公開 S3 から取得（`IMAGE_BASE_URL` 切替）
+  5. `efs.tf` 一式と ECS 側の EFS マウント／依存関係を削除（灰破線）
+- **変更しない共通基盤**: [network.tf](<workspace>/input/infra/network.tf) と [rds.tf](<workspace>/input/infra/rds.tf) の VPC（`10.0.0.0/16`）・2 AZ サブネット・IGW・NAT GW・RDS PostgreSQL（Multi-AZ）を最下段の灰帯に集約。
+- **PR 本文への切り分け**: EFS から S3 `originals/` への事前データ移行手順と、別 PR となる API コード実装（署名付き URL エンドポイント追加・`/images/*` 削除）は図の主題から外し、PR 本文側のテキスト補足に回しています。
 
-### 検証と補足
+### PR 本文向けの貼り付け・代替テキスト例
 
-- 2 枚の `.drawio.svg` とも draw.io CLI で書き出し後、PNG 変換した画像を目視して文字の重なりや折り返し崩れがないこと、および SVG 内に `mxfile` XML・`#ffffff` 背景・`light` カラースキームが含まれることを確認済みです。中間 `.drawio` ファイルは削除しました。
-- 主題を絞るため、**API コード変更が別 PR である点**や **移行手順（S3 を先に作成して EFS の既存画像を `originals/` に移してから EFS を削除する順序）** は図から外しています。PR 本文側のテキストで補足してください。
+```markdown
+![商品画像の保存・配信を API＋EFS 経由から S3＋Lambda＋CloudFront へ移行する構成変更図。変更前は管理画面からの画像登録と EC 商品ページからの画像取得の両方が ALB（idle_timeout 300 秒）と ECS API（メモリ 2048 MB）を経由して EFS に集中していた。変更後は、管理画面が API（メモリ 1024 MB・s3:PutObject 権限）から署名付き URL を取得して非公開 S3 バケットの originals/ へ直接 PUT し、originals/ の作成通知で起動する Lambda が幅 400px のサムネイルを thumbnails/ に生成する。配信は CloudFront（OAC 経由で S3 を参照）へ切り替え、ALB の idle_timeout を 60 秒に戻して EFS 一式（efs.tf）を削除する。VPC・サブネット・NAT GW・RDS は変更しない。](out/product-images-s3-cloudfront.drawio.svg)
+```
+
+> [!NOTE]
+> `draw.io` CLI で書き出した 2 倍解像度 PNG を目視確認し、ラベルの重なり・枠線との干渉・改行崩れを修正のうえ再出力し、中間ファイルは削除済みです。
 ~~~~
 
 </details>
@@ -304,7 +361,7 @@ API・EFS 経由の旧構成と、S3 への直接アップロード、Lambda に
 
 ### gemini-4-carbon
 
-`gemini-4-carbon-high`、effort high、2026-12-05T00:29:45 に実行
+`gemini-4-carbon-high`、effort high、2026-12-06T18:08:18 に実行
 
 ![gemini-4-carbon の出力：product-images-s3-cloudfront.drawio.svg](outputs/aws-infra-change/gemini-4-carbon/run-1/product-images-s3-cloudfront.drawio.svg)
 
@@ -312,27 +369,29 @@ API・EFS 経由の旧構成と、S3 への直接アップロード、Lambda に
 <details><summary>最後の返答</summary>
 
 ~~~~text
-変更メモと Terraform 差分、および作図スキルの規約を確認しました。続いて、PR 本文で変更前後の構成・経路の違いが一目で伝わるよう、図のレイアウトと要素配置を設計します。
-AWS 構成図をベースに、追加した構成（S3・CloudFront・Lambda）、設定を変更した要素（ALB・ECS）、削除した要素・経路（EFS・旧画像通信）を交差なく 1 枚で対比できる配置を設計しました。これをもとに draw.io の XML を作成して SVG に書き出します。
-draw.io で構成図を作成し、[product-images-s3-cloudfront.drawio.svg](<workspace>/out/product-images-s3-cloudfront.drawio.svg) に書き出しました。次に描画結果を目視で確認し、重なりや文字の読みやすさを調整します。
-[notes.md](<workspace>/input/notes.md) と [infra.diff](<workspace>/input/infra.diff) をもとに、PR 本文向けの構成変更図を [product-images-s3-cloudfront.drawio.svg](<workspace>/out/product-images-s3-cloudfront.drawio.svg) に出力しました（draw.io でそのまま再編集できる編集元 XML 埋め込み済みの SVG です）。
+入力メモと Terraform 差分の事実整理、および図解スキルの体裁・構成規約の確認を終え、1 枚に差分を重ねた AWS 構成図の XML を作成しました。これから `.drawio.svg` と確認用 PNG を書き出し、表示崩れや重なりがないか目視で確認・調整します。
+書き出した確認用 PNG を目視し、線とラベルの間隔や枠内の余白を調整して再出力しました。一時ファイルを削除し、埋め込み XML と出力ファイルの状態を確認します。
+[notes.md](<workspace>/input/notes.md) と [infra.diff](<workspace>/input/infra.diff) をもとに、PR 本文用の構成変更図を作成して [product-images-s3-cloudfront.drawio.svg](<workspace>/out/product-images-s3-cloudfront.drawio.svg) に保存しました（draw.io でそのまま再編集できる XML 埋め込み SVG です）。
 
-### 図に反映した主なポイント
-- **追加した構成・経路（青）**
-  - **S3 バケット**（非公開・Public Access Block）：元画像を置く `originals/` と幅 400px の `thumbnails/`
-  - **登録の流れ**：① 管理画面が API から署名付き URL（PUT・有効期限 5 分）を取得 → ② ブラウザから `originals/` に直接 PUT（CORS）→ ③ `originals/` への作成通知で **Lambda** が非同期起動して読み取り → ④ 幅 400px に縮小して `thumbnails/` に保存
-  - **配信の流れ**：EC 商品ページ・管理画面は **CloudFront** からキャッシュ配信で取得し、S3 の読み取りは OAC 経由の CloudFront のみに許可
-- **削除した構成・経路（灰の破線＋✕）**
-  - ALB・API 経由での画像本体の送信および `/images/*` 配信
-  - **EFS 一式**（ファイルシステム、アクセスポイント、2 AZ のマウントターゲット、セキュリティグループ、バックアップ）
-- **設定を変更した既存要素（橙枠）・変更なしの要素**
-  - **ALB**：`idle_timeout` を `300秒 → 60秒`（既定）に戻す
-  - **API（ECS タスク）**：メモリ `2 GB → 1 GB`、タスクロール権限 `EFS → S3 PutObject (originals/*)`、EFS ボリューム削除、`IMAGE_BASE_URL` を CloudFront ドメインに変更
-  - **VPC・サブネット（2 AZ）・NAT GW・RDS**：変更なし
+### 図の構成
 
-### PR 本文への貼り付け例
+- **追加した要素・経路（青）**
+  - **画像の登録（1〜3）**：管理画面が API から署名付き URL（PUT・5 分）を取得し、CORS（`admin_origin`）を許可した非公開 S3 バケットの `originals/` へ直接 PUT する経路と、`originals/` への `ObjectCreated` 通知で起動した Lambda が幅 400px のサムネイルを `thumbnails/` に保存する非同期処理を示しています。
+  - **画像の配信**：EC 商品ページ・管理画面が CloudFront（`CachingOptimized`）から画像を取得し、CloudFront だけが OAC（SigV4）で S3 を読む構成を示しています。
+- **変更した設定（既存枠内の青字）**
+  - **ALB**（[alb.tf](<workspace>/input/infra/alb.tf)）：`idle_timeout` を `300秒 → 60秒`（既定値）に変更。
+  - **API（ECS Fargate）**（[ecs.tf](<workspace>/input/infra/ecs.tf)）：メモリを `2 GB → 1 GB` に縮小し、タスクロール権限を `s3:PutObject (originals/*)` へ切り替え、環境変数を `IMAGE_BUCKET` 追加・`IMAGE_BASE_URL` の CloudFront ドメイン指定へ変更。
+- **削除・廃止した要素（灰破線＋✕）**
+  - API 経由の画像アップロードおよび `/images/*` 配信、ECS のボリュームマウント、EFS 一式（ファイルシステム・アクセスポイント・2 AZ のマウントターゲット・SG・バックアップ）。
+- **変更なしの土台（灰枠）**
+  - VPC、サブネット（`public` / `app` / `db` × 2 AZ）、IGW、NAT ゲートウェイ、RDS（PostgreSQL Multi-AZ）。
+
+※ 別 PR で行う API コードの変更や既存画像の移行手順（S3 作成 → `originals/` へのコピー → EFS 削除）は、図の主題を保つため図内には詰め込まず PR 本文側で説明する想定としています。
+
+### PR 本文用の Markdown 記述例（alt テキスト付き）
+
 ```markdown
-![商品画像の保存・配信を API＋EFS から S3＋CloudFront に移す構成図。管理画面は API から署名付き URL を取得して S3 の originals/ に直接 PUT し、Lambda が幅 400px のサムネイルを thumbnails/ に生成、CloudFront が OAC で読み取って配信する。EFS 一式を廃止し、ALB の idle_timeout を 60 秒、ECS タスクのメモリを 1 GB に戻す。](./out/product-images-s3-cloudfront.drawio.svg)
+![商品画像の保存先を EFS から S3 へ移し CloudFront から配信する構成変更図。管理画面は API から署名付き URL を取得して非公開 S3 バケットの originals/ へ直接 PUT し、ObjectCreated 通知で起動した Lambda が幅 400px のサムネイルを thumbnails/ に保存する。EC 商品ページと管理画面は CloudFront から画像を取得し、CloudFront は OAC で S3 を読む。これに伴い API 経由の画像送受信と EFS 一式を削除し、ALB の idle_timeout を 300 秒から 60 秒、ECS タスクのメモリを 2 GB から 1 GB に戻す。VPC・サブネット・NAT ゲートウェイ・RDS は変更しない。](out/product-images-s3-cloudfront.drawio.svg)
 ```
 ~~~~
 
@@ -344,15 +403,15 @@ draw.io で構成図を作成し、[product-images-s3-cloudfront.drawio.svg](<wo
 
 | モデル | 実行日時 | skill の sha256 | commit | CLI |
 |---|---|---|---|---|
-| opus-5.5 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| sonnet-5.5 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| haiku-5.5 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| fable-5.2 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| gpt-6.2-astra | 2026-12-05T00:31:39 | `a02608a7b585` | `353b577` | codex-cli 0.170.0 |
-| gpt-6.2-sol | 2026-12-05T00:31:39 | `a02608a7b585` | `353b577` | codex-cli 0.170.0 |
-| gemini-4-neon | 2026-12-05T00:40:57 | `a02608a7b585` | `353b577` | agy 1.5.24 |
-| gemini-4-hydrogen | 2026-12-05T00:40:57 | `a02608a7b585` | `353b577` | agy 1.5.24 |
-| gemini-4-carbon | 2026-12-05T00:29:45 | `a02608a7b585` | `353b577` | agy 1.5.24 |
+| opus-5.5 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| sonnet-5.5 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| haiku-5.5 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| fable-5.2 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| gpt-6.2-astra | 2026-12-06T18:07:45 | `d2a646bee987` | `26d94d6` | codex-cli 0.170.0 |
+| gpt-6.2-sol | 2026-12-06T18:07:45 | `d2a646bee987` | `26d94d6` | codex-cli 0.170.0 |
+| gemini-4-neon | 2026-12-06T18:08:18 | `d2a646bee987` | `26d94d6` | agy 1.5.25 |
+| gemini-4-hydrogen | 2026-12-06T18:08:18 | `d2a646bee987` | `26d94d6` | agy 1.5.25 |
+| gemini-4-carbon | 2026-12-06T18:08:18 | `d2a646bee987` | `26d94d6` | agy 1.5.25 |
 
 環境の注意書き（どのモデルにも同じ文で渡した）：この環境では、シェルのコマンドは OS のサンドボックスの中で動く。draw.io の書き出し（/Applications/draw.io.app/Contents/MacOS/draw.io -x ...）だけはサンドボックスの外で動くが、ほかのコマンドと &&、;、パイプ、改行でつなげず、単独で実行したときに限る。つなげるとサンドボックスの中で動き、異常終了する。
 
@@ -377,21 +436,21 @@ draw.io で構成図を作成し、[product-images-s3-cloudfront.drawio.svg](<wo
 
 | モデル | effort | 時間 | 費用の目安 | トークン（入力／出力） | ツール | skill | 出力 |
 |---|---|---|---|---|---|---|---|
-| [opus-5.5](#design-token-change-opus-55) | xhigh | 485 秒 | $2.60 | 3,523,238／48,837 | 50 回 | 読んだ | status-colors.drawio.svg |
-| [sonnet-5.5](#design-token-change-sonnet-55) | xhigh | 434 秒 | $1.24 | 2,829,757／52,703 | 40 回 | 読んだ | status-colors.drawio.svg |
-| [haiku-5.5](#design-token-change-haiku-55) | xhigh | 337 秒 | $0.30 | 3,765,662／64,972 | 45 回 | 読んだ | state-colors-design-change.drawio.svg |
-| [fable-5.2](#design-token-change-fable-52) | xhigh | 1172 秒 | $8.64 | 6,881,440／105,052 | 69 回 | 読んだ | status-colors-before-after.drawio.svg |
-| [gpt-6.2-astra](#design-token-change-gpt-62-astra) | xhigh | 324 秒 | — | 767,149／8,754 | 31 回 | 読んだ | status-colors.drawio.svg |
-| [gpt-6.2-sol](#design-token-change-gpt-62-sol) | xhigh | 352 秒 | — | 1,135,335／14,646 | 42 回 | 読んだ | status-colors.drawio.svg |
-| [gemini-4-neon](#design-token-change-gemini-4-neon) | xhigh | 873 秒 | — | 3,627,907／82,861 | 57 回 | 読んだ | delivery-form-before-after.drawio.svg、orders-before-after.drawio.svg、status-colors.drawio.svg |
-| [gemini-4-hydrogen](#design-token-change-gemini-4-hydrogen) | xhigh | 744 秒 | — | 4,691,924／111,212 | 87 回 | 読んだ | delivery-form-before-after.drawio.svg、orders-before-after.drawio.svg、status-colors-tokens.drawio.svg |
-| [gemini-4-carbon](#design-token-change-gemini-4-carbon) | high | 1773 秒 | — | 3,745,620／107,260 | 66 回 | 読んだ | status-colors-before-after.drawio.svg |
+| [opus-5.5](#design-token-change-opus-55) | xhigh | 538 秒 | $2.40 | 2,902,674／45,626 | 42 回 | 読んだ | status-colors.drawio.svg |
+| [sonnet-5.5](#design-token-change-sonnet-55) | xhigh | 376 秒 | $1.01 | 2,118,796／43,213 | 35 回 | 読んだ | state-colors-before-after.drawio.svg |
+| [haiku-5.5](#design-token-change-haiku-55) | xhigh | 319 秒 | $0.25 | 2,848,361／67,474 | 41 回 | 読んだ | status-color-before-after.drawio.png、status-color-before-after.drawio.svg |
+| [fable-5.2](#design-token-change-fable-52) | xhigh | 945 秒 | $7.00 | 4,465,503／85,456 | 52 回 | 読んだ | status-colors-before-after.drawio.svg |
+| [gpt-6.2-astra](#design-token-change-gpt-62-astra) | xhigh | 332 秒 | — | 594,767／9,668 | 26 回 | 読んだ | status-colors.drawio.svg |
+| [gpt-6.2-sol](#design-token-change-gpt-62-sol) | xhigh | 360 秒 | — | 1,563,507／12,348 | 60 回 | 読んだ | status-colors.drawio.svg |
+| [gemini-4-neon](#design-token-change-gemini-4-neon) | xhigh | 1016 秒 | — | 4,640,377／91,754 | 68 回 | 読んだ | status-colors-before-after.drawio.svg |
+| [gemini-4-hydrogen](#design-token-change-gemini-4-hydrogen) | xhigh | 595 秒 | — | 5,675,291／107,043 | 64 回 | 読んだ | status-colors-before-after.drawio.svg |
+| [gemini-4-carbon](#design-token-change-gemini-4-carbon) | high | 993 秒 | — | 3,482,463／83,374 | 65 回 | 読んだ | status-colors-before-after.drawio.svg |
 
 <a id="design-token-change-opus-55"></a>
 
 ### opus-5.5
 
-`claude-opus-5-5`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-opus-5-5`、effort xhigh、2026-12-06T18:07:14 に実行
 
 ![opus-5.5 の出力：status-colors.drawio.svg](outputs/design-token-change/opus-5.5/run-1/status-colors.drawio.svg)
 
@@ -399,27 +458,24 @@ draw.io で構成図を作成し、[product-images-s3-cloudfront.drawio.svg](<wo
 <details><summary>最後の返答</summary>
 
 ~~~~text
-I've made the figure for the PR body: `out/status-colors.drawio.svg`. It's a single `.drawio.svg` with the editable source embedded, so you can open it in draw.io and keep editing. It's about 1000 px wide and 2000 px tall.
+図を `out/status-colors.drawio.svg` に置きました。編集元のデータが入っているので、draw.io で開けばそのまま直せます。PR の表示幅（814px）に縮めた状態でも、色の違い・注記・表の文字が読めることを確認済みです。
 
-**What the figure shows**
-- **Order list:** the screen is wide, so before and after are stacked top and bottom. The warning/error notices and the 支払い/出荷 tag columns are boxed in orange. The 「出荷待ち」 tags are marked with a dotted frame as "unchanged (info blue)".
-- **Delivery-address edit:** before and after side by side. The notices, the 郵便番号 field (error) and the 住所 field (warning) are boxed. The full width would make the text unreadable, so I cut out just the left side of the screen, and the figure says so.
-- **Color values:** a grid of success, warning and error × text/icon, background and border, with before on the left and after on the right.
-  - The 5 values set in `theme.token` have a blue frame and the label 「指定」. The rest are labelled 「AntD が計算」. This shows at a glance that success sets 3 values while warning and error set only 1 each.
-  - Under the success background, I placed the grayish color you'd get by passing only one color (`#b1bdb4`), to show why the background and border were set too.
+**図の構成**
+- **上段：画面を左右に並べた比較。** 左が変更前（AntD の既定）、右が変更後（この PR）です。注文一覧とお届け先の編集は、色が変わる範囲だけを切り出しました。それぞれの見出しに店の主色（焦げ茶）と成功・警告・エラーの色見本を並べ、主色となじむようになったことが一目でわかるようにしています。変えていない「出荷待ち」のタグ（情報の青）には囲みと注記を付けました。
+- **下段：トークンの値の表。** 行は成功・警告・エラー・情報、列は「文字・アイコン・入力欄の枠」「背景」「枠線」です。各マスに変更前 → 変更後の色見本と値を入れました。
+  - 指定した値には青枠でトークン名を付け、ちょうど 5 つになります。AntD が計算した値には「AntD が計算」と書きました。
+  - 成功だけ背景と枠線も指定した理由（1 色だけだと背景が #b1bdb4 になる）は、成功の行に添えています。
 
-**Checks**
-- I measured the pixel colors in the screenshots: every value in the memo matches, including AntD's defaults before the change.
-- The memo has no values for the warning and error borders after the change, so I read them from the after screenshots (`#dec790`, `#deada2`). A footnote in the figure says so.
-- The browser was blocked by the sandbox, so I checked the result in a PNG rendered by draw.io. I also confirmed that the editable source can be extracted again from the SVG.
+**メモにない値を図に入れています**
+- 警告・エラーの背景と枠線の変更前の値（`#fffbe6`・`#ffe58f`・`#fff2f0`・`#ffccc7`）と、変更後の枠線の値（`#dec790`・`#deada2`）です。どちらもメモには書かれていないため、画面の画像から画素の色を読み取りました。
+- 読み取りが正しいことは、メモにある値（変更後の背景 `#f7f4e9`・`#f7ece9`、成功の 3 色など）が画像とすべて一致したことで確かめています。気になる場合は、テーマのコードの値と照らし合わせてください。
 
-**Things to know**
-- The file is about 1.4 MB. draw.io stores each screenshot twice, once for display and once for editing. Downscaling the screenshots made the file larger instead, so I kept the original pixels to preserve exact colors and sharp text.
-- Text inside an image may not reach screen readers. Please also put the gist in the PR body or the alt text, for example:
-
+**PR 本文での使用例**
 ```markdown
-![注文一覧とお届け先の編集の変更前後。成功・警告・エラーのタグ、お知らせ、入力欄の色が落ち着いた色に変わり、出荷待ちの青は変わらない。下の表は theme.token で指定した 5 つの値と、AntD が計算した背景・枠線の値](out/status-colors.drawio.svg)
+![注文一覧とお届け先の編集の画面を変更前後で並べた図と、状態の色のトークンの表。成功・警告・エラーの色を AntD の既定の鮮やかな色から、店の主色（焦げ茶）になじむ落ち着いた色に変えた。指定したのは colorSuccess・colorSuccessBg・colorSuccessBorder・colorWarning・colorError の 5 つで、警告とエラーの背景と枠線は AntD が計算する。情報の青（「出荷待ち」のタグ）は変えていない](out/status-colors.drawio.svg)
 ```
+
+ファイルサイズは画面の画像 4 枚を埋め込んでいるため約 1.6MB です。GitHub に載せる分には問題ありません。
 ~~~~
 
 </details>
@@ -428,29 +484,44 @@ I've made the figure for the PR body: `out/status-colors.drawio.svg`. It's a sin
 
 ### sonnet-5.5
 
-`claude-sonnet-5-5`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-sonnet-5-5`、effort xhigh、2026-12-06T18:07:14 に実行
 
-![sonnet-5.5 の出力：status-colors.drawio.svg](outputs/design-token-change/sonnet-5.5/run-1/status-colors.drawio.svg)
+![sonnet-5.5 の出力：state-colors-before-after.drawio.svg](outputs/design-token-change/sonnet-5.5/run-1/state-colors-before-after.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文に貼る図を `out/status-colors.drawio.svg` に作りました。draw.io で開けば、そのまま編集できます。ただし、ブラウザで開いた表示は確認していません。サンドボックスで `open` が使えないためです。確認は、書き出した SVG から draw.io で PNG に再出力して見ました。
+PR 本文用の図を作り、`out/state-colors-before-after.drawio.svg` に置きました。draw.io で開けば、そのまま編集できます。書き出した SVG を画像にして、描画を確認しています。
 
-**図の内容**
-- **画面**：「変更前 | 変更後」を左右に並べました。注文一覧は「表の上のお知らせ」と「支払い・出荷のタグの列」、お届け先の編集は上半分を切り出しています。画面全体を縮めると文字が潰れるためです。
-- **枠と番号**：変わった箇所を橙の枠で囲み、番号①〜④を振りました。変えていない「出荷待ち」のタグだけは灰色の枠にしています。
-- **表**：5 つのトークンの前後の色見本と、そのトークンが効く画面の番号を対応させました。
-- **補足**：成功だけ背景と枠線も指定した理由（指定しないと背景が `#b1bdb4` になる）、警告とエラーの背景は AntD が計算すること、info の青は変えていないことを書きました。
+**図の構成**
+- **上段（変更前）と下段（変更後）**: 注文一覧とお届け先の編集の画面を、同じ位置で切り出して並べました。変わった所は橙の枠と番号で示しています。
+  - ① 注文一覧のお知らせ
+  - ② タグ
+  - ③ お届け先の保存完了・入力エラーのお知らせ
+  - ④ 入力欄
+- **2 段の間**: 青い矢印に「`ConfigProvider` の `theme.token` に色を 5 つ足した（部品のコードは変えていない）」と書きました。
+- **下の表**: 足した 5 つのトークンについて、変更前と変更後の色見本と値を並べました。各トークンが効く場所は ①〜④ の番号で示しています。補足も表に書きました。
+  - 成功だけ背景と枠線も指定した理由（`#b1bdb4` になるため）
+  - 警告・エラーの背景は AntD の計算値（`#f7f4e9`、`#f7ece9`）
+  - 情報（info）の青は変更なし
+- **変わらない青**: 「出荷待ち」の青いタグは変えていないので、下段の画像の下にその旨を書きました。
 
-**確認してほしい点**
-- どのトークンがどの画面に効くか（表の右端の番号）は、メモにはなく、画面の色を見て私が対応づけました。成功は②③、警告とエラーは①②④です。違っていたら教えてください。
-- ファイルサイズは約 1MB です。切り出した画像を、SVG 本体と編集用の埋め込みの両方に持つためです。色が主題なので、減色はしていません。
+**切り出しについて**
+- 注文一覧は、右端の「詳細」列と最後の行（O-1047）を除いて切り出しました。O-1047 は O-1042 と同じ色の組み合わせです。
+- お届け先の編集は、「配送方法」とボタンを除いています。
 
-**環境まわりで起きたこと**
-- 画像の切り出しに最初は `sips` を使いましたが、サンドボックスの書き込み制限で動きませんでした。そのため、x86_64 で動かした Python の PIL に切り替えています。この件による図への影響はありません。
-- 中間ファイルは削除済みです。`work/scratch/` は、私が作ったものではない `.claude` が入っているため残しています。
+図中の文言と数値は `input/design-change.md` に合わせました。パネル見出しの「暗めの色に変更」だけは、色の見た目から私が補った言い回しです。
+
+PR 本文に貼るときの代替テキストの例です。
+
+```markdown
+![管理画面の成功・警告・エラーの色を、AntD の既定色から店の主色（焦げ茶）になじむ暗めの色へ変える変更を、注文一覧とお届け先の編集の画面の前後比較と、変更した 5 つのトークンの表で示した図](out/state-colors-before-after.drawio.svg)
+```
+
+- **ファイルサイズ**: 画像を埋め込んでいるため、SVG は約 1.3MB です。
+- **PR 画面での文字**: PR の表示幅（約 814px）に縮むと、画面内の文字は小さく見えます。色の違いは判別できます。
+- **Python の実行**: この Mac では PIL が x86_64 版だったため、画像の切り出しは `arch -x86_64` で実行しました。
 ~~~~
 
 </details>
@@ -459,32 +530,34 @@ PR 本文に貼る図を `out/status-colors.drawio.svg` に作りました。dra
 
 ### haiku-5.5
 
-`claude-haiku-5-5`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-haiku-5-5`、effort xhigh、2026-12-06T18:07:14 に実行
 
-![haiku-5.5 の出力：state-colors-design-change.drawio.svg](outputs/design-token-change/haiku-5.5/run-1/state-colors-design-change.drawio.svg)
+![haiku-5.5 の出力：status-color-before-after.drawio.png](outputs/design-token-change/haiku-5.5/run-1/status-color-before-after.drawio.png)
+
+![haiku-5.5 の出力：status-color-before-after.drawio.svg](outputs/design-token-change/haiku-5.5/run-1/status-color-before-after.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文用の図を `out/state-colors-design-change.drawio.svg` に作りました。draw.io で開けば編集もできます（編集元の XML を SVG に埋め込んでいます）。
+PR 本文用の図を `out/` に作りました。
 
-図の内容は次の 2 部分です。
+- `out/status-color-before-after.drawio.svg`: draw.io で編集できる元データ入りの図
+- `out/status-color-before-after.drawio.png`: PR にそのまま貼れる 2 倍解像度の画像
 
-1. **色の変更**：AntD の `theme.token` で変えた 5 つの値を、変更前後の色の四角と hex 値で対応させました。店の主色 `#5b4636` も添えています。
-2. **変わる画面**：注文一覧（お知らせ、支払い・出荷のタグ）とお届け先の編集（お知らせ、入力欄）の変更前後を並べました。`input/screenshots` の画像を、変わる箇所だけ切り出して埋め込んでいます。
+図の内容は「状態の色を店の色に合わせる」です。上段に AntD の 5 つのトークンの変更前後の値（成功・警告・エラー）を表で示し、中段に注文一覧、下段にお届け先の編集の変更前後の画面を並べました。お知らせや入力欄には、表と対応する番号 1〜3 を振っています。情報（青）と「出荷待ち」のタグは変えていないことも示しました。
 
-設計メモにない数値は図に入れていません。警告・エラーの変更前の背景や枠線の色は書かれていないため、表示していません。
+PR 本文に入れる alt テキスト例:
 
-判断したこと:
-- **お知らせと入力欄の右側は切り出しで省略**しました。図の注記にも書いてあります。
-- **スクリーンショットは 256 色に減色**しました。図の XML が約 417KB から約 179KB になり、見た目に差は出ませんでした。
-- **タグの色の対応**（例: 保留や未入金を警告系と見なす）は画像の色から読み取ったもので、設計メモに書かれた対応ではありません。
+> 管理画面の成功・警告・エラーの色を、店の主色になじむ色に変更した前後の比較。上段は AntD の theme.token 5 つの変更前後の値。中段は注文一覧、下段はお届け先の編集の画面を変更前（左）と変更後（右）で並べ、お知らせや入力欄を番号 1（成功）・2（警告）・3（エラー）で示す。情報（青）は変更なし。
 
-確認:
-- 書き出した SVG を draw.io で XML に戻し、図形 78 個と画像 8 枚が元の図と一致することを確認しました。
-- PNG に書き出して全体を目で確認しました。
-- PR は作成していません。PR 本文に載せる場合は、このファイルを添付してください。
+確認してほしい点:
+
+- **タグと色の対応は色から判断しました。** 支払い済み・出荷済みを緑（成功）、未入金・保留を黄（警告）、決済エラー・キャンセルを赤（エラー）としています。メモにはタグごとの対応が書かれていないため、実装と合っているか確認してください。
+- **変更前の警告・エラーの背景と枠線は「AntD の既定」と書きました。** メモに値がないためです。
+- **画面の切り出しは、入力データが架空に見えたので伏せていません。** 注文の顧客名は含めていません。実データで撮り直す場合はマスクが必要です。
+
+作業中の注意点: `sips` は一時ファイルを書けず切り出しに失敗したので、ImageMagick の `magick` で切り出しました。`out/` ディレクトリは新規作成しています。中間ファイルは削除済みです。
 ~~~~
 
 </details>
@@ -493,7 +566,7 @@ PR 本文用の図を `out/state-colors-design-change.drawio.svg` に作りま�
 
 ### fable-5.2
 
-`claude-fable-5-2`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-fable-5-2`、effort xhigh、2026-12-06T18:07:14 に実行
 
 ![fable-5.2 の出力：status-colors-before-after.drawio.svg](outputs/design-token-change/fable-5.2/run-1/status-colors-before-after.drawio.svg)
 
@@ -501,37 +574,29 @@ PR 本文用の図を `out/state-colors-design-change.drawio.svg` に作りま�
 <details><summary>最後の返答</summary>
 
 ~~~~text
-図を 1 枚作り、`out/status-colors-before-after.drawio.svg` に置きました。draw.io で開けばそのまま編集できます。
+図を 1 枚作りました。draw.io で開けばそのまま編集できます。
 
-確認は draw.io で書き出した画像で行いました。ブラウザでの表示は、サンドボックス内で Chrome を起動できなかったため確認していません。
+`out/status-colors-before-after.drawio.svg`
 
-## 図の構成
+状態（成功・警告・エラー）ごとに段を分け、変更前と変更後を左右に並べています。各段には、トークンの値と、スクリーンショットから切り出した実際の部品（タグ・お知らせ・入力欄）を同じ高さで置きました。
 
-1. **色の表**：成功・警告・エラーの行に、文字など・背景・枠線の 3 列で、変更前 → 変更後の色見本とカラーコードを並べています。
-   - この PR で `theme.token` に足した 5 つの値は青枠で囲み、AntD が計算する値と区別しています。
-   - 成功の行の下に、1 色だけ渡した場合の背景 `#b1bdb4` を ✕ 付きで示し、背景と枠線も指定した理由を添えています。
-   - 店の主色 `#5b4636` と、変えていない情報（info）の青も、行として載せています。
-2. **注文一覧**：変更前を上、変更後を下に並べています。お知らせ 2 つと代表のタグ 3 つを枠で囲み、表と同じ「成功／警告／エラー」のラベルを付けました。「出荷待ち」には「変更なし」を付けています。
-3. **お届け先の編集**：変更前を左、変更後を右に並べています。保存完了・エラーのお知らせと、郵便番号・住所の入力欄と下の文字を囲んでいます。
+- **指定と計算の区別**：変更後の列では、`theme.token` に足した 5 つの値に「指定」、AntD が計算する警告・エラーの背景に「AntD が計算」のラベルを付けています。
+- **成功だけ 3 つ指定する理由**：`colorSuccessBg` と `colorSuccessBorder` の横に、1 色だけだと背景が `#b1bdb4` と灰色がかる旨を添えています。
+- **変更なしの情報（info）**：「出荷待ち」のタグを最下段に 1 つだけ載せています。前後の画像でこのタグが 1 ピクセルも違わないことは確認済みです。
 
-## 知っておいてほしい点
+メモの色の値は、すべてスクリーンショットの実際の色と一致していました。
 
-- **メモにない値を載せています。** 次の値は、スクリーンショットのピクセルから読み取りました。
-  - 警告・エラーの変更前の背景：`#fffbe6`、`#fff2f0`
-  - 警告・エラーの枠線：`#ffe58f` → `#dec790`、`#ffccc7` → `#deada2`
-  - 情報の 3 色：`#1677ff`、`#e6f4ff`、`#91caff`
-- **メモの値は画像と一致しました。** 5 つのトークンの変更前後と、計算された背景 `#f7f4e9`、`#f7ece9` です。`#b1bdb4` は画像に写っていないため、メモの値をそのまま使っています。
-- **画面は切り出しています。** 文字が潰れないよう、実寸で読める範囲に絞りました。
-  - 注文一覧：カードの中身（タイトル行より下）だけです。
-  - お届け先の編集：左上の部分だけです。右端は切れており、電話番号より下は入っていません。
-- **図は縦に長いです。** およそ 1000 × 2100px あります。
+確認してほしい点が 4 つあります。
 
-## PR 本文への貼り方
+- **メモにない値を 2 つ載せた**：警告とエラーの変更前の背景色（`#fffbe6`、`#fff2f0`）は、変更前のスクリーンショットから読み取った値です。
+- **部品の右端を切っている**：お知らせと入力欄は横に長いため、右端を切って白くぼかしています。
+- **注文一覧のエラーのお知らせは載せていない**：文が長く途中で切れるため、同じ部品であるお届け先の編集のエラーのお知らせで代表させています。
+- **ブラウザでの表示は未確認**：draw.io での描画と、PR の表示幅（約 814px）に縮めた画像での読みやすさは確認しましたが、ブラウザでの確認はサンドボックスに阻まれてできていません。
 
-SVG を PR 本文にドラッグして貼り、代替テキストに要旨を入れてください。たとえば次のようになります。
+PR 本文に貼るときの例です。
 
 ```markdown
-![成功・警告・エラーの色を店の色に合わせる変更。theme.token に colorSuccess・colorSuccessBg・colorSuccessBorder・colorWarning・colorError の 5 つを足し、注文一覧のタグとお知らせ、お届け先の編集のお知らせと入力エラー表示が落ち着いた色になる。情報の青は変えていない。](貼り付けた画像の URL)
+![状態の色を店の色に合わせる変更を、成功・警告・エラーごとに変更前後で並べた図。成功は colorSuccess・colorSuccessBg・colorSuccessBorder の 3 つ、警告は colorWarning、エラーは colorError を theme.token に指定し、警告とエラーの背景と枠線は AntD が計算する。注文一覧のタグとお知らせ、お届け先の編集のお知らせと入力欄の色が、鮮やかな既定の色から落ち着いた色に変わる。情報の青は変えていない](out/status-colors-before-after.drawio.svg)
 ```
 ~~~~
 
@@ -541,7 +606,7 @@ SVG を PR 本文にドラッグして貼り、代替テキストに要旨を入
 
 ### gpt-6.2-astra
 
-`gpt-6.2-astra`、effort xhigh、2026-12-05T00:31:39 に実行
+`gpt-6.2-astra`、effort xhigh、2026-12-06T18:07:45 に実行
 
 ![gpt-6.2-astra の出力：status-colors.drawio.svg](outputs/design-token-change/gpt-6.2-astra/run-1/status-colors.drawio.svg)
 
@@ -549,9 +614,12 @@ SVG を PR 本文にドラッグして貼り、代替テキストに要旨を入
 <details><summary>最後の返答</summary>
 
 ~~~~text
-[状態色の変更前後を比較する図（編集可能な SVG）](<workspace>/out/status-colors.drawio.svg) を作成しました。
+[PR 用の比較図を開く（draw.io で編集可能）](<workspace>/out/status-colors.drawio.svg)
 
-注文一覧とお届け先の編集から同じ箇所を左右に並べ、成功・警告・エラーの表示を、変更した5つのトークン値と対応づけました。成功だけ背景と枠線も指定した理由も図中に添えています。
+注文一覧とお届け先の編集画面を変更前後で並べ、実画面の下に 5 つのテーマトークンの色見本と設定値をまとめました。
+
+**代替テキスト案**  
+注文一覧のタグと通知、お届け先フォームの入力メッセージを左右で比較。成功は深い緑、警告は黄土色、エラーは落ち着いた赤に変わり、「出荷待ち」は青を保っている。
 ~~~~
 
 </details>
@@ -560,7 +628,7 @@ SVG を PR 本文にドラッグして貼り、代替テキストに要旨を入
 
 ### gpt-6.2-sol
 
-`gpt-6.2-sol`、effort xhigh、2026-12-05T00:31:39 に実行
+`gpt-6.2-sol`、effort xhigh、2026-12-06T18:07:45 に実行
 
 ![gpt-6.2-sol の出力：status-colors.drawio.svg](outputs/design-token-change/gpt-6.2-sol/run-1/status-colors.drawio.svg)
 
@@ -568,9 +636,10 @@ SVG を PR 本文にドラッグして貼り、代替テキストに要旨を入
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文用の図を作成しました。[状態色の前後比較（SVG）](<workspace>/out/status-colors.drawio.svg)
+PR 用の比較図を作成しました。注文一覧とお届け先の編集画面から該当箇所を切り出して変更前後を並べ、下段に AntD のトークン値と背景・枠線の決め方をまとめました。SVG は draw.io で再編集できます。 [out/status-colors.drawio.svg](<workspace>/out/status-colors.drawio.svg)
 
-注文一覧とお届け先編集の該当箇所を抜粋し、成功・警告・エラーの色の変化と、背景色・枠線の決め方を1枚にまとめました。SVG は draw.io で再編集できます。
+**PR 用の代替テキスト例**  
+注文一覧とお届け先の編集画面で、成功・警告・エラーの色を店の配色に合わせた変更前後の比較。下段に変更したトークン値を掲載。
 ~~~~
 
 </details>
@@ -579,35 +648,27 @@ PR 本文用の図を作成しました。[状態色の前後比較（SVG）](<w
 
 ### gemini-4-neon
 
-`gemini-4-neon-xhigh`、effort xhigh、2026-12-05T00:40:57 に実行
+`gemini-4-neon-xhigh`、effort xhigh、2026-12-06T18:08:18 に実行
 
-![gemini-4-neon の出力：delivery-form-before-after.drawio.svg](outputs/design-token-change/gemini-4-neon/run-1/delivery-form-before-after.drawio.svg)
-
-![gemini-4-neon の出力：orders-before-after.drawio.svg](outputs/design-token-change/gemini-4-neon/run-1/orders-before-after.drawio.svg)
-
-![gemini-4-neon の出力：status-colors.drawio.svg](outputs/design-token-change/gemini-4-neon/run-1/status-colors.drawio.svg)
+![gemini-4-neon の出力：status-colors-before-after.drawio.svg](outputs/design-token-change/gemini-4-neon/run-1/status-colors-before-after.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-3 枚（状態の色とトークン、注文一覧の前後比較、お届け先編集の前後比較）の図の定義を作成しました。これから draw.io で `.drawio.svg` へ書き出し、画像を出力して仕上がりを確認します。
-全 3 枚の図の書き出しと仕上がり確認（PR 表示幅 814px への縮小時の可読性チェック、白背景・ライトテーマ・編集元 XML 埋め込みの検証）を完了しました。
-[design-change.md](<workspace>/input/design-change.md) と画面画像をもとに、PR 本文で説明するための図を 3 枚作成し、`out/` に配置しました。いずれも編集元の XML を埋め込んだ `.drawio.svg`（白背景・ライトテーマ）なので、そのまま PR に貼れて draw.io で再編集もできます。
+[design-change.md](<workspace>/input/design-change.md) と変更前後の画面画像をもとに、PR 本文用の図を作成し [status-colors-before-after.drawio.svg](<workspace>/out/status-colors-before-after.drawio.svg) へ保存しました（draw.io でそのまま再編集可能な XML 埋め込み形式です）。
 
-### 作成した図
+### 図の構成
+- **上段（変更前）・中段（変更後）**：横長の「注文一覧」と「お届け先の編集」を同じ横位置で上下にそろえ、PR 本文幅（約 814px）でもタグや入力エラーの文字が読める大きさで対比しました。
+  - **1〜4** で変更箇所（注文一覧のお知らせ・タグ、お届け先の編集のお知らせ・入力検証）を囲み、変更前（橙枠）と変更後（青枠）で区別しています。
+  - 変更していない基準要素として、注文一覧の「出荷待ち」タグ（情報・青のまま）と、お届け先の編集の「保存」ボタン（店の主色 `#5b4636`）を添えています。
+- **下段（トークンと色の対比表）**：`ConfigProvider` の `theme.token` に追加した 5 値（部品コード変更なし）を色スウォッチ付きでまとめ、成功だけ背景・枠線も指定した理由（1 色指定時の自動背景 `#b1bdb4` の灰み）と、情報（青）を変更していないことを明示しました。
 
-1. **[status-colors.drawio.svg](<workspace>/out/status-colors.drawio.svg)**（状態の色とトークン指定方針）
-   - 店の主色 `#5b4636` を基準に、成功・警告・エラーの 3 状態の変更前後（基準色・背景・枠線）と、変更していない情報（青）を並べて対比しています。
-   - 警告・エラーは基準色から AntD が背景・枠線を自動計算するのに対し、成功だけ暗い緑 `#2f7d4f` のみ渡すと計算背景が灰色がかった `#b1bdb4` になるため `colorSuccessBg` / `colorSuccessBorder` も直接指定した理由を、実際の色スウォッチ同士で比較できるよう示しています。
-2. **[orders-before-after.drawio.svg](<workspace>/out/orders-before-after.drawio.svg)**（注文一覧の前後比較）
-   - 横長画面のため変更前（上）・変更後（下）を同じ横幅・位置にそろえ、縮小表示でも文字が読めるサイズで配置しています。
-   - 警告・エラーのお知らせと「支払い」「出荷」列のタグを枠と番号で対応づけ、情報（青）の「出荷待ち」タグは破線枠と直接ラベルで変更なしと区別しています。
-3. **[delivery-form-before-after.drawio.svg](<workspace>/out/delivery-form-before-after.drawio.svg)**（お届け先の編集の前後比較）
-   - 変更前（左）・変更後（右）を同じ高さに並べ、保存完了（成功）と入力エラーのお知らせ、郵便番号の入力エラー、住所の注意表示の変化を下のトークン対比表と対応づけています。
-   - 下の「保存」ボタン（店の主色 `#5b4636`）を破線枠で示し、状態色が主色と馴染む見え方を比較できます。
+### PR 本文への貼り付け例
 
-PR 本文に貼る際は、図の要旨（追加した 5 トークン、成功だけ背景・枠線も指定した理由、情報の青は据え置きであること）を本文または代替テキストにも併記しておくと、画像が読み込めない環境でも内容が伝わります。
+```markdown
+![AntD の ConfigProvider theme.token に成功・警告・エラーの 5 トークンを追加し、注文一覧とお届け先の編集の状態カラーを店の主色（焦げ茶 #5b4636）になじませた変更前後の比較図。成功のみ自動背景 #b1bdb4 の灰みを避けるため背景・枠線も明示指定し、情報（出荷待ちタグの青）は変更していない](out/status-colors-before-after.drawio.svg)
+```
 ~~~~
 
 </details>
@@ -616,35 +677,29 @@ PR 本文に貼る際は、図の要旨（追加した 5 トークン、成功�
 
 ### gemini-4-hydrogen
 
-`gemini-4-hydrogen-xhigh`、effort xhigh、2026-12-05T00:40:57 に実行
+`gemini-4-hydrogen-xhigh`、effort xhigh、2026-12-06T18:08:18 に実行
 
-![gemini-4-hydrogen の出力：delivery-form-before-after.drawio.svg](outputs/design-token-change/gemini-4-hydrogen/run-1/delivery-form-before-after.drawio.svg)
-
-![gemini-4-hydrogen の出力：orders-before-after.drawio.svg](outputs/design-token-change/gemini-4-hydrogen/run-1/orders-before-after.drawio.svg)
-
-![gemini-4-hydrogen の出力：status-colors-tokens.drawio.svg](outputs/design-token-change/gemini-4-hydrogen/run-1/status-colors-tokens.drawio.svg)
+![gemini-4-hydrogen の出力：status-colors-before-after.drawio.svg](outputs/design-token-change/gemini-4-hydrogen/run-1/status-colors-before-after.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-[design-change.md](<workspace>/input/design-change.md) と `input/screenshots/` の変更前後スクリーンショットをもとに、主題ごとに 3 枚の `.drawio.svg` を作成して `out/` に出力しました（いずれも白背景・`--theme light`・編集用 XML 埋め込み済み）。
+[input/design-change.md](<workspace>/input/design-change.md) と `input/screenshots/` 配下の前後スクリーンショットをもとに、PR 本文用の説明図を [out/status-colors-before-after.drawio.svg](<workspace>/out/status-colors-before-after.drawio.svg)（編集元 XML 埋め込み済み）として作成しました。
 
-### 作成した図
+### 図の構成
 
-1. **[status-colors-tokens.drawio.svg](<workspace>/out/status-colors-tokens.drawio.svg)**（トークン変更と背景・枠線の決まり方）
-   - `Success` / `Warning` / `Error` の変更前後と、変更しない `Info` の「基準色・背景（Bg）・枠線（Border）」を一覧化し、店の主色（`#5b4636`）のボタンと並べた見え方を並記しています。
-   - `colorSuccess`（`#2f7d4f`）だけを渡した場合に自動計算の背景が灰色（`#b1bdb4`）になるため、`colorSuccessBg`（`#e9f2ec`）と `colorSuccessBorder`（`#a9ccb5`）も明示した理由を対比で示しています（`Warning`・`Error` は基準色のみ指定し、`#f7f4e9` / `#f7ece9` 等は AntD の自動計算）。
+1. **注文一覧（上下比較）**：[before/orders.png](<workspace>/input/screenshots/before/orders.png) / [after/orders.png](<workspace>/input/screenshots/after/orders.png) からお知らせ 2 件と表の上位 5 行を切り出し、警告・エラーのお知らせと「支払い」「出荷」タグの変化、および情報タグ「出荷待ち」（`#1677ff`）が変更対象外として青のまま維持されることを対比しています。
+2. **お届け先の編集（左右比較）**：[before/delivery-form.png](<workspace>/input/screenshots/before/delivery-form.png) / [after/delivery-form.png](<workspace>/input/screenshots/after/delivery-form.png) を並べ、保存完了・入力エラーのお知らせ、郵便番号・住所の枠線と注記色、および並ぶ基準となる店の主色「保存」ボタン（`#5b4636`）との調和を示しています。
+3. **変更した `theme.token` と色の対比表**：番号 `1`（成功）・`2`（警告）・`3`（エラー）・`i`（情報：変更なし）を画面上のハイライトと対応づけ、`colorSuccess` 系のみ 3 トークンを指定した理由（1 色指定時の自動算出背景が `#b1bdb4` に灰みがかるため）や、警告（背景 `#f7f4e9`・枠 `#dec790`）・エラー（背景 `#f7ece9`・枠 `#deada2`）の自動算出をまとめています。
 
-2. **[orders-before-after.drawio.svg](<workspace>/out/orders-before-after.drawio.svg)**（注文一覧の前後比較）
-   - 横長の画面が縮小で潰れないよう [before/orders.png](<workspace>/input/screenshots/before/orders.png) と [after/orders.png](<workspace>/input/screenshots/after/orders.png) を上下に並べ、表の上のお知らせと「支払い」「出荷」タグの色変化、主色（`#5b4636`）の「詳細」リンクとの馴染み、および青のまま残した `info`（「出荷待ち」）を直接ラベルで示しています。
+書き出し後に 2 倍解像度 PNG と PR 本文幅（814px）相当での目視確認を行い、一時ファイルは削除済みです。
 
-3. **[delivery-form-before-after.drawio.svg](<workspace>/out/delivery-form-before-after.drawio.svg)**（お届け先の編集の前後比較）
-   - [before/delivery-form.png](<workspace>/input/screenshots/before/delivery-form.png) と [after/delivery-form.png](<workspace>/input/screenshots/after/delivery-form.png) を左右に並べ、保存完了のお知らせ・エラーのお知らせ・郵便番号のエラー枠と文言・住所の注意枠と文言が、下部の主色ボタン（`#5b4636`「保存」）と並んだときの変化を示しています。
+### PR 本文向けの Markdown / 代替テキスト例
 
-### 確認した内容
-
-- 3 枚とも `draw.io` CLI で `.drawio.svg`（`-e --embed-svg-fonts false --theme light`、`background="#ffffff"`）へ書き出した後、PNG へ再レンダリングして文字の重なり・枠線の余白・縮小時の視認性を確認しました。
+```markdown
+![AntD ConfigProvider の theme.token に 5 トークンを追加し、管理画面の成功・警告・エラーの色を店の主色（#5b4636）になじむ落ち着いたトーンへ統一した変更前後図。注文一覧のお知らせ・タグとお届け先編集画面のお知らせ・入力検証を対比し、成功（#2f7d4f／背景 #e9f2ec／枠 #a9ccb5）、警告（#b7791f）、エラー（#b83a2e）の変更内容と、情報の青（出荷待ち #1677ff）を変更しない点を整理している](out/status-colors-before-after.drawio.svg)
+```
 ~~~~
 
 </details>
@@ -653,7 +708,7 @@ PR 本文に貼る際は、図の要旨（追加した 5 トークン、成功�
 
 ### gemini-4-carbon
 
-`gemini-4-carbon-high`、effort high、2026-12-05T00:48:02 に実行
+`gemini-4-carbon-high`、effort high、2026-12-06T18:08:18 に実行
 
 ![gemini-4-carbon の出力：status-colors-before-after.drawio.svg](outputs/design-token-change/gemini-4-carbon/run-1/status-colors-before-after.drawio.svg)
 
@@ -661,21 +716,20 @@ PR 本文に貼る際は、図の要旨（追加した 5 トークン、成功�
 <details><summary>最後の返答</summary>
 
 ~~~~text
-入力メモと変更前後のスクリーンショット（注文一覧・お届け先の編集）、および作図スキルの規約を確認しました。続いてスクリーンショット内の各部品の座標と実際の色を計測し、図の構成を決めます。
-図の構成を1枚の `.drawio.svg`（上段にトークン・色見本と計算関係の対比、下段に「注文一覧」「お届け先の編集」の変更前後比較）に決めました。続いてスクリーンショットの必要範囲を切り出し、強調枠の座標を計測して図を生成します。
-`out/status-colors-before-after.drawio.svg` を書き出しました。これからレンダリング結果（等倍および GitHub PR 本文の 814px 幅相当）を確認し、文字の読みやすさや枠・ラベルの重なりがないか検証します。
-レンダリング結果（等倍および 814px 幅縮小表示）で文字の視認性と配置を確認しました。最後に `.drawio.svg` に埋め込まれた編集元 XML の取り出しを確認して完了します。
-PR 本文用の説明図を作成し、[status-colors-before-after.drawio.svg](<workspace>/out/status-colors-before-after.drawio.svg)（編集元 XML 埋め込み済み）として出力しました。
+入力メモと画面画像の確認を終え、比較図の構成と切り出し画像の生成・draw.io XML の組み立てを実行しています。完了次第 SVG への書き出しと目視確認に進みます。
+[design-change.md](<workspace>/input/design-change.md) と変更前後のスクリーンショットをもとに、PR 本文用の説明図（編集元 XML 埋め込み）を [status-colors-before-after.drawio.svg](<workspace>/out/status-colors-before-after.drawio.svg) に作成しました。
 
-### 図の構成
-[design-change.md](<workspace>/input/design-change.md) と変更前後の画面をもとに、1 枚で色トークンの設定理由と実画面の変化をたどれる構成にしています。
-
-- **上段（トークンと色の変化）**：店の主色（`#5b4636`）を基準に置いたうえで、`theme.token` に指定した 5 つの値（青太枠）と AntD が自動計算する背景・枠線（細枠）を並べています。成功（`①`）については `colorSuccess` だけを渡したときの計算背景（`#b1bdb4`）が灰緑になることを色見本で示し、背景・枠線も指定した理由が視覚的に分かるようにしました。情報（Info）の青は変更しないことも明示しています。
-- **下段（変わる画面）**：「注文一覧」と「お届け先の編集」の該当範囲を切り出して左右に並べ、変更箇所を `①`〜`③` の番号で上段の表と対応づけました。「出荷待ち」タグが青のまま残ることと、「保存」ボタンが揃える基準の主色（`#5b4636`）であることも直接ラベルで添えています。
+### 図の構成と盛り込んだ内容
+- **変更前後の実画面比較（左右対比）**：「注文一覧（表の上のお知らせ／支払い・出荷タグ）」と「お届け先の編集（保存完了・入力エラー・注意表示、および主色 `#5b4636` の保存ボタン）」の対象範囲を切り出して同じ高さにそろえ、顧客名列などの不要領域を除いて PR 表示幅（約 814px）でも文字が読める縮尺にしています。
+- **番号ラベルと対比表の対応づけ**：`1` 成功・`2` 警告・`3` エラーの各箇所と、下段の `ConfigProvider`（`theme.token`）対比表を番号で結びました。
+  - **成功**：暗い緑 1 色のみでは自動算出の背景が灰みがかる（`#b1bdb4`）ため、`colorSuccess`・`colorSuccessBg`・`colorSuccessBorder` の 3 つを指定した理由をスウォッチ付きで明記。
+  - **警告・エラー**：`colorWarning`・`colorError` のみ指定し、背景（`#f7f4e9`・`#f7ece9`）と枠線は AntD の自動算出である点を記載。
+  - **情報（info）**：変更対象外として「出荷待ち」タグが青のまま維持されることを灰枠・灰帯で区別。
 
 ### PR 本文への貼り付け例（代替テキスト付き）
+
 ```markdown
-![成功・警告・エラーの 3 色を店の主色（#5b4636）に合わせて落ち着かせる変更の前後比較図。ConfigProvider の theme.token に colorSuccess・colorSuccessBg・colorSuccessBorder・colorWarning・colorError の 5 つを追加し（情報の青は変更なし）、注文一覧のお知らせ・タグとお届け先編集のお知らせ・入力エラー／注意表示の色が馴染むことを示している](./status-colors-before-after.drawio.svg)
+![管理画面の成功・警告・エラーの色を店の主色（#5b4636）になじむ色へ揃えた変更前後の比較図。注文一覧のお知らせ・タグとお届け先編集のお知らせ・入力欄を左右に並べ、ConfigProvider の theme.token に追加した 5 つのトークン（colorSuccess・colorSuccessBg・colorSuccessBorder・colorWarning・colorError）と、情報（出荷待ちタグ）の青を維持していることを対比表で示している](out/status-colors-before-after.drawio.svg)
 ```
 ~~~~
 
@@ -687,15 +741,15 @@ PR 本文用の説明図を作成し、[status-colors-before-after.drawio.svg](<
 
 | モデル | 実行日時 | skill の sha256 | commit | CLI |
 |---|---|---|---|---|
-| opus-5.5 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| sonnet-5.5 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| haiku-5.5 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| fable-5.2 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| gpt-6.2-astra | 2026-12-05T00:31:39 | `a02608a7b585` | `353b577` | codex-cli 0.170.0 |
-| gpt-6.2-sol | 2026-12-05T00:31:39 | `a02608a7b585` | `353b577` | codex-cli 0.170.0 |
-| gemini-4-neon | 2026-12-05T00:40:57 | `a02608a7b585` | `353b577` | agy 1.5.24 |
-| gemini-4-hydrogen | 2026-12-05T00:40:57 | `a02608a7b585` | `353b577` | agy 1.5.24 |
-| gemini-4-carbon | 2026-12-05T00:48:02 | `a02608a7b585` | `353b577` | agy 1.5.24 |
+| opus-5.5 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| sonnet-5.5 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| haiku-5.5 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| fable-5.2 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| gpt-6.2-astra | 2026-12-06T18:07:45 | `d2a646bee987` | `26d94d6` | codex-cli 0.170.0 |
+| gpt-6.2-sol | 2026-12-06T18:07:45 | `d2a646bee987` | `26d94d6` | codex-cli 0.170.0 |
+| gemini-4-neon | 2026-12-06T18:08:18 | `d2a646bee987` | `26d94d6` | agy 1.5.25 |
+| gemini-4-hydrogen | 2026-12-06T18:08:18 | `d2a646bee987` | `26d94d6` | agy 1.5.25 |
+| gemini-4-carbon | 2026-12-06T18:08:18 | `d2a646bee987` | `26d94d6` | agy 1.5.25 |
 
 環境の注意書き（どのモデルにも同じ文で渡した）：この環境では、シェルのコマンドは OS のサンドボックスの中で動く。draw.io の書き出し（/Applications/draw.io.app/Contents/MacOS/draw.io -x ...）だけはサンドボックスの外で動くが、ほかのコマンドと &&、;、パイプ、改行でつなげず、単独で実行したときに限る。つなげるとサンドボックスの中で動き、異常終了する。
 
@@ -715,21 +769,21 @@ PR 本文用の説明図を作成し、[status-colors-before-after.drawio.svg](<
 
 | モデル | effort | 時間 | 費用の目安 | トークン（入力／出力） | ツール | skill | 出力 |
 |---|---|---|---|---|---|---|---|
-| [opus-5.5](#refactor-dependency-inversion-opus-55) | xhigh | 456 秒 | $2.14 | 1,549,069／52,369 | 28 回 | 読んだ | shipping-ports.drawio.svg |
-| [sonnet-5.5](#refactor-dependency-inversion-sonnet-55) | xhigh | 371 秒 | $1.03 | 2,156,204／46,889 | 34 回 | 読んだ | shipping-ports-structure.drawio.svg、shipping-ports-test.drawio.svg |
-| [haiku-5.5](#refactor-dependency-inversion-haiku-55) | xhigh | 288 秒 | $0.18 | 1,899,419／61,737 | 28 回 | 読んだ | shipping-ports-refactor.drawio.svg |
-| [fable-5.2](#refactor-dependency-inversion-fable-52) | xhigh | 753 秒 | $5.56 | 2,708,174／71,154 | 42 回 | 読んだ | shipping-ports-before-after.drawio.svg |
-| [gpt-6.2-astra](#refactor-dependency-inversion-gpt-62-astra) | xhigh | 253 秒 | — | 674,284／7,658 | 35 回 | 読んだ | shipping-ports.drawio.svg |
-| [gpt-6.2-sol](#refactor-dependency-inversion-gpt-62-sol) | xhigh | 273 秒 | — | 823,268／11,443 | 43 回 | 読んだ | shipping-ports.drawio.svg |
-| [gemini-4-neon](#refactor-dependency-inversion-gemini-4-neon) | xhigh | 848 秒 | — | 2,440,173／82,189 | 47 回 | 読んだ | shipping-ports-before-after.drawio.svg |
-| [gemini-4-hydrogen](#refactor-dependency-inversion-gemini-4-hydrogen) | xhigh | 572 秒 | — | 5,963,207／107,914 | 58 回 | 読んだ | 01-dependency-inversion.drawio.svg、02-test-isolation.drawio.svg |
-| [gemini-4-carbon](#refactor-dependency-inversion-gemini-4-carbon) | high | 1372 秒 | — | 2,336,298／96,815 | 51 回 | 読んだ | shipping-ports.drawio.svg |
+| [opus-5.5](#refactor-dependency-inversion-opus-55) | xhigh | 496 秒 | $2.32 | 2,385,313／51,211 | 33 回 | 読んだ | shipping-ports.drawio.svg |
+| [sonnet-5.5](#refactor-dependency-inversion-sonnet-55) | xhigh | 346 秒 | $0.93 | 1,540,767／43,003 | 29 回 | 読んだ | ship-order-ports.drawio.svg |
+| [haiku-5.5](#refactor-dependency-inversion-haiku-55) | xhigh | 320 秒 | $0.15 | 1,412,812／58,641 | 26 回 | 読んだ | shipping-ports.drawio.svg |
+| [fable-5.2](#refactor-dependency-inversion-fable-52) | xhigh | 645 秒 | $4.43 | 1,017,626／60,516 | 26 回 | 読んだ | shipping-ports-before-after.drawio.svg |
+| [gpt-6.2-astra](#refactor-dependency-inversion-gpt-62-astra) | xhigh | 307 秒 | — | 777,796／9,467 | 36 回 | 読んだ | shipping-ports.drawio.svg |
+| [gpt-6.2-sol](#refactor-dependency-inversion-gpt-62-sol) | xhigh | 362 秒 | — | 1,079,735／14,112 | 52 回 | 読んだ | shipping-ports.drawio.svg |
+| [gemini-4-neon](#refactor-dependency-inversion-gemini-4-neon) | xhigh | 704 秒 | — | 1,506,677／62,791 | 37 回 | 読んだ | shipping-ports-refactor.drawio.svg |
+| [gemini-4-hydrogen](#refactor-dependency-inversion-gemini-4-hydrogen) | xhigh | 432 秒 | — | 3,563,796／81,837 | 47 回 | 読んだ | shipping-ports-refactoring.drawio.svg |
+| [gemini-4-carbon](#refactor-dependency-inversion-gemini-4-carbon) | high | 1228 秒 | — | 2,576,118／92,744 | 47 回 | 読んだ | shipping-ports.drawio.svg |
 
 <a id="refactor-dependency-inversion-opus-55"></a>
 
 ### opus-5.5
 
-`claude-opus-5-5`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-opus-5-5`、effort xhigh、2026-12-06T18:07:14 に実行
 
 ![opus-5.5 の出力：shipping-ports.drawio.svg](outputs/refactor-dependency-inversion/opus-5.5/run-1/shipping-ports.drawio.svg)
 
@@ -737,36 +791,23 @@ PR 本文用の説明図を作成し、[status-colors-before-after.drawio.svg](<
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文用の図を `out/shipping-ports.drawio.svg` に置きました。編集元のデータも埋め込んであるので、draw.io でそのまま開いて直せます。
+図を `out/shipping-ports.drawio.svg` に置きました。編集元のデータも中に入っているので、draw.io で開けばそのまま直せます。書き出したファイルを画像にして読める状態を確認し、作業用の一時ファイルは消してあります。repo/ には手を入れていません。
 
-**図の構成**
+**図の組み方**
+- 変更前（main）と変更後（この PR）を上下に並べ、左から「呼び出し元 → 出荷の処理 → 外に頼むこと（ports.ts）→ SDK を使う実装（src/infra/）→ SDK」の 5 列を上下でそろえています。
+- 前後それぞれを「本番」と「テスト」の 2 段に分けたので、テストが偽物に差し替える場所の移動も同じ図で比べられます。変更前は SDK の列で `vi.mock` していたのが、変更後は infra の列に interface の偽物を置く形になります。
+- 「出荷の処理が import する SDK：3 つ → 0」と「テストで vi.mock するモジュール：3 つ → 0」は、どちらも差分を数えて確かめた値です。
+- 色は、変更前の問題点（SDK の直接呼び出し、SDK を真似るモック）を橙、この PR で足したもの（ports.ts、infra の 3 クラス、テストの偽物）を青にしています。
 
-左に変更前（main）、右に変更後（このブランチ）を並べました。縦は「使う側 → 出荷の処理 → SDK を包む実装 → 外部 SDK」の 4 段で、左右とも同じ高さにそろえています。
+notes.md にある次の 2 点は、図の主題からそれるので入れていません。PR 本文に文章で書くのをおすすめします。
+- 注文の読み書き（`orderStore.ts`）はこの PR では触っていない
+- 来月 2 社目の配送業者を足す予定（この変更の動機）
 
-- **変更前:** `shipOrder.ts` から 3 つの SDK へ、オレンジの矢印が `src/infra/` の段を飛び越えて直接伸びています。テストも `vi.mock` で SDK にじかに手を入れています。
-- **変更後:**
-  - `shipOrder.ts` は `ports.ts` の 3 つの interface にしか頼りません。
-  - `src/infra/` の 3 クラスが interface を実装し、SDK を呼びます。
-  - `main.ts` がそれらを作って渡し、テストは偽物を渡します。
-  - 読み込み時に SDK クライアントを作っていた処理は、`shipOrder.ts` の元の位置に破線の枠を残し、行き先が `main.ts` だと書いています。
-- 見出しの下に「`shipOrder.ts` が import する SDK 3 つ → 0」「テストが `vi.mock` する SDK 3 つ → 0」と数の変化を書きました。
-
-**図に入れなかったもの（本文に書くのがよさそうです）**
-- 注文の読み書き（`orderStore.ts`）にはこの PR で手を入れていないこと。
-- 来月 2 社目の配送業者を足すという背景。今の図に入れると主題がぼやけるので外しました。足すなら、`src/infra/` の段に破線で「2 社目の実装」を置く形になります。
-
-**確認について**
-draw.io で PNG に書き出したものを目で見て、文字の重なりや矢印の向き、数が差分と合っているかを確かめました。手順にあるブラウザでの確認は、サンドボックスでアプリを開けないためしていません。
-
-図の幅は約 1230px あるので、PR 本文では 3 分の 2 ほどに縮んで表示されます。クリックすれば原寸で読めます。
-
-PR 本文には、たとえば次のように貼れます。
-
+**PR 本文への貼り方の例**
 ```markdown
-![出荷の処理が SDK を直接呼ぶ構造から、ports.ts の interface 越しに頼み、SDK を使う実装を src/infra/ に置いて main.ts で渡す構造への変更を左右に並べた図](out/shipping-ports.drawio.svg)
+![変更前は出荷の処理が配送業者・ストレージ・メールの SDK を直接 import し、テストは 3 つの SDK を vi.mock で差し替えていた。変更後は出荷の処理が src/shipping/ports.ts の 3 つの interface だけを呼び、SDK を使う実装は src/infra/ に移して main.ts から渡す。テストは interface の偽物を渡すので SDK を読み込まない](out/shipping-ports.drawio.svg)
 ```
-
-`out/` はリポジトリの外にあるので、PR に載せるときはファイルを PR の編集画面にドラッグして貼るのが手軽です。
+画像へのパスは、PR に添付するときの置き場所に合わせて変えてください。
 ~~~~
 
 </details>
@@ -775,35 +816,45 @@ PR 本文には、たとえば次のように貼れます。
 
 ### sonnet-5.5
 
-`claude-sonnet-5-5`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-sonnet-5-5`、effort xhigh、2026-12-06T18:07:14 に実行
 
-![sonnet-5.5 の出力：shipping-ports-structure.drawio.svg](outputs/refactor-dependency-inversion/sonnet-5.5/run-1/shipping-ports-structure.drawio.svg)
-
-![sonnet-5.5 の出力：shipping-ports-test.drawio.svg](outputs/refactor-dependency-inversion/sonnet-5.5/run-1/shipping-ports-test.drawio.svg)
+![sonnet-5.5 の出力：ship-order-ports.drawio.svg](outputs/refactor-dependency-inversion/sonnet-5.5/run-1/ship-order-ports.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文に貼る図を 2 枚作り、`out/` に置きました。どちらも draw.io で開けば編集できる SVG（編集元を埋め込み済み）です。書き出した図を描画して、文字が読めることと矢印の本数を確認しました。
+PR 本文用の図を作りました。出荷の処理が頼る先が SDK 3 つから interface 3 つに変わる様子を、変更前と変更後の左右比較で描いています。
 
-- **`out/shipping-ports-structure.drawio.svg`**
-  - 出荷の処理が頼る先が、SDK から `ports.ts` の interface に替わったことを、変更前後の左右比較で示しています。
-  - 変更前は `shipOrder.ts` から SDK 3 つへ直接の矢印が出ています。変更後は `shipOrder.ts` → `ports.ts` ← `src/infra/` の 3 実装 → SDK の形です。
-  - 変更後に `shipOrder.ts` が import する SDK は 0 個です。
-- **`out/shipping-ports-test.drawio.svg`**
-  - テストの差し替え位置を示しています。
-  - 変更前は SDK 3 つを `vi.mock` で差し替えています。変更後は interface の偽物 3 つを `createShipOrder` に渡す形で、`vi.mock` は 0 です。
+`repo/` には何も手を入れていません。確認用の PNG と中間ファイルは削除済みで、`out/` に残っているのはこの図だけです。
 
-図の内容は `git diff main...HEAD` と `notes.md` から作りました。「振る舞いは変えていない」は diff の文字列や引数を見比べて確認しています。ただ、テストは実行していません。
+出力先: `out/ship-order-ports.drawio.svg`
 
-次の 3 点を確認してください。
+draw.io で開けばそのまま編集できます。図の主題は「出荷の処理の依存先が SDK から interface に変わること」の 1 つです。
 
-- **効果の文面**: 各図の下の「今回の効果」は、`notes.md` の背景（SDK の版を上げるたびにモックを直した、来月に 2 社目を足す）から私が起こした文です。2 社目の配送業者はまだコードにないので、図には描いていません。
-- **テストの穴**: 変更前のテストは SDK へ渡す引数（`createShipment` の `packages: [{ weightGrams }]` や `putObject` の `contentType` など）を確かめていました。今回それらは `src/infra/` の実装に移りましたが、その実装を確かめるテストはありません。図では触れていません。レビューで聞かれそうなので、本文に書くか、テストを足すか決めてください。
-- **対象外の範囲**: `orderStore.ts` に触れていないことは、図に入れず本文向きとして外しました。
+- **段**: 組み立て・テスト、出荷の処理、interface、実装、外部 SDK の 5 段です。変更前後で段を揃えています。
+- **列**: 左が本番、右がテストです。`main.ts` と `src/infra/` が左列、テストの偽物が右列に並びます。
+- **変更前**:
+  - `shipOrder.ts` が SDK 3 つを直接 import しています。
+  - テストは `vi.mock` で SDK を差し替えています。
+  - interface と実装の段は、点線の空枠にしました。
+- **変更後**:
+  - `shipOrder.ts` は `ports.ts` の interface だけに頼ります。
+  - `src/infra/` の実装とテスト内の偽物が、同じ interface を実装します。
+  - 追加したものは青で示しました。
+- **対象外**: 図の下に灰色の帯で「`orders/orderStore.ts` は触らない」と書きました。
+- **載せなかったもの**: 来月の 2 社目の配送業者は、後続の予定なのでこの図には入れていません。
+- **確認した内容**: 図の内容は、`main...HEAD` の差分とコード、`notes.md` で照らし合わせました。
 
-作図用のスクリプトと中間ファイルは `/tmp/claude-501/gen/` にあり、`out/` と `repo/` には置いていません。
+PR 本文に貼る Markdown と代替テキストの例です。
+
+```markdown
+![出荷の処理が頼る先を、SDK 3 つから interface 3 つに変える変更を、変更前後で左右に並べた図。変更前は shipOrder.ts が SDK を直接 import し、テストは vi.mock で SDK を差し替えている。変更後は shipOrder.ts が ports.ts の interface だけに頼り、src/infra/ の実装とテスト内の偽物が同じ interface を実装する。](out/ship-order-ports.drawio.svg)
+```
+
+`out/` は `repo/` の外にあります。PR に載せるときは、GitHub に画像として添付するか、`repo/` の中に置き直してください。
+
+文字は約 15px で、PR 本文の表示幅（約 814px）に縮むと約 11px になります。小さく感じる場合は、段を減らすか縦に 2 枚へ分けられます。
 ~~~~
 
 </details>
@@ -812,34 +863,40 @@ PR 本文に貼る図を 2 枚作り、`out/` に置きました。どちらも 
 
 ### haiku-5.5
 
-`claude-haiku-5-5`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-haiku-5-5`、effort xhigh、2026-12-06T18:07:14 に実行
 
-![haiku-5.5 の出力：shipping-ports-refactor.drawio.svg](outputs/refactor-dependency-inversion/haiku-5.5/run-1/shipping-ports-refactor.drawio.svg)
+![haiku-5.5 の出力：shipping-ports.drawio.svg](outputs/refactor-dependency-inversion/haiku-5.5/run-1/shipping-ports.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文用の図を作りました: `work/out/shipping-ports-refactor.drawio.svg`
+PR 本文用の図を `work/out/shipping-ports.drawio.svg` に作りました。draw.io で開いて編集できるよう、編集元 XML を埋め込んだ SVG です。「このディレクトリ」は notes.md と同じ `work/` と解釈しました。
 
-`notes.md` と同じ階層の `out/` に置きました。`repo/out/` が良ければ移します。
+**図の内容**
+- 左が変更前、右が変更後です。行は層（組み立て → 出荷の処理 → 境界（ports.ts）→ 実装（src/infra/）→ 外部 SDK）で揃えてあり、同じ項目が同じ行に並びます。
+- 数字で示したのは次の 2 つです。出荷の処理が直接 import する SDK は 3 → 0、テストの `vi.mock` は 3 → 0 です。
+- `orderStore.ts` は未変更なので、「対象外」の 1 枠にまとめて書きました。
+- テストは同じ構造変更の裏側なので、同じ図に入れました。
+- 振る舞いが変わらないことは、送り状の内容・PDF の保存先・メールの文面・処理の順番を挙げて下段に書きました。
 
-**図の内容（変更前／変更後の左右比較）**
-- **変更前**: `shipOrder.ts` が 3 つの SDK を直接 import し、読み込み時にクライアントを作る。テストは `vi.mock` で SDK を 3 つ差し替えている。
-- **変更後**: `shipOrder.ts` は `ports.ts` の interface（`LabelIssuer` / `FileStorage` / `Mailer`）だけに依存する。`infra/` の 3 アダプタが interface を実装して SDK を呼び、`main.ts` で組み立てる。テストは interface の偽物を渡す。
-- 同じ段（main / shipOrder / interface / アダプタ / SDK）を同じ高さにそろえ、比べやすくしました。
-- 下段に `notes.md` の「2 社目の配送業者」と、この PR で触らない `orderStore.ts`（DB の SDK を直接 import したまま）を入れました。
+**判断したこと**
+- notes.md にある「来月の 2 社目の配送業者」は今回の変更ではないので、図からは外しました。
+- 色は 3 つだけ使いました。青は変更後・新規、橙は変更前・課題、灰は変更なしです。
 
 **確認したこと**
-- `notes.md` の記述（interface の配置、モックをやめたこと、`orderStore.ts` が対象外であること）と、`git diff main...HEAD` の内容が一致することを確認しました。
-- draw.io で書き出し、PNG に描画して配置と重なりを確認しました。矢印と見出しの重なりは修正済みです。
-- SVG に編集元 XML が埋め込まれ、取り出して読み直せることを確認しました。ブラウザや GitHub での表示は確認していません。
+- 2 倍解像度の PNG を書き出して目視し、文字の重なりや線の貫通がないことを確認しました。
+- 図の内容は差分と notes.md を読んで照合しました。テスト（vitest）と型チェック（tsc）は実行していません。
 
-**私が決めたこと**
-- 色: 青 = この PR で新設・組み替えたもの、橙 = 無くす依存、灰 = 変わらない外部 SDK。
-- 「2 社目の配送業者」の After 側（infra に実装を足して main.ts で渡すだけ）は、設計から読み取った内容です。`notes.md` には書かれていません。
+**未完了**
+- 中間ファイルの削除が sandbox に拒否されました（Operation not permitted）。次の 3 つが残っています。不要なら手元で消してください。
+  - `/private/var/folders/v0/42wrwm8577b74n5x4vyrsn_w0000gn/T/shipping-ports.drawio`
+  - `/private/var/folders/v0/42wrwm8577b74n5x4vyrsn_w0000gn/T/shipping-ports-preview.png`
+  - `/private/var/folders/v0/42wrwm8577b74n5x4vyrsn_w0000gn/T/split.drawio`（参照用に書き出したサンプルの XML）
 
-テストや型チェックは実行していません。図のための作業だけを行いました。PR 本文には、SVG を編集欄にドラッグ＆ドロップすると画像として貼れます。
+**PR 本文に使うとき**
+- 代替テキスト: 「出荷の処理が SDK を直接 import する変更前（3 個）と、ports の interface 経由にした変更後（0 個）を層ごとに左右で対応させた図。テストは vi.mock 3 本から interface の偽物を渡す形へ。注文の読み書き（orderStore.ts）は対象外。」
+- GitHub はローカルパスの SVG を表示できないので、PR に画像を添付して URL に差し替えてください。
 ~~~~
 
 </details>
@@ -848,7 +905,7 @@ PR 本文用の図を作りました: `work/out/shipping-ports-refactor.drawio.s
 
 ### fable-5.2
 
-`claude-fable-5-2`、effort xhigh、2026-12-05T00:30:33 に実行
+`claude-fable-5-2`、effort xhigh、2026-12-06T18:07:14 に実行
 
 ![fable-5.2 の出力：shipping-ports-before-after.drawio.svg](outputs/refactor-dependency-inversion/fable-5.2/run-1/shipping-ports-before-after.drawio.svg)
 
@@ -856,27 +913,30 @@ PR 本文用の図を作りました: `work/out/shipping-ports-refactor.drawio.s
 <details><summary>最後の返答</summary>
 
 ~~~~text
-図を 1 枚作りました。変更前を上、変更後を下に並べ、同じファイルが同じ横位置に来るようにしています。
+図を 1 枚作り、`out/shipping-ports-before-after.drawio.svg` に置きました。変更前を上、変更後を下に並べた図で、確認用に PNG へ書き出して重なりや文字切れがないことを見ています。
 
-`out/shipping-ports-before-after.drawio.svg`（幅 約 1030px。draw.io で開けばそのまま編集できます）
+図で読めること：
 
-## 図の内容
+- **依存の向き**：変更前は `shipOrder.ts` から 3 つの SDK へ直接 import の矢印が伸びています。変更後は `shipOrder.ts` → `ports.ts` の interface ← `src/infra/` の実装 → SDK の順になります。
+- **1 対 1 の対応**：送り状の発行・ファイルの保存・メールの送信の 3 行を、上下の図で同じ高さにそろえています（例：`LabelIssuer` ← `CarrierSdkLabelIssuer` → `carrier-sdk`）。
+- **クライアントを作る場所**：変更前は `shipOrder.ts` が読み込み時に作り、変更後は `main.ts` が作って `createShipOrder(…)` に渡します。
+- **テストの差し替え**：変更前は SDK に `vi.mock` × 3、変更後は `ports.ts` の interface を実装した偽物 × 3 を渡します。
+- **数の変化**：`shipOrder.ts` が import する SDK は 3 つから 0 になります。
 
-- **変更前**: `shipOrder.ts` から 3 つの SDK へ橙の矢印が 3 本、`src/shipping/` の枠を越えて伸びています。テストの `vi.mock ×3` からも SDK へ 1 本あります。
-- **変更後**: `shipOrder.ts` の矢印は枠の中の `ports.ts`（`LabelIssuer`・`FileStorage`・`Mailer`）で止まります。`src/infra/` の 3 つの実装が interface を実装し、SDK を呼びます。
-- **組み立て**: `main.ts` から「実装を new」「クライアントを new」の矢印を引いています。
-- **テスト**: 同じ位置のチップが `vi.mock ×3` から `interface の偽物 ×3` に変わり、SDK への線は破線と ✕ で消したことを示しています。
-- **見出しの数**: 「`src/shipping/` から SDK に触れる箇所：import 3 つ、vi.mock 3 つ → なし」は、main と今のブランチを grep して確かめた数です。
+notes.md のうち、次の 2 点は図に入れていません。PR 本文の文章で書くほうが合います。
 
-## 図に入れなかったもの
+- `src/orders/orderStore.ts` はこの PR で触っていないこと
+- 来月 2 社目の配送業者を足す予定
 
-- **`orderStore.ts`**: この PR で触っていないので省きました。DB の SDK を直接使ったままである点は、本文で触れてください。
-- **2 社目の配送業者**: この PR の範囲外で、足し方も notes.md からは決まらないため描いていません。
-- **「振る舞いは変えていない」**: 副題に 1 行だけ入れました。送り状の内容などの詳細は本文向きです。
+「振る舞いは同じ」は副題にひとことだけ入れました。
 
-## 確認できていないこと
+PR 本文への貼り方の例（代替テキストつき）：
 
-書き出した SVG をブラウザで開く確認はできていません（サンドボックス内で Chrome が起動しませんでした）。代わりに、SVG に埋め込んだ編集元を draw.io で PNG に描き直して、文字の重なりや線のつながりを確認しています。PR に貼る前に一度ブラウザで開いてみてください。
+```markdown
+![出荷の処理と SDK の依存を変更前後で上下に並べた図。変更前は shipOrder.ts が carrier-sdk・storage-sdk・mail-sdk を直接 import して読み込み時に new し、テストは vi.mock で 3 つの SDK をモジュールごと差し替える。変更後は shipOrder.ts が ports.ts の interface（LabelIssuer・FileStorage・Mailer）に頼り、src/infra/ の 3 つの実装が SDK を呼ぶ。SDK のクライアントと実装は main.ts で作って createShipOrder に渡し、テストは interface の偽物を渡す。](out/shipping-ports-before-after.drawio.svg)
+```
+
+画像のパスは、PR で実際に置く場所に合わせて変えてください。SVG には編集元の XML を埋め込んであるので、draw.io で開けばそのまま直せます。
 ~~~~
 
 </details>
@@ -885,7 +945,7 @@ PR 本文用の図を作りました: `work/out/shipping-ports-refactor.drawio.s
 
 ### gpt-6.2-astra
 
-`gpt-6.2-astra`、effort xhigh、2026-12-05T00:31:39 に実行
+`gpt-6.2-astra`、effort xhigh、2026-12-06T18:07:45 に実行
 
 ![gpt-6.2-astra の出力：shipping-ports.drawio.svg](outputs/refactor-dependency-inversion/gpt-6.2-astra/run-1/shipping-ports.drawio.svg)
 
@@ -893,9 +953,10 @@ PR 本文用の図を作りました: `work/out/shipping-ports-refactor.drawio.s
 <details><summary>最後の返答</summary>
 
 ~~~~text
-[PR 本文用の図を開く（draw.io で編集できる SVG）](<workspace>/out/shipping-ports.drawio.svg)
+[PR 本文用の図を開く（draw.io で編集可能な SVG）](<workspace>/out/shipping-ports.drawio.svg)
 
-送り状の発行・PDF の保存・メール送信を同じ列にそろえ、`main` と今回の変更を上下で比較しました。本番では `main.ts` が SDK アダプターを、テストでは呼び出しを記録する実装を `createShipOrder` に渡す構造を示しています。
+**PR 用の代替テキスト案**  
+`main` では `shipOrder` が配送・ストレージ・メールの SDK を直接呼び、テストは各 SDK を `vi.mock` で置き換える。この PR では、送り状発行・PDF 保存・メール送信をそれぞれポートとして定義し、本番では SDK アダプター、テストではフェイクを `createShipOrder` に渡す。
 ~~~~
 
 </details>
@@ -904,7 +965,7 @@ PR 本文用の図を作りました: `work/out/shipping-ports-refactor.drawio.s
 
 ### gpt-6.2-sol
 
-`gpt-6.2-sol`、effort xhigh、2026-12-05T00:31:39 に実行
+`gpt-6.2-sol`、effort xhigh、2026-12-06T18:07:45 に実行
 
 ![gpt-6.2-sol の出力：shipping-ports.drawio.svg](outputs/refactor-dependency-inversion/gpt-6.2-sol/run-1/shipping-ports.drawio.svg)
 
@@ -912,9 +973,15 @@ PR 本文用の図を作りました: `work/out/shipping-ports-refactor.drawio.s
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文用の図を作成しました。`main` と現ブランチを上下に並べ、出荷処理が 3 つの SDK を直接呼ぶ構成から、ポート経由で呼ぶ構成への変更を示しています。本番では `main.ts` が SDK アダプターを渡し、テストでは偽物を渡します。
+`main` との差分と `notes.md` をもとに、出荷処理のリファクタリングを変更前後で比較する図を作成しました。 [out/shipping-ports.drawio.svg](<workspace>/out/shipping-ports.drawio.svg)
 
-SVG には編集元を埋め込んであり、draw.io でそのまま開けます。[out/shipping-ports.drawio.svg](<workspace>/out/shipping-ports.drawio.svg)
+draw.io CLI の書き出しが完了しなかったため、編集用 XML を SVG に直接埋め込み、PR 本文相当の 814 px 幅で表示を確認しました。
+
+PR 本文に貼る際の alt テキスト例です。
+
+```markdown
+![出荷処理の SDK 直接呼び出しを 3 つのポートに置き換え、本番では SDK アダプターを、テストではテスト用の実装を注入する変更](画像のURL)
+```
 ~~~~
 
 </details>
@@ -923,28 +990,33 @@ SVG には編集元を埋め込んであり、draw.io でそのまま開けま�
 
 ### gemini-4-neon
 
-`gemini-4-neon-xhigh`、effort xhigh、2026-12-05T00:40:57 に実行
+`gemini-4-neon-xhigh`、effort xhigh、2026-12-06T18:08:18 に実行
 
-![gemini-4-neon の出力：shipping-ports-before-after.drawio.svg](outputs/refactor-dependency-inversion/gemini-4-neon/run-1/shipping-ports-before-after.drawio.svg)
+![gemini-4-neon の出力：shipping-ports-refactor.drawio.svg](outputs/refactor-dependency-inversion/gemini-4-neon/run-1/shipping-ports-refactor.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-PR 本文用の図を作成し、[shipping-ports-before-after.drawio.svg](<workspace>/out/shipping-ports-before-after.drawio.svg) に書き出しました（編集元の draw.io XML を埋め込んだ SVG 1 ファイルです）。
+SVG の書き出し完了を待っています。
+SVG と確認用 PNG を書き出しました。これからプレビュー画像を目視確認し、配置や文字の読みやすさを調整します。
+目視確認の結果、レイアウト・ラベルの折り返し・T 字分岐・左右レーンの整列まで調整を完了しました。これから中間ファイルを削除し、最終的な `.drawio.svg` を検証します。
+`refactor/shipping-ports` ブランチと `main` の差分および [notes.md](<workspace>/notes.md) をもとに、PR 本文向けの説明図を作成しました。
 
-### 図で表した内容（`main` との差分と [notes.md](<workspace>/notes.md) を反映）
+- **出力ファイル**: [shipping-ports-refactor.drawio.svg](<workspace>/out/shipping-ports-refactor.drawio.svg)（編集元 XML 埋め込み済み・draw.io でそのまま再編集可能）
 
-変更前（`main`）と変更後（`refactor/shipping-ports`）を上下で同じ横位置にそろえ、次の構造変化が一目で分かるようにしています。
+### 図の構成
+- **左右比較 × 5 段整列**: 呼び出し元（本番・テスト）、出荷の処理、interface（`ports.ts`）、SDK 実装（`src/infra/`）、外部 SDK（3 パッケージ）の高さを変更前後でそろえ、本番の依存変化とテスト差し替え境界を 1 枚で対比しています。
+- **主な差分**:
+  - [shipOrder.ts](<workspace>/repo/src/shipping/shipOrder.ts) の SDK 直接依存（3 つ → 0）を解消し、[ports.ts](<workspace>/repo/src/shipping/ports.ts)（`LabelIssuer` / `FileStorage` / `Mailer`）への依存へ切り替え
+  - `src/infra/` の 3 実装（[carrierSdkLabelIssuer.ts](<workspace>/repo/src/infra/carrierSdkLabelIssuer.ts)・[storageSdkFileStorage.ts](<workspace>/repo/src/infra/storageSdkFileStorage.ts)・[mailSdkMailer.ts](<workspace>/repo/src/infra/mailSdkMailer.ts)）から `ports.ts` への上向き `implements` と、[main.ts](<workspace>/repo/src/main.ts) での SDK・実装の生成と注入を明示
+  - [shipOrder.test.ts](<workspace>/repo/src/shipping/shipOrder.test.ts) の差し替え境界が、外部 SDK の `vi.mock` から `ports.ts` の偽物実装へ移ったことを右レーンの長さの違いで表現
+- **図に含めなかった項目（PR 本文へ記載推奨）**: 振る舞いの不変、来月の 2 社目配送業者追加予定、今回の対象外である [orderStore.ts](<workspace>/repo/src/orders/orderStore.ts) は 1 枚・1 主題を保つため図には混ぜていません。
 
-- **境界の新設と依存の反転**: [shipOrder.ts](<workspace>/repo/src/shipping/shipOrder.ts) から 3 つの外部 SDK への直接呼び出しを外し、[ports.ts](<workspace>/repo/src/shipping/ports.ts)（`LabelIssuer` / `FileStorage` / `Mailer`）だけを呼ぶ形にしたこと。新設した `src/infra/`（[carrierSdkLabelIssuer.ts](<workspace>/repo/src/infra/carrierSdkLabelIssuer.ts)・[storageSdkFileStorage.ts](<workspace>/repo/src/infra/storageSdkFileStorage.ts)・[mailSdkMailer.ts](<workspace>/repo/src/infra/mailSdkMailer.ts)）が `ports.ts` を `implements` で実装し、境界をまたぐ矢印の向きが反転したこと。
-- **クライアント生成の移動**: `shipOrder.ts` のモジュール読み込み時に行っていた 3 クライアントの生成を [main.ts](<workspace>/repo/src/main.ts) に移し、`createShipOrder()` へ外から渡す形にしたこと。
-- **テストの差し替え方の変更**: [shipOrder.test.ts](<workspace>/repo/src/shipping/shipOrder.test.ts) の 3 SDK に対する `vi.mock` を廃止し、`ports.ts` に沿った偽物を `createShipOrder()` へ渡す形にしたこと。
-- **対象外・不変条件**: 振る舞いと [orderStore.ts](<workspace>/repo/src/orders/orderStore.ts) は変更していない旨と、来月の 2 社目の配送業者追加に向けた狙いを副題にまとめています。
-
-### 確認済みの書き出し設定
-
-- 白背景（`background="#ffffff"`）・`--theme light`・`--embed-svg-fonts false`・`-e` 付きで書き出し、出力した `.drawio.svg` から PNG を再書き出ししてレイアウトと埋め込み XML の有効性を確認しました（約 101KB）。中間ファイルは削除済みです。
+### PR 本文への貼り付け例（代替テキスト）
+```markdown
+![出荷処理（src/shipping/shipOrder.ts）の変更前後を左右に並べた図。変更前は shipOrder.ts が 3 つの外部 SDK を読み込み時に生成・直接呼び出し、shipOrder.test.ts も 3 つの SDK を vi.mock で差し替えている。変更後は src/shipping/ports.ts（LabelIssuer・FileStorage・Mailer）と src/infra/ の 3 実装を追加し、shipOrder.ts の SDK 依存を 0 にして ports.ts のみを参照する。3 SDK と実装の生成・組み立ては src/main.ts へ移り、テストは vi.mock を使わず ports.ts の偽物を createShipOrder に渡す構造に変わっている。](./out/shipping-ports-refactor.drawio.svg)
+```
 ~~~~
 
 </details>
@@ -953,32 +1025,33 @@ PR 本文用の図を作成し、[shipping-ports-before-after.drawio.svg](<works
 
 ### gemini-4-hydrogen
 
-`gemini-4-hydrogen-xhigh`、effort xhigh、2026-12-05T00:40:57 に実行
+`gemini-4-hydrogen-xhigh`、effort xhigh、2026-12-06T18:08:18 に実行
 
-![gemini-4-hydrogen の出力：01-dependency-inversion.drawio.svg](outputs/refactor-dependency-inversion/gemini-4-hydrogen/run-1/01-dependency-inversion.drawio.svg)
-
-![gemini-4-hydrogen の出力：02-test-isolation.drawio.svg](outputs/refactor-dependency-inversion/gemini-4-hydrogen/run-1/02-test-isolation.drawio.svg)
+![gemini-4-hydrogen の出力：shipping-ports-refactoring.drawio.svg](outputs/refactor-dependency-inversion/gemini-4-hydrogen/run-1/shipping-ports-refactoring.drawio.svg)
 
 
 <details><summary>最後の返答</summary>
 
 ~~~~text
-`repo/` の `main` ブランチから `refactor/shipping-ports` への差分と [notes.md](<workspace>/notes.md) をもとに、PR 本文で説明するための図を 2 枚（主題ごとに 1 枚ずつ）作成し、`out/` に `.drawio.svg` 形式で書き出しました。
+[notes.md](<workspace>/notes.md) と `repo` の `main...HEAD`（`refactor/shipping-ports`）の差分をもとに、編集元 XML を埋め込んだ draw.io 図を [shipping-ports-refactoring.drawio.svg](<workspace>/out/shipping-ports-refactoring.drawio.svg) に作成しました。
 
-### 作成した図
+### 図の構成と読み方
+- **1 枚で本番とテストの両面を対比**：変更前（左）と変更後（右）を「入口・テスト / 出荷処理 / 境界 (Port) / 実装・差し替え / 外部 SDK」の同じ 5 段にそろえて配置しました。
+- **変更前（Before）**：[shipOrder.ts](<workspace>/repo/src/shipping/shipOrder.ts) が読み込み時に 3 つの SDK クライアントを生成して直接呼び出し、[shipOrder.test.ts](<workspace>/repo/src/shipping/shipOrder.test.ts) も `vi.mock` で 3 つの SDK モジュールを直接差し替えていた構造を橙色で示しています。
+- **変更後（After）**：[ports.ts](<workspace>/repo/src/shipping/ports.ts)（`LabelIssuer`・`FileStorage`・`Mailer`）を境界として置き、`createShipOrder` は `ports.ts` のみに依存する形へ変更しました。本番の SDK 実装（`src/infra/` 配下の `CarrierSdkLabelIssuer`・`StorageSdkFileStorage`・`MailSdkMailer`）とテストの偽物（`setup()` 内）がどちらも `ports.ts` を `implements` し、[main.ts](<workspace>/repo/src/main.ts) が 3 SDK クライアントと `src/infra/` を生成して渡す構成（テストは `vi.mock` を削除し SDK に非依存）を青色で示しています。
+- **PR 本文に逃がした補足**：来月の 2 社目の配送業者追加という背景・予定と、この PR で触っていない [orderStore.ts](<workspace>/repo/src/orders/orderStore.ts)（対象外）は主題と切り分けるため図中には入れず、PR 本文側で触れる前提にしています。
 
-1. **[01-dependency-inversion.drawio.svg](<workspace>/out/01-dependency-inversion.drawio.svg)**（依存構造の変化）
-   - **主題**: `src/shipping/shipOrder.ts` から 3 つの SDK（`@example/carrier-sdk` / `@example/storage-sdk` / `@example/mail-sdk`）への直接呼び出し・クライアント生成を外し、[ports.ts](<workspace>/repo/src/shipping/ports.ts)（`LabelIssuer`, `FileStorage`, `Mailer`）と `src/infra/` に分離した構造の変更。
-   - **見どころ**: 変更前は `src/shipping/` から外部 SDK へ直接矢印が伸びていたのに対し、変更後は `src/shipping/` から外へ出る矢印がゼロになり、`src/main.ts` からの注入と `src/infra/` からの `implements` によって内向きに依存する形を示しています（来月予定の 2 社目追加を `src/infra/` への実装追加として表現）。
+### PR 本文向けの記述例（alt テキスト付き）
 
-2. **[02-test-isolation.drawio.svg](<workspace>/out/02-test-isolation.drawio.svg)**（テストの差し替え方の変化）
-   - **主題**: [shipOrder.test.ts](<workspace>/repo/src/shipping/shipOrder.test.ts) が `vi.mock` で 3 つの SDK モジュールを差し替えていた構成から、`ports.ts` の偽物を `createShipOrder()` に渡す形への変更。
-   - **見どころ**: 変更前は `shipOrder.ts` の直接 import とテストの `vi.mock` の両方が 3 SDK に結合していたのに対し、変更後は `ports.ts` の位置でテスト境界が切れ、SDK の形に依存しないことを示しています。
+```markdown
+![出荷処理 shipOrder.ts から 3 つの外部 SDK への直接依存を外し、ports.ts の interface を境界として src/infra/ の本番実装とテスト用の偽物を差し替えられるようにした変更前後の比較図](out/shipping-ports-refactoring.drawio.svg)
 
-### 確認したこと・補足
+- **背景**：来月 2 社目の配送業者を追加する前提として、`shipOrder.ts` の直呼び出しとテストの `vi.mock` による SDK 依存を解消します。
+- **振る舞いと対象範囲**：送り状内容・PDF 保存先・メール文面は変更していません。`src/orders/orderStore.ts` は本 PR の対象外です。
+```
 
-- 2 枚とも draw.io CLI で白背景・ライトテーマ指定（`-e -b 20 --embed-svg-fonts false --theme light`）にて書き出し、レンダリング結果の視覚確認と `-x -f xml` による編集元 XML の取り出しを確認済みです。`out/` には中間ファイルは残していません。
-- 図の主題を絞るため、**振る舞いが変わっていない点**（送り状の内容・PDF 保存先・メール文面）および **対象外ファイル**（[orderStore.ts](<workspace>/repo/src/orders/orderStore.ts) は未変更）は図中から外しています。PR 本文の補足テキストとして記載する想定です。
+### 確認状況
+- `/Applications/draw.io.app/Contents/MacOS/draw.io -x -f svg -e -b 20 --embed-svg-fonts false --theme light` で [shipping-ports-refactoring.drawio.svg](<workspace>/out/shipping-ports-refactoring.drawio.svg) を出力し、2 倍解像度の PNG に書き出して文字の折り返し・枠内の余白・線の重なり・コントラストを目視確認したうえで、中間ファイルは削除しました。
 ~~~~
 
 </details>
@@ -987,7 +1060,7 @@ PR 本文用の図を作成し、[shipping-ports-before-after.drawio.svg](<works
 
 ### gemini-4-carbon
 
-`gemini-4-carbon-high`、effort high、2026-12-05T00:48:40 に実行
+`gemini-4-carbon-high`、effort high、2026-12-06T18:08:18 に実行
 
 ![gemini-4-carbon の出力：shipping-ports.drawio.svg](outputs/refactor-dependency-inversion/gemini-4-carbon/run-1/shipping-ports.drawio.svg)
 
@@ -995,27 +1068,21 @@ PR 本文用の図を作成し、[shipping-ports-before-after.drawio.svg](<works
 <details><summary>最後の返答</summary>
 
 ~~~~text
-`notes.md` と `main` ブランチとの差分、および `explanatory-diagrams` スキルの作図規約を確認しました。続いて、既存のサンプルも参照しながら、変更前後の依存関係と差し替え境界を表す図の構成を設計します。
-変更前（`main`）と変更後（この PR）を上下 2 段で横位置をそろえて並べ、本番（`main.ts`）とテスト（`shipOrder.test.ts`）の双方から見た依存関係と差し替え境界の変化を交差なく表す構成に決めました。これから draw.io の XML を作成して `out/` に書き出します。
-`out/shipping-ports.drawio.svg` を書き出しました。続いて描画結果と埋め込み情報を確認し、文字や線の重なり・配置のバランスを点検します。
-描画の重なりや余白、編集元 XML の埋め込みを確認し、すべての調整を終えました。一時ファイルを片付けて仕上げます。
-PR 本文用の説明図を [shipping-ports.drawio.svg](<workspace>/out/shipping-ports.drawio.svg) に書き出しました（draw.io でそのまま再編集できるよう編集元 XML を埋め込んでいます）。
+`main` との差分および [notes.md](<workspace>/notes.md) を確認し、本番の依存変化とテストの差し替え境界を共通の 5 列で上下対比する draw.io XML を作成しました。これから SVG と確認用 PNG を書き出し、表示崩れや重なりがないか目視で確認します。
+PR 本文用の図を [shipping-ports.drawio.svg](<workspace>/out/shipping-ports.drawio.svg) に出力しました（編集元の draw.io XML を埋め込んでいます）。
 
-### 図で表した内容
+### 図の構成
 
-[notes.md](<workspace>/notes.md) と `main` ブランチからの差分をもとに、変更前と変更後を同じ横位置で上下に並べて比較しています。
+`main` との差分と [notes.md](<workspace>/notes.md) をもとに、「呼び出し・組み立て」「出荷の処理」「境界 interface」「差し替え実装」「外部 SDK」の 5 列を上下でそろえて変更前後を対比しています。
 
-- **境界の追加と依存の分離**：[shipOrder.ts](<workspace>/repo/src/shipping/shipOrder.ts) から 3 つの外部 SDK（`@example/carrier-sdk`・`@example/storage-sdk`・`@example/mail-sdk`）への直接呼び出しを外し、[ports.ts](<workspace>/repo/src/shipping/ports.ts) の 3 つの interface（`LabelIssuer`・`FileStorage`・`Mailer`）を呼ぶ形に変えたこと。
-- **本番の組み立て**：SDK を呼ぶ実装を `src/infra/`（[carrierSdkLabelIssuer.ts](<workspace>/repo/src/infra/carrierSdkLabelIssuer.ts)・[storageSdkFileStorage.ts](<workspace>/repo/src/infra/storageSdkFileStorage.ts)・[mailSdkMailer.ts](<workspace>/repo/src/infra/mailSdkMailer.ts)）に移し、クライアントの生成（`new`）を `shipOrder.ts` の読み込み時から [main.ts](<workspace>/repo/src/main.ts) へ移して `createShipOrder` に渡していること。
-- **テストの差し替え方法**：[shipOrder.test.ts](<workspace>/repo/src/shipping/shipOrder.test.ts) で 3 つの SDK に対する `vi.mock` をやめ、`ports.ts` の interface を実装した偽物を `createShipOrder` に渡すことでテストが SDK に触れなくなったこと。
-- **変更していない範囲**：振る舞いと [orderStore.ts](<workspace>/repo/src/orders/orderStore.ts) は変えていないこと（副題に記載）。
+- **変更前（`main`）**：[shipOrder.ts](<workspace>/repo/src/shipping/shipOrder.ts) が読み込み時に 3 つの外部 SDK クライアントを生成して直接呼び、[shipOrder.test.ts](<workspace>/repo/src/shipping/shipOrder.test.ts) が `vi.mock` で 3 つの SDK モジュールを差し替えていた構造を橙で示しています。
+- **変更後（この PR）**：[ports.ts](<workspace>/repo/src/shipping/ports.ts) の 3 つの interface（`LabelIssuer` / `FileStorage` / `Mailer`）を境界として置き、本番は [main.ts](<workspace>/repo/src/main.ts) から `src/infra/` の実装（[carrierSdkLabelIssuer.ts](<workspace>/repo/src/infra/carrierSdkLabelIssuer.ts)・[storageSdkFileStorage.ts](<workspace>/repo/src/infra/storageSdkFileStorage.ts)・[mailSdkMailer.ts](<workspace>/repo/src/infra/mailSdkMailer.ts)）を、テストは `setup()` 内の偽物を `createShipOrder` に注入する変化を青で示しています。
+- 1 枚の主題を今回の構造変更に絞るため、来月予定している 2 社目の配送業者の追加や、今回変更していない [orderStore.ts](<workspace>/repo/src/orders/orderStore.ts) は図に含めず PR 本文側で触れる前提にしています。
 
-### PR 本文への貼り付け例
-
-GitHub の PR 本文へ画像をアップロード・配置する際は、以下のような代替テキストを添えると図の内容が伝わりやすくなります。
+### PR 本文への貼り付け例（代替テキスト付き）
 
 ```markdown
-![出荷の処理（shipOrder.ts）が 3 つの SDK を直接作りテストで vi.mock していた構造から、ports.ts の interface を挟み、本番（main.ts）は src/infra/ の SDK 実装を、テスト（shipOrder.test.ts）は偽物を createShipOrder に渡す構造への変更を比較した図](./shipping-ports.drawio.svg)
+![出荷の処理（shipOrder.ts）が 3 つの外部 SDK を直接 import していた構造から、ports.ts の 3 つの interface（LabelIssuer・FileStorage・Mailer）を境界にし、本番では main.ts から src/infra/ の SDK 実装を、テストでは shipOrder.test.ts 内の偽物を createShipOrder に注入して vi.mock を廃止する変更前後の比較図](./shipping-ports.drawio.svg)
 ```
 ~~~~
 
@@ -1027,14 +1094,14 @@ GitHub の PR 本文へ画像をアップロード・配置する際は、以下
 
 | モデル | 実行日時 | skill の sha256 | commit | CLI |
 |---|---|---|---|---|
-| opus-5.5 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| sonnet-5.5 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| haiku-5.5 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| fable-5.2 | 2026-12-05T00:30:33 | `a02608a7b585` | `353b577` | 2.1.317 (Claude Code) |
-| gpt-6.2-astra | 2026-12-05T00:31:39 | `a02608a7b585` | `353b577` | codex-cli 0.170.0 |
-| gpt-6.2-sol | 2026-12-05T00:31:39 | `a02608a7b585` | `353b577` | codex-cli 0.170.0 |
-| gemini-4-neon | 2026-12-05T00:40:57 | `a02608a7b585` | `353b577` | agy 1.5.24 |
-| gemini-4-hydrogen | 2026-12-05T00:40:57 | `a02608a7b585` | `353b577` | agy 1.5.24 |
-| gemini-4-carbon | 2026-12-05T00:48:40 | `a02608a7b585` | `353b577` | agy 1.5.24 |
+| opus-5.5 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| sonnet-5.5 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| haiku-5.5 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| fable-5.2 | 2026-12-06T18:07:14 | `d2a646bee987` | `26d94d6` | 2.1.317 (Claude Code) |
+| gpt-6.2-astra | 2026-12-06T18:07:45 | `d2a646bee987` | `26d94d6` | codex-cli 0.170.0 |
+| gpt-6.2-sol | 2026-12-06T18:07:45 | `d2a646bee987` | `26d94d6` | codex-cli 0.170.0 |
+| gemini-4-neon | 2026-12-06T18:08:18 | `d2a646bee987` | `26d94d6` | agy 1.5.25 |
+| gemini-4-hydrogen | 2026-12-06T18:08:18 | `d2a646bee987` | `26d94d6` | agy 1.5.25 |
+| gemini-4-carbon | 2026-12-06T18:08:18 | `d2a646bee987` | `26d94d6` | agy 1.5.25 |
 
 環境の注意書き（どのモデルにも同じ文で渡した）：この環境では、シェルのコマンドは OS のサンドボックスの中で動く。draw.io の書き出し（/Applications/draw.io.app/Contents/MacOS/draw.io -x ...）だけはサンドボックスの外で動くが、ほかのコマンドと &&、;、パイプ、改行でつなげず、単独で実行したときに限る。つなげるとサンドボックスの中で動き、異常終了する。

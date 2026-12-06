@@ -12,6 +12,14 @@
 
 ## Opus 5.5
 
+### 2026-12-06（9 モデル再評価・`26d94d6`）— 0 スクリプト・省言語化・手本改善後
+
+`effort: xhigh`｜496 秒｜$2.32｜ツール 33 回｜評価側事後エラー 0（警告 0）
+
+![refactor-dependency-inversion Opus 5.5 9-model eval](2026-12-06-eval-9models/refactor-dependency-inversion/opus-5.5/shipping-ports.drawio.svg)
+
+---
+
 ### PR #30（2026-12-06）— 手本サンプル改善
 
 `effort: high`｜201 秒｜$1.01｜ツール 15 回｜評価側事後エラー 0（警告 0）｜上部の重複サマリーピルが消失
@@ -53,6 +61,14 @@
 ---
 
 ## Gemini 4 Neon
+
+### 2026-12-06（9 モデル再評価・`26d94d6`）— 0 スクリプト・省言語化・手本改善後
+
+`effort: xhigh`｜704 秒｜ツール 37 回｜評価側事後エラー 0（警告 0）
+
+![refactor-dependency-inversion Gemini 4 Neon 9-model eval](2026-12-06-eval-9models/refactor-dependency-inversion/gemini-4-neon/shipping-ports-refactor.drawio.svg)
+
+---
 
 ### PR #30（2026-12-06）— 手本サンプル改善
 
