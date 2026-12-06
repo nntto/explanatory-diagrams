@@ -36,14 +36,14 @@ Mermaid などのテキスト記法は手軽な一方、決まった種類の図
 
 ![商品の一覧に「複製」の Server Action を足すときに書く行を、ProductPage をなくす変更の前後で、コードの断片で並べた図](skills/explanatory-diagrams/samples/before-after-edit-points/before-after-edit-points.drawio.svg)
 
-※ 上記のサンプルは人間が調整した基準データです。自動生成による実際の出力は [モデル別の検証結果](tests/skill-evals/explanatory-diagrams/README.md) を参照してください。
+※ リポジトリ内の全 27 サンプル図は、このスキルと Gemini 4 Neon（high）で生成したものを手本として整え、英語・簡体字中国語へ展開したものです。最新 9 モデル（Opus 5.5・GPT-6.2・Gemini 4 等）の同一お題による比較出力は [モデル別の検証結果](tests/skill-evals/explanatory-diagrams/README.md)（改訂ごとの推移は [ベンチマーク変更履歴](tests/skill-evals/explanatory-diagrams/CHANGELOG.md)）を参照してください。
 
 ## 必要な環境
 
 以下のツールを使用します。
 
-- **draw.io（デスクトップ版）**：図の書き出しに使用（macOS / Linux / Windows の標準パスに自動対応）。
-- **Python 3（標準ライブラリのみ）**：同梱の `scripts/drawio_tool.py` による書き出し・コントラスト・重なり・線貫通の自動検査、スクリーンショットの切り抜き・埋め込み、XML 抽出に使用。
+- **draw.io（デスクトップ版）**：図の書き出しに使用（macOS の標準アプリケーションパスを想定）。
+- **Python 3**：スクリーンショットを図に埋め込む前処理に使用。
 
 サンドボックス環境で動かす場合は、[サンドボックスの設定手順](docs/sandbox.ja.md) を確認してください。
 

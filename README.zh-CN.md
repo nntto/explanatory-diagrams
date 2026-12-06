@@ -36,14 +36,14 @@ Mermaid 等文本绘图工具固然轻便，但依赖固定图种的自动排版
 
 ![用代码片段左右并排去掉 ProductPage 前后、在商品列表中新增“复制”Server Action 时要写的行](docs/samples/zh-CN/before-after-edit-points.drawio.svg)
 
-*注：以上示例均经人工微调作为参考基准。各模型直接生成的原始输出请参见 [模型评测结果](tests/skill-evals/explanatory-diagrams/README.md)。*
+*注：本仓库中的全部 27 个示例图均由本 skill 搭配 Gemini 4 Neon（high）生成后作为参考范例进行精修，并译为英文和简体中文。如需对比 9 个前沿模型（Opus 5.5、GPT-6.2、Gemini 4 等）在同一题目下的原始输出，请参阅 [模型评测结果](tests/skill-evals/explanatory-diagrams/README.md)（各版本的指标变化见 [基准变更记录](tests/skill-evals/explanatory-diagrams/CHANGELOG.md)）。*
 
 ## 环境要求
 
 本地需安装以下工具：
 
-- **draw.io 桌面版**：用于导出图表（自动识别 macOS、Linux 与 Windows 的标准安装路径）。
-- **Python 3（仅标准库）**：运行内置的 `scripts/drawio_tool.py`，完成导出参数、对比度、文字重叠与连线穿框的自动检查，以及截图裁剪嵌入与 XML 提取。
+- **draw.io 桌面版**：用于导出图表（默认采用 macOS 标准应用路径）。
+- **Python 3**：用于嵌入截图时的裁剪与编码预处理。
 
 若在操作系统沙箱环境中运行，请参阅 [沙箱环境配置](docs/sandbox.zh-CN.md)。
 
