@@ -504,10 +504,11 @@ def write_suite_readme(suite_dir: Path, suite: dict):
     history = [whose + "skill をこのリポジトリに移す前に、dotfiles（非公開）で実行したものである。"
                "当時の skill は図を PNG（`.drawio.png`）で書き出しており、今の skill は SVG（`.drawio.svg`）で書き出す。"
                "「実行の条件」の表にある commit は移す前のリポジトリのもので、このリポジトリの履歴にはない。", ""] if old_cases else []
+    changelog_note = "スキル改訂ごとのベンチマーク推移は [CHANGELOG.md](CHANGELOG.md) を参照。" if (suite_dir / "CHANGELOG.md").exists() else ""
     lines = [f"# {suite_dir.name}：モデルごとの出力", "",
              "同じ入力（依頼文・資料・画像・skill の中身）を渡したときに、モデルごとに返ってきた図を並べている。"
              "skill の説明はリポジトリの [README](../../../README.md)（[日本語](../../../README.ja.md)、[简体中文](../../../README.zh-CN.md)）に、"
-             "eval の仕組みと実行のしかたは [../README.md](../README.md) にある。", "",
+             f"eval の仕組みと実行のしかたは [../README.md](../README.md) にある。{changelog_note}", "",
              *history,
              "ケースの題材（雑貨店の EC サイトと管理画面）、人名・住所・電話番号・注文番号・数値・業務のルールは、どれもこの eval のために作った架空のものである。", "",
              "どのモデルも 1 回ずつしか実行していないので、同じモデルでも実行し直せば図は変わる。"

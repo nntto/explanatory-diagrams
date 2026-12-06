@@ -40,8 +40,8 @@ A side-by-side code comparison showing the files and lines required to add one f
 
 ## Prerequisites
 
-- **draw.io Desktop**: Required to export diagrams (auto-detected across standard macOS, Linux, and Windows paths).
-- **Python 3 (standard library only)**: Runs the bundled `scripts/drawio_tool.py` CLI for automated verification (contrast, overlaps, export flags, edge crossings), screenshot cropping/embedding, and XML extraction.
+- **draw.io Desktop**: Required to export diagrams (expects the standard macOS application path).
+- **Python 3**: Used to crop or encode screenshots when embedding them into diagrams.
 
 If your agent runs inside an OS sandbox, see [Sandbox Configuration](docs/sandbox.md).
 

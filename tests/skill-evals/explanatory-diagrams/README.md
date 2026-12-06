@@ -1,6 +1,6 @@
 # explanatory-diagrams：モデルごとの出力
 
-同じ入力（依頼文・資料・画像・skill の中身）を渡したときに、モデルごとに返ってきた図を並べている。skill の説明はリポジトリの [README](../../../README.md)（[日本語](../../../README.ja.md)、[简体中文](../../../README.zh-CN.md)）に、eval の仕組みと実行のしかたは [../README.md](../README.md) にある。
+同じ入力（依頼文・資料・画像・skill の中身）を渡したときに、モデルごとに返ってきた図を並べている。skill の説明はリポジトリの [README](../../../README.md)（[日本語](../../../README.ja.md)、[简体中文](../../../README.zh-CN.md)）に、eval の仕組みと実行のしかたは [../README.md](../README.md) にある。スキル改訂ごとのベンチマーク推移は [CHANGELOG.md](CHANGELOG.md) を参照。
 
 ケースの題材（雑貨店の EC サイトと管理画面）、人名・住所・電話番号・注文番号・数値・業務のルールは、どれもこの eval のために作った架空のものである。
 
