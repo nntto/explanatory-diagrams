@@ -2,7 +2,7 @@ English | [简体中文](../zh-CN/README.md) | [日本語](../../../skills/expla
 
 # Sample Gallery
 
-This page lists all 27 samples and the technique each one demonstrates. These are English translations of the Japanese samples bundled with the skill: the layout is identical and only the labels are translated (screenshots inside `design-before-after` remain in Japanese).
+This page lists all 37 samples and the technique each one demonstrates. These are English translations of the Japanese samples bundled with the skill: the layout is identical and only the labels are translated (screenshots inside `design-before-after` remain in Japanese).
 
 The skill itself ships only the Japanese samples and the [Japanese gallery](../../../skills/explanatory-diagrams/samples/README.md). Agents discover that index from [SKILL.md](../../../skills/explanatory-diagrams/SKILL.md) and borrow visual patterns that fit the subject—the samples are inspiration, not rigid templates. This English page is documentation only and is not bundled in the skill.
 
@@ -195,6 +195,66 @@ Use in stacked PRs split by layer (DB, domain functions, API) to show which beha
 Unlike "Test items" (one row per test), this matrix uses one row per behavior to compare coverage horizontally (for single-layer PRs, "Test items" is simpler). Here, this PR's column header uses a thick border and lower-PR cells reference their row IDs. Blue borders mark success, orange fills mark error rejections, white marks no-op results, and gray marks "―", keeping behaviors whose outcomes vary by layer (such as C-02) on a single row.
 
 ![Table of test items for the cancel-order API, with behaviors as rows and the DB permission, order function, and API layers as columns](test-items-by-layer.drawio.svg)
+
+### State × event table (exposing sneak paths & undefined cells)
+
+Use at design time to uncover forbidden transitions (sneak paths) and undefined combinations that stay hidden in transition graphs. Place current states as rows and events as columns, classifying every cell into 5 categories: valid transitions (blue), forbidden rejections (orange), idempotent no-ops (white), impossible pairs (gray `―` with footnotes), and undefined specs (dotted blank slots left unfilled for review; see [practices/exhaustive-grid](../../../skills/explanatory-diagrams/practices/exhaustive-grid/README.md)). Swapping the axes to roles × actions applies the same pattern to permission audits.
+
+![Order state × event table classifying all 36 cells across 6 states and 6 events into valid transitions, 409 rejections, no-ops, impossible cells, and undefined gaps](state-transition-table.drawio.svg)
+
+### Boundary value map (number line & open/closed bounds)
+
+Use to organize threshold rules over numeric ranges and derive Equivalence Partitioning and Boundary Value Analysis (EP/BVA) test inputs. Align multiple rule thresholds on a single non-linear number line, distinguish closed (filled circle) vs. open (hollow circle) bounds with shapes, stagger test pins on both sides of each boundary, and list spec-silent inputs (negatives, decimals) in a dotted slot.
+
+![Boundary value map of order totals showing invalid, standard, coupon, free-shipping, and over-limit partitions with open/closed endpoint circles and staggered test pins](boundary-values.drawio.svg)
+
+### Condition combination grid (collapsed decision grid)
+
+Use when 3–4 interacting factors govern an outcome and you want to reveal Don't-Care factors and invalid constraint combinations at a glance. Arrange 16 cells in 1-factor Gray-code adjacency and wrap identical adjacent regions in bold outlines (R1–R5) paired with concise rule rows—extending beyond the 3-set limit of Euler diagrams.
+
+![16-cell shipping condition grid across 4 factors with bold outlines collapsing identical outcomes into 5 rules](condition-grid.drawio.svg)
+
+### Concurrency interleaving grid
+
+Use to explain race-condition counterexamples, test delay-injection points, and locking fixes. Place shared state (such as `products.stock`) in the center column with two concurrent requests aligned across time rows (`t1–t5`), contrasting the unguarded bug (orange race window) against an atomic conditional `UPDATE` (blue) above an explicit invariant oracle.
+
+![Side-by-side concurrency interleaving grids comparing unguarded double-booking (stock = -1) with conditional UPDATE (409 Conflict) around shared products.stock](concurrency-interleaving.drawio.svg)
+
+### Spec coverage bands
+
+Use to audit whether specification clauses are backed by test cases and whether legacy tests have lost their spec basis. Place spec sentences on the left with numbered blue highlight bands aligned horizontally to test cases on the right, exposing uncovered clauses in orange and orphan tests in gray dashed frames.
+
+![Order cancellation spec clauses aligned horizontally with mapped test cases, highlighting 1 uncovered clause in orange and 1 orphan legacy test in gray](spec-coverage-bands.drawio.svg)
+
+### UI-to-code mapping
+
+Use for code onboarding and E2E oracle design when connecting UI elements to front-end state, APIs, and DB columns in one view. Put a numbered UI frame (swappable with a real PNG screenshot) on the left and trace horizontally across Hooks, APIs, and DB tables—distinguishing Read (blue hollow arrows) from Write (orange solid arrows) plus cache invalidation.
+
+![Order detail UI elements 1–4 traced horizontally through Hooks, APIs, and DB columns with blue read flows, orange write flows, and cache invalidation](ui-to-code-mapping.drawio.svg)
+
+### Test double boundaries & verification spans
+
+Use to visualize which production layers each test tier (Unit, Integration, E2E) exercises with real code versus test doubles (Stubs, Fakes, Sandboxes). Stack production layers on the left, draw blue vertical spans for real execution beside dotted mock cutoffs, and highlight seams never crossed with real components in orange dashed lines (contract gaps).
+
+![Test double boundary diagram across 5 production layers and Unit, Integration, and E2E tiers, highlighting 2 contract gaps in orange](test-double-boundary.drawio.svg)
+
+### Side-effect & compensation symmetry map
+
+Use when a flow mutates multiple resources (inventory, points, coupons, payment auth, notices) and you need to verify rollbacks, cancellations, and partial returns for missed reversals or asymmetric rules. Lock resources as rows and contrast forward mutations against symmetric rollbacks (blue), intentional asymmetries (orange), unexecuted steps (gray `―`), and TBD rules (dotted `?`).
+
+![Compensation symmetry map locking 5 order resources as rows across Confirm, Auth Rollback, Cancel, and Partial Return to surface asymmetries and TBD gaps](compensation-symmetry.drawio.svg)
+
+### Defense-in-depth & constraint pass-through map
+
+Use to analyze which layers (UI, API, Domain, DB) enforce validation or authorization and where gaps allow invalid requests to slip through. Draw active guards in blue and pass-through layers as dotted slots; rows guarded only in the UI pierce straight to the right in orange, pinpointing where direct API tests or idempotency keys are required.
+
+![Defense-in-depth map tracing 4 invalid inputs across UI, API, Domain, and DB layers, exposing a double-submit breach piercing straight to DB in orange](defense-in-depth.drawio.svg)
+
+### Changed functions × reachable entrypoints grid
+
+Use in refactoring or shared-logic PRs to map modified functions against reachable APIs, UI screens, and batch jobs alongside test-tier tags. Direct (blue fill) and indirect (blue border) impacts with no test-tier tag stand out in orange as regression test gaps.
+
+![Impact reachability grid mapping 4 changed functions against 5 entrypoints with test-tier tags and 2 untested regression gaps in orange](impact-reachability-grid.drawio.svg)
 
 ## Adding a sample
 

@@ -14,9 +14,9 @@ Mermaid などのテキスト記法は手軽な一方、決まった種類の図
 
 ## 作図例
 
-表現の引き出しとして 27 枚のサンプルを用意しています。サンプルはそのまま当てはめる型ではなく、説明する内容に合わせて図を組み立てる際の参考として取り入れます。
+表現の引き出しとして 37 枚のサンプルを用意しています。サンプルはそのまま当てはめる型ではなく、説明する内容に合わせて図を組み立てる際の参考として取り入れます。
 
-- **[サンプル一覧（全 27 枚）](skills/explanatory-diagrams/samples/README.md)**：インフラ構成図、シーケンス図、状態遷移図、ER 図、層別 PR 範囲図、UI 変更の比較図など
+- **[サンプル一覧（全 37 枚）](skills/explanatory-diagrams/samples/README.md)**：インフラ構成図、シーケンス図、状態遷移図・状態×イベント表、境界値マップ、競合トレース、多層防衛線、層別 PR 範囲図、UI 変更の比較図など
 
 ### インフラ構成図
 
@@ -36,7 +36,7 @@ Mermaid などのテキスト記法は手軽な一方、決まった種類の図
 
 ![商品の一覧に「複製」の Server Action を足すときに書く行を、ProductPage をなくす変更の前後で、コードの断片で並べた図](skills/explanatory-diagrams/samples/before-after-edit-points/before-after-edit-points.drawio.svg)
 
-※ リポジトリ内の全 27 サンプル図は、このスキルと Gemini 4 Neon（high）で生成したものを手本として整え、英語・簡体字中国語へ展開したものです。最新 9 モデル（Opus 5.5・GPT-6.2・Gemini 4 等）の同一お題による比較出力は [モデル別の検証結果](tests/skill-evals/explanatory-diagrams/README.md)（改訂ごとの推移は [ベンチマーク変更履歴](tests/skill-evals/explanatory-diagrams/CHANGELOG.md)）を参照してください。
+※ リポジトリ内の全 37 サンプル図は、このスキルと Gemini 4 Neon（high）で生成したものを手本として整え、英語・簡体字中国語へ展開したものです。最新 9 モデル（Opus 5.5・GPT-6.2・Gemini 4 等）の同一お題による比較出力は [モデル別の検証結果](tests/skill-evals/explanatory-diagrams/README.md)（改訂ごとの推移は [ベンチマーク変更履歴](tests/skill-evals/explanatory-diagrams/CHANGELOG.md)）を参照してください。
 
 ## 必要な環境
 
