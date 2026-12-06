@@ -37,7 +37,7 @@ python3 tests/skill-evals/run_skill_eval.py run explanatory-diagrams
 - 実行結果は `explanatory-diagrams/results/<日時>/` に出力される。同ディレクトリの `README.md` に、依頼文・入力・関連サンプル・各モデルの出力図・所要時間・費用目安・スキル参照の有無が公開ページと同じ形式でまとまる。
 - 結果ページのみ再生成する場合は `run_skill_eval.py report <結果ディレクトリ>` を実行する。
 
-`results/` は Git にコミットしない。公開したい結果だけ `publish` で `explanatory-diagrams/outputs/` へコピーし、[explanatory-diagrams/README.md](explanatory-diagrams/README.md) を再生成してからコミットする。コピー対象は各モデルが `out/` に出力したファイルと実行記録（`runs.json`）のみで、サイズが大きい `transcript.jsonl` は含めない。
+`results/` は Git にコミットしない。公開したい結果だけ `publish` で `explanatory-diagrams/outputs/` へコピーし、[explanatory-diagrams/README.md](explanatory-diagrams/README.md) を再生成してからコミットする。コピー対象は各モデルが `out/` に出力したファイルと実行記録（`runs.json`）のみで、サイズが大きい `transcript.jsonl` は含めない。歴代の代表出力を改訂間で比較するためのスナップショットは `explanatory-diagrams/history/` に独立保存し、[explanatory-diagrams/CHANGELOG.md](explanatory-diagrams/CHANGELOG.md) から参照する（`publish` では上書きされない）。
 
 ```bash
 python3 tests/skill-evals/run_skill_eval.py publish tests/skill-evals/explanatory-diagrams/results/<日時>
