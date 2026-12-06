@@ -1,6 +1,6 @@
 ---
 name: explanatory-diagrams
-description: "Explains changes and systems with diagrams: before/after comparisons, layered PR impact (shared foundation vs feature), N-1 to 1 structural convergence, architecture, data models, where state lives, and test coverage matrices. Use when asked to draw, diagram, or visualize something for a PR description, design doc, or review reply. Draws with draw.io and returns an image with its editable source embedded, so the diagram can be edited later."
+description: "Explains changes, systems, and test models with diagrams: before/after comparisons, layered PR impact (shared foundation vs feature), N-1 to 1 structural convergence, architecture, data models, where state lives, state-event/condition/impact grids, boundary maps, concurrency traces, and test coverage matrices that expose undefined or untested cases. Use when asked to draw, diagram, or visualize something for a PR description, design doc, or review reply. Draws with draw.io and returns an image with its editable source embedded, so the diagram can be edited later."
 ---
 
 # 図解で説明する
