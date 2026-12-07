@@ -29,7 +29,7 @@
 ```
 
 - `-e`（XML 埋め込み）、`--embed-svg-fonts false`（文字の PNG 化防止）、`background="#ffffff"` と `--theme light`（ダークモード対策）はすべて必須。
-- PNG は `-f png -e -s 2 -b 20 --theme light`、PDF は `-f pdf -e --crop -b 20 --theme light` で書き出す。
+- PNG は `-f png -e -s 2 -b 20 --theme light`、PDF は `-f pdf -e --crop -b 20 --theme light` で書き出す。GitHub PR 本文・Issue コメントなど添付 SVG の `<foreignObject>` 内日本語が除去される媒体へ貼る場合は、この `.drawio.png` を使う。
 
 ## 目視確認と既存図の編集
 
@@ -39,6 +39,6 @@
 /Applications/draw.io.app/Contents/MacOS/draw.io -x -f png -s 2 -b 20 --theme light -o /tmp/preview.png fig.drawio.svg
 ```
 
-文字折り返し・はみ出し・線の交差・コントラスト・814px 幅での読みやすさ・元資料との一致を確認し、問題があれば直して再出力する。確認後、中間の `.drawio`・一時 PNG・切り出し PNG を削除する。
+文字折り返し・はみ出し・線の交差・`html=1` 漏れの `<br>` や Markdown バッククォート露出・コントラスト・814px 幅での読みやすさ・元資料との一致・文章カード化していないか（文字を精読せずに形と線だけで変化が追えるか）を確認し、問題があれば直して再出力する。確認後、中間の `.drawio`・一時 PNG・切り出し PNG を削除する。
 
 既存図の XML を取り出す場合は単独実行で `draw.io -x -f xml -o /tmp/fig.drawio fig.drawio.svg` を使う。
