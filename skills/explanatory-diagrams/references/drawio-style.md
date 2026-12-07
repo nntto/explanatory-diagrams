@@ -6,7 +6,7 @@
 
 - 要素・線・変更点の意味は対象のすぐ横に直接書く。凡例は図中で繰り返し使う記法や尺度に限る（[practices/direct-labels/README.md](../practices/direct-labels/README.md)）。
 - 比較図では同じ項目の段・列をそろえ、片方にしかない位置は細かい点線の空枠（`dashPattern=2 3`）で保ち、変わらない共通要素は 1 枠にまとめる（[practices/spatial-alignment/README.md](../practices/spatial-alignment/README.md)）。
-- 子要素を入れるコンテナには `verticalAlign=top` を指定する。線上のラベルには `labelBackgroundColor` を付けて線が文字を貫かないようにする。
+- 線上のラベルには `labelBackgroundColor` を付けて線が文字を貫かないようにする。
 - GitHub の PR 本文幅（約 814px）に縮小されても読めるよう、幅 960〜1120px 前後・本文 15px 以上を目安にする（横並びが広すぎる場合は上下 2 段も検討する）。ただし正確さを削ってまで小さくしない。
 
 ## 配色（1 枚につき有彩色は最大 2 色・1 色 1 意味）
