@@ -11,6 +11,9 @@
     "refactor-dependency-inversion": {
       "workspace": "、`input/before` を main、`input/after` を作業ブランチのコミットにした git リポジトリ `repo/` と、`notes.md` を作業場所に置く",
       "references": ["samples/before-after-split/before-after-split.drawio.svg", "samples/refactor-extract-module/refactor-extract-module.drawio.svg"]
+    },
+    "adr-product-search": {
+      "references": []
     }
   },
   "models": [
