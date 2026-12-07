@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1000" height="798" viewBox="-20 -20 1000 798" content="&lt;mxfile host=&quot;app.diagrams.net&quot;&gt;&#10;  &lt;diagram id=&quot;adr-014-product-search&quot; name=&quot;商品検索基盤の選定&quot;&gt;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&lt;/diagram&gt;&#10;&lt;/mxfile&gt;" role="img" aria-labelledby="diagram-title diagram-description" xml:lang="ja">
+  <title id="diagram-title">ADR-014 商品検索に Meilisearch を採用する</title>
+  <desc id="diagram-description">本番 RDS からの負荷分離、3名での運用と予算を軸に3案を比較した。Meilisearch は日本語の誤入力を許容し、数十 ms 台で絞り込み、月額は約1万円。非同期更新による最大数秒の遅延を許容し、多段集計やログ分析は対象外とする。</desc>
+  <rect x="-20" y="-20" width="1000" height="798" fill="#ffffff" />
+  <g font-family="Helvetica Neue, Hiragino Sans, Noto Sans CJK JP, sans-serif">
+    <text x="0.0" y="18.8" fill="#214DA9" font-size="18.0" font-weight="bold" text-anchor="start">ADR-014</text>
+    <rect x="95.0" y="4.0" width="1.0" height="16.0" rx="0.0" fill="#CAD2DA" stroke="none" stroke-width="1" />
+    <text x="109.0" y="18.1" fill="#495866" font-size="16.0" font-weight="normal" text-anchor="start">商品 約8,000点　／　バックエンド 3名</text>
+    <text x="0.0" y="69.6" fill="#202C38" font-size="36.0" font-weight="bold" text-anchor="start">商品検索に Meilisearch を採用する</text>
+    <text x="0.0" y="108.6" fill="#495866" font-size="16.0" font-weight="normal" text-anchor="start">現行の ILIKE 検索は表記ゆれや関連度順の表示に弱く、セール時は注文・決済と同じ RDS に負荷が集中する。</text>
+    <rect x="0.0" y="129.0" width="960.0" height="2.0" rx="0.0" fill="#202C38" stroke="none" stroke-width="1" />
+    <rect x="0.0" y="162.0" width="354.0" height="88.0" rx="5.0" fill="#F4F6F8" stroke="#B2BEC9" stroke-width="1" />
+    <text x="20.0" y="198.05" fill="#202C38" font-size="23.0" font-weight="bold" text-anchor="start">注文・決済の RDS から</text>
+    <text x="20.0" y="229.05" fill="#202C38" font-size="23.0" font-weight="bold" text-anchor="start">検索負荷を分離できるか</text>
+    <rect x="484.0" y="151.0" width="476.0" height="111.0" rx="5.0" fill="#FFFFFF" stroke="#CAD2DA" stroke-width="1" />
+    <text x="504.0" y="185.55" fill="#202C38" font-size="23.0" font-weight="bold" text-anchor="start">PostgreSQL ＋ pg_trgm</text>
+    <text x="940.0" y="181.75" fill="#495866" font-size="15.0" font-weight="bold" text-anchor="end">見送り</text>
+    <text x="504.0" y="218.6" fill="#202C38" font-size="16.0" font-weight="normal" text-anchor="start">同期不要で追加費用はほぼゼロ。検索は同じ RDS に残る。</text>
+    <text x="504.0" y="245.6" fill="#202C38" font-size="16.0" font-weight="normal" text-anchor="start">表記ゆれの吸収や関連度の調整にも限界がある。</text>
+    <rect x="0.0" y="306.0" width="354.0" height="94.0" rx="5.0" fill="#F4F6F8" stroke="#B2BEC9" stroke-width="1" />
+    <text x="20.0" y="339.55" fill="#202C38" font-size="23.0" font-weight="bold" text-anchor="start">3名で運用でき、</text>
+    <text x="20.0" y="367.55" fill="#202C38" font-size="23.0" font-weight="bold" text-anchor="start">予算に収まるか</text>
+    <text x="20.0" y="390.75" fill="#495866" font-size="15.0" font-weight="normal" text-anchor="start">月額予算　数千円〜1万円台</text>
+    <rect x="484.0" y="295.0" width="476.0" height="117.0" rx="5.0" fill="#FFFFFF" stroke="#CAD2DA" stroke-width="1" />
+    <text x="504.0" y="327.55" fill="#202C38" font-size="23.0" font-weight="bold" text-anchor="start">Amazon OpenSearch Service</text>
+    <text x="940.0" y="324.75" fill="#495866" font-size="15.0" font-weight="bold" text-anchor="end">見送り</text>
+    <text x="504.0" y="357.1" fill="#202C38" font-size="16.0" font-weight="normal" text-anchor="start">日本語解析・集計に強く、検索負荷も分離できる。</text>
+    <text x="504.0" y="380.1" fill="#202C38" font-size="16.0" font-weight="normal" text-anchor="start">冗長構成で月額4〜5万円以上。クラスタ更新や</text>
+    <text x="504.0" y="403.1" fill="#202C38" font-size="16.0" font-weight="normal" text-anchor="start">再インデックスの保守負担も大きい。</text>
+    <rect x="0.0" y="463.0" width="960.0" height="122.0" rx="0.0" fill="#F0F5FF" stroke="#214DA9" stroke-width="1.4" />
+    <rect x="0.0" y="463.0" width="225.0" height="122.0" rx="0.0" fill="#214DA9" stroke="none" stroke-width="1" />
+    <text x="20.0" y="492.6" fill="#FFFFFF" font-size="16.0" font-weight="bold" text-anchor="start">採用</text>
+    <text x="20.0" y="530.85" fill="#FFFFFF" font-size="31.0" font-weight="bold" text-anchor="start">Meilisearch</text>
+    <text x="20.0" y="565.45" fill="#FFFFFF" font-size="17.0" font-weight="normal" text-anchor="start">月額 約1万円</text>
+    <text x="249.0" y="504.7" fill="#214DA9" font-size="22.0" font-weight="bold" text-anchor="start">日本語の検索精度</text>
+    <text x="249.0" y="537.95" fill="#202C38" font-size="17.0" font-weight="normal" text-anchor="start">初期設定で日本語を分かち書きし、</text>
+    <text x="249.0" y="564.95" fill="#202C38" font-size="17.0" font-weight="normal" text-anchor="start">誤入力を許容。商品名の一致を上位に。</text>
+    <rect x="587.0" y="484.0" width="1.0" height="80.0" rx="0.0" fill="#B8C8E5" stroke="none" stroke-width="1" />
+    <text x="611.0" y="504.7" fill="#214DA9" font-size="22.0" font-weight="bold" text-anchor="start">数十 ms 台の絞り込み</text>
+    <text x="611.0" y="537.95" fill="#202C38" font-size="17.0" font-weight="normal" text-anchor="start">カテゴリ・価格帯・在庫の有無で</text>
+    <text x="611.0" y="564.95" fill="#202C38" font-size="17.0" font-weight="normal" text-anchor="start">検索結果を絞り込める。</text>
+    <line x1="354.0" y1="206.0" x2="475.0000665673088" y2="206.46538487141274" stroke="#64717D" stroke-width="1.7" />
+    <path d="M 484.0 206.5 L 474.9846820657145 210.46535528594217 L 475.01545106890313 202.4654144568833 Z" fill="#64717D" />
+    <text x="419.0" y="191.25" fill="#495866" font-size="15.0" font-weight="normal" text-anchor="middle">分離できない</text>
+    <line x1="177.0" y1="250.0" x2="177.0" y2="297.0" stroke="#214DA9" stroke-width="2" />
+    <path d="M 177.0 306.0 L 173.0 297.0 L 181.0 297.0 Z" fill="#214DA9" />
+    <text x="192.0" y="281.6" fill="#214DA9" font-size="16.0" font-weight="bold" text-anchor="start">別プロセスで検索</text>
+    <line x1="354.0" y1="353.0" x2="475.0000665673088" y2="353.4653848714127" stroke="#64717D" stroke-width="1.7" />
+    <path d="M 484.0 353.5 L 474.9846820657145 357.4653552859421 L 475.01545106890313 349.4654144568833 Z" fill="#64717D" />
+    <text x="419.0" y="338.25" fill="#495866" font-size="15.0" font-weight="normal" text-anchor="middle">予算を超える</text>
+    <line x1="177.0" y1="400.0" x2="177.0" y2="454.0" stroke="#214DA9" stroke-width="2" />
+    <path d="M 177.0 463.0 L 173.0 454.0 L 181.0 454.0 Z" fill="#214DA9" />
+    <text x="192.0" y="435.6" fill="#214DA9" font-size="16.0" font-weight="bold" text-anchor="start">設定が少なく、予算内</text>
+    <text x="0.0" y="635.9" fill="#202C38" font-size="24.0" font-weight="bold" text-anchor="start">採用に伴うトレードオフ</text>
+    <rect x="0.0" y="653.0" width="960.0" height="1.0" rx="0.0" fill="#CAD2DA" stroke="none" stroke-width="1" />
+    <text x="0.0" y="687.5" fill="#202C38" font-size="20.0" font-weight="bold" text-anchor="start">商品更新の反映は最大数秒遅れる</text>
+    <text x="0.0" y="723.45" fill="#202C38" font-size="17.0" font-weight="normal" text-anchor="start">非同期ワーカーが商品更新を検索索引に反映する。</text>
+    <text x="0.0" y="750.45" fill="#202C38" font-size="17.0" font-weight="normal" text-anchor="start">更新頻度から遅延を許容し、障害時は全件再構築する。</text>
+    <rect x="512.0" y="673.0" width="1.0" height="83.0" rx="0.0" fill="#CAD2DA" stroke="none" stroke-width="1" />
+    <text x="535.0" y="687.5" fill="#202C38" font-size="20.0" font-weight="bold" text-anchor="start">集計は商品検索に必要な範囲に絞る</text>
+    <text x="535.0" y="723.45" fill="#202C38" font-size="17.0" font-weight="normal" text-anchor="start">対象は商品検索と単純な絞り込み。</text>
+    <text x="535.0" y="750.45" fill="#202C38" font-size="17.0" font-weight="normal" text-anchor="start">複雑な多段集計やログ分析は対象外とする。</text>
+  </g>
+</svg>
