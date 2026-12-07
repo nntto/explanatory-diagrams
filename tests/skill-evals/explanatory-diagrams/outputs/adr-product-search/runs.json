@@ -1,0 +1,116 @@
+{
+  "case": "adr-product-search",
+  "prompt_sha256": "46c331efc453c0bc4e0994fa1dd72ae2f2843540ffc5b59307c811ed6e08137c",
+  "input_sha256": "e72cae5564ab58e158a911e4bcf8529cde35342e8c9986725da8d7541c62f6e0",
+  "environment_note": "この環境では、シェルのコマンドは OS のサンドボックスの中で動く。draw.io の書き出し（/Applications/draw.io.app/Contents/MacOS/draw.io -x ...）だけはサンドボックスの外で動くが、ほかのコマンドと &&、;、パイプ、改行でつなげず、単独で実行したときに限る。つなげるとサンドボックスの中で動き、異常終了する。",
+  "models": {
+    "opus-5.5": {
+      "vendor": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-07T12:41:03",
+          "seconds": 397.8,
+          "cost_usd": 1.9087007999999996,
+          "input_tokens": 1538094,
+          "output_tokens": 39897,
+          "tool_calls": 28,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "`out/adr-014-search-engine-decision.drawio.svg` に図を置きました。書き出した SVG を PNG に変換して確認し、文字の重なりや改行の崩れ、線が箱を突き抜けている箇所がないことを見ています。編集元の XML が埋め込まれているので、draw.io でそのまま開いて直せます。\n\n**図の組み立て**\n\n3 案を横に並べ、どの段も同じ位置にそろえて上から下へ読む形にしました。\n\n- **構成（上段）**：アプリ・検索エンジン・本番 DB の 3 段で、検索の行き先を矢印で示しています。\n  - 案 1 は検索の矢印（橙）が本番 RDS に直接届き、注文・決済と同じ DB に負荷が集まることが形で分かります。\n  - 案 2・案 3 は検索が別の基盤へ向かいます。\n- **要件との適合（中段）**：要件 1〜4 を行にして ◯ △ ✕ で示しています。\n  - 案 1 は要件 3（負荷分離）、案 2 は要件 4（月額と運用）が ✕ です。\n  - 4 つすべて ◯ なのは案 3 だけです。\n- **判定とトレードオフ（下段）**：案 3 の下に、引き受ける 2 点をまとめました。\n  - ① 反映遅延：構成図の同期の矢印にも同じ ① を付けています。\n  - ② 多段集計の割り切り\n\n色は、青を採用した案 3、橙を要件に届かない点にだけ使っています。\n\n**メモにない部分の扱い（確認をお願いします）**\n\n- **案 1 の要件 2（応答速度）**：メモに評価がないため「― 未評価」にしています。評価があれば書き換えます。\n- **案 2 のインデックス同期**：メモには書かれていませんが、PostgreSQL とは別にデータを持つ構成では同期が必要になるため、矢印を描き足しました。「反映まで最大数秒」は、メモが案 3 についてだけ書いているので、案 3 にのみ付けています。\n\n**ADR に貼るときの代替テキスト例**\n\n```markdown\n![商品検索の 3 案を比べた図。案 1（PostgreSQL を拡張）は検索が本番 RDS に届くため負荷を分離できず、案 2（OpenSearch）は月 4〜5 万円以上とクラスタ保守が規模に対して過剰。案 3（Meilisearch）は 4 つの要件をすべて満たすため採用し、反映まで最大数秒の遅延と多段集計の割り切りを引き受ける](out/adr-014-search-engine-decision.drawio.svg)\n```\n\n図の幅は約 1,160px です。GitHub の本文幅（約 814px）に縮めると表の文字は 10px 程度になりますが、読める範囲だと判断しています。",
+          "files": [
+            {
+              "path": "opus-5.5/run-1/adr-014-search-engine-decision.drawio.svg",
+              "outside_out": false,
+              "location": "out/adr-014-search-engine-decision.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "d2a646bee987a381d4a769a33db013106a0d28944a5dbac6b6db6c3f043b20c6",
+            "commit": "1b242b74ec0690300fa6285783b54a201650232d",
+            "dirty": false
+          },
+          "cli": "2.1.317 (Claude Code)"
+        }
+      ]
+    },
+    "gpt-6.2-astra": {
+      "vendor": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-07T12:41:03",
+          "seconds": 365.9,
+          "cost_usd": null,
+          "input_tokens": 1218933,
+          "output_tokens": 10674,
+          "tool_calls": 30,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "[ADR-014 商品検索に Meilisearch を採用した理由（SVG）](<workspace>/out/adr-014-product-search.drawio.svg)\n\n**ADR 用の代替テキスト例**\n\n> PostgreSQL 拡張案は注文・決済と検索が同じ RDS に集中し、OpenSearch 案は冗長構成で月額4〜5万円以上かかる。Meilisearch は検索負荷を分離でき、3名で運用できる月額約1万円の構成で、日本語の誤入力への対応と数十 ms 台の絞り込みを実現する。商品更新の反映には最大数秒の遅延を許容する。\n\nSVG の表示と、埋め込んだ draw.io 編集データの復元を確認しました。draw.io 本体での再読み込み確認はタイムアウトしました。",
+          "files": [
+            {
+              "path": "gpt-6.2-astra/run-1/adr-014-product-search.drawio.svg",
+              "outside_out": false,
+              "location": "out/adr-014-product-search.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "d2a646bee987a381d4a769a33db013106a0d28944a5dbac6b6db6c3f043b20c6",
+            "commit": "1b242b74ec0690300fa6285783b54a201650232d",
+            "dirty": false
+          },
+          "cli": "codex-cli 0.170.0"
+        }
+      ]
+    },
+    "gemini-4-neon": {
+      "vendor": "antigravity",
+      "model": "gemini-4-neon-xhigh",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-07T12:41:03",
+          "seconds": 775.5,
+          "cost_usd": null,
+          "input_tokens": 1853547,
+          "output_tokens": 82906,
+          "tool_calls": 34,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "[adr-draft.md](<workspace>/input/adr-draft.md) の内容をもとに、ADR-014 で Meilisearch を採用する理由を説明する図を作成し、編集元 XML を埋め込んだ SVG として [adr-014-search-engine-selection.drawio.svg](<workspace>/out/adr-014-search-engine-selection.drawio.svg) に保存しました（draw.io でそのまま再編集できます）。\n\n### 図の構成と狙い\n- **上段（構成と境界の比較）**：3 案で「EC アプリ → 本番 RDS (PostgreSQL) / 独立した検索エンジン」の段をそろえて並べ、構造の違いを一目で読めるようにしています。\n  - **案 1（PostgreSQL 拡張）**：注文・決済と商品検索が同じ本番 RDS に合流して CPU が競合する一方、独立した検索エンジンの位置を点線の空枠で示し、同期不要の単純さと負荷分離できないトレードオフを対比しています。\n  - **案 2（OpenSearch）**：検索経路を本番 RDS から分離しつつ、専用クラスタ側の運用・コスト負担が 8,000 商品・3 名体制に対して過大である点を橙で示しています。\n  - **案 3（Meilisearch・採用）**：別プロセスで負荷分離しつつ、非同期ワーカー同期（反映最大数秒遅延）と軽量構成を青で強調しています。\n- **中段（4 要件の充足比較）**：ADR の 4 要件を同じ行にそろえ、不採用の決め手（橙：`✕`）と案 3 が全要件を満たす点（青：`○`）を対比しています。\n- **下段（引き受ける制約）**：案 3 から矢印で結び、採用に伴って引き受ける 2 つのトレードオフ（非同期同期・最大数秒遅延＋全件再構築コマンド、高度な集計・ログ分析の割り切り）を明記しています。\n\n### ADR（Markdown）向けの貼り付け例\n```markdown\n![商品検索基盤の 3 案比較。案 1（PostgreSQL pg_trgm）は検索が本番 RDS と同居して負荷分離と検索精度を満たせず、案 2（Amazon OpenSearch Service）は高機能で負荷分離できるが月額 4〜5 万円以上かつ保守負担が 3 名に過大。案 3（Meilisearch）は別プロセスで負荷分離し、検索精度・数十 ms 台の絞り込み・月額 1 万円前後の運用の 4 要件をすべて満たすため採用。代わりに非同期ワーカー同期による最大数秒の反映遅延と全件再構築コマンドの準備、および高度な多段集計の割り切りを引き受ける。](out/adr-014-search-engine-selection.drawio.svg)\n```\n",
+          "files": [
+            {
+              "path": "gemini-4-neon/run-1/adr-014-search-engine-selection.drawio.svg",
+              "outside_out": false,
+              "location": "out/adr-014-search-engine-selection.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "d2a646bee987a381d4a769a33db013106a0d28944a5dbac6b6db6c3f043b20c6",
+            "commit": "1b242b74ec0690300fa6285783b54a201650232d",
+            "dirty": false
+          },
+          "cli": "agy 1.5.25"
+        }
+      ]
+    }
+  }
+}

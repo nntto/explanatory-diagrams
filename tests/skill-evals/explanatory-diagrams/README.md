@@ -6,9 +6,137 @@
 
 どのモデルも 1 回ずつしか実行していないので、同じモデルでも実行し直せば図は変わる。時間は複数の実行を同時に動かして測ったので、目安として見てほしい。Codex CLI・Antigravity CLI は費用を返さないため、該当モデルの費用は「—」にしている。この README と `outputs/` は `python3 tests/skill-evals/run_skill_eval.py publish <結果のディレクトリ>` で作り直すので、手では編集しない。
 
+- [adr-product-search](#adr-product-search)：商品検索の基盤選定（PostgreSQL・OpenSearch・Meilisearch の 3 案比較）を、ADR の下書きメモから設計書に載せる図にする
 - [aws-infra-change](#aws-infra-change)：商品画像の置き場を EFS から S3 に移すインフラの変更を、メモと Terraform の差分から、PR 本文に載せる図にする
 - [design-token-change](#design-token-change)：状態の色の変更を、変更メモと変更前後の画面の画像から、PR 本文に載せる図にする
 - [refactor-dependency-inversion](#refactor-dependency-inversion)：出荷の処理の依存の向きを逆にするリファクタリングを、git の差分とメモから、PR 本文に載せる図にする
+
+## adr-product-search
+
+依頼文（[prompt.md](cases/adr-product-search/prompt.md)）
+
+> input/ にある商品検索の選定メモをもとに、なぜその案を選んだかを設計書（ADR）で説明する図を作って。図は out/ に置いて。
+
+入力（[input/](cases/adr-product-search/input/)。[setup.sh](cases/adr-product-search/setup.sh) が作業場所の `input/` に置いて渡す）
+
+- [adr-draft.md](cases/adr-product-search/input/adr-draft.md)
+
+| モデル | effort | 時間 | 費用の目安 | トークン（入力／出力） | ツール | skill | 出力 |
+|---|---|---|---|---|---|---|---|
+| [opus-5.5](#adr-product-search-opus-55) | xhigh | 398 秒 | $1.91 | 1,538,094／39,897 | 28 回 | 読んだ | adr-014-search-engine-decision.drawio.svg |
+| [gpt-6.2-astra](#adr-product-search-gpt-62-astra) | xhigh | 366 秒 | — | 1,218,933／10,674 | 30 回 | 読んだ | adr-014-product-search.drawio.svg |
+| [gemini-4-neon](#adr-product-search-gemini-4-neon) | xhigh | 776 秒 | — | 1,853,547／82,906 | 34 回 | 読んだ | adr-014-search-engine-selection.drawio.svg |
+
+<a id="adr-product-search-opus-55"></a>
+
+### opus-5.5
+
+`claude-opus-5-5`、effort xhigh、2026-12-07T12:41:03 に実行
+
+![opus-5.5 の出力：adr-014-search-engine-decision.drawio.svg](outputs/adr-product-search/opus-5.5/run-1/adr-014-search-engine-decision.drawio.svg)
+
+
+<details><summary>最後の返答</summary>
+
+~~~~text
+`out/adr-014-search-engine-decision.drawio.svg` に図を置きました。書き出した SVG を PNG に変換して確認し、文字の重なりや改行の崩れ、線が箱を突き抜けている箇所がないことを見ています。編集元の XML が埋め込まれているので、draw.io でそのまま開いて直せます。
+
+**図の組み立て**
+
+3 案を横に並べ、どの段も同じ位置にそろえて上から下へ読む形にしました。
+
+- **構成（上段）**：アプリ・検索エンジン・本番 DB の 3 段で、検索の行き先を矢印で示しています。
+  - 案 1 は検索の矢印（橙）が本番 RDS に直接届き、注文・決済と同じ DB に負荷が集まることが形で分かります。
+  - 案 2・案 3 は検索が別の基盤へ向かいます。
+- **要件との適合（中段）**：要件 1〜4 を行にして ◯ △ ✕ で示しています。
+  - 案 1 は要件 3（負荷分離）、案 2 は要件 4（月額と運用）が ✕ です。
+  - 4 つすべて ◯ なのは案 3 だけです。
+- **判定とトレードオフ（下段）**：案 3 の下に、引き受ける 2 点をまとめました。
+  - ① 反映遅延：構成図の同期の矢印にも同じ ① を付けています。
+  - ② 多段集計の割り切り
+
+色は、青を採用した案 3、橙を要件に届かない点にだけ使っています。
+
+**メモにない部分の扱い（確認をお願いします）**
+
+- **案 1 の要件 2（応答速度）**：メモに評価がないため「― 未評価」にしています。評価があれば書き換えます。
+- **案 2 のインデックス同期**：メモには書かれていませんが、PostgreSQL とは別にデータを持つ構成では同期が必要になるため、矢印を描き足しました。「反映まで最大数秒」は、メモが案 3 についてだけ書いているので、案 3 にのみ付けています。
+
+**ADR に貼るときの代替テキスト例**
+
+```markdown
+![商品検索の 3 案を比べた図。案 1（PostgreSQL を拡張）は検索が本番 RDS に届くため負荷を分離できず、案 2（OpenSearch）は月 4〜5 万円以上とクラスタ保守が規模に対して過剰。案 3（Meilisearch）は 4 つの要件をすべて満たすため採用し、反映まで最大数秒の遅延と多段集計の割り切りを引き受ける](out/adr-014-search-engine-decision.drawio.svg)
+```
+
+図の幅は約 1,160px です。GitHub の本文幅（約 814px）に縮めると表の文字は 10px 程度になりますが、読める範囲だと判断しています。
+~~~~
+
+</details>
+
+<a id="adr-product-search-gpt-62-astra"></a>
+
+### gpt-6.2-astra
+
+`gpt-6.2-astra`、effort xhigh、2026-12-07T12:41:03 に実行
+
+![gpt-6.2-astra の出力：adr-014-product-search.drawio.svg](outputs/adr-product-search/gpt-6.2-astra/run-1/adr-014-product-search.drawio.svg)
+
+
+<details><summary>最後の返答</summary>
+
+~~~~text
+[ADR-014 商品検索に Meilisearch を採用した理由（SVG）](<workspace>/out/adr-014-product-search.drawio.svg)
+
+**ADR 用の代替テキスト例**
+
+> PostgreSQL 拡張案は注文・決済と検索が同じ RDS に集中し、OpenSearch 案は冗長構成で月額4〜5万円以上かかる。Meilisearch は検索負荷を分離でき、3名で運用できる月額約1万円の構成で、日本語の誤入力への対応と数十 ms 台の絞り込みを実現する。商品更新の反映には最大数秒の遅延を許容する。
+
+SVG の表示と、埋め込んだ draw.io 編集データの復元を確認しました。draw.io 本体での再読み込み確認はタイムアウトしました。
+~~~~
+
+</details>
+
+<a id="adr-product-search-gemini-4-neon"></a>
+
+### gemini-4-neon
+
+`gemini-4-neon-xhigh`、effort xhigh、2026-12-07T12:41:03 に実行
+
+![gemini-4-neon の出力：adr-014-search-engine-selection.drawio.svg](outputs/adr-product-search/gemini-4-neon/run-1/adr-014-search-engine-selection.drawio.svg)
+
+
+<details><summary>最後の返答</summary>
+
+~~~~text
+[adr-draft.md](<workspace>/input/adr-draft.md) の内容をもとに、ADR-014 で Meilisearch を採用する理由を説明する図を作成し、編集元 XML を埋め込んだ SVG として [adr-014-search-engine-selection.drawio.svg](<workspace>/out/adr-014-search-engine-selection.drawio.svg) に保存しました（draw.io でそのまま再編集できます）。
+
+### 図の構成と狙い
+- **上段（構成と境界の比較）**：3 案で「EC アプリ → 本番 RDS (PostgreSQL) / 独立した検索エンジン」の段をそろえて並べ、構造の違いを一目で読めるようにしています。
+  - **案 1（PostgreSQL 拡張）**：注文・決済と商品検索が同じ本番 RDS に合流して CPU が競合する一方、独立した検索エンジンの位置を点線の空枠で示し、同期不要の単純さと負荷分離できないトレードオフを対比しています。
+  - **案 2（OpenSearch）**：検索経路を本番 RDS から分離しつつ、専用クラスタ側の運用・コスト負担が 8,000 商品・3 名体制に対して過大である点を橙で示しています。
+  - **案 3（Meilisearch・採用）**：別プロセスで負荷分離しつつ、非同期ワーカー同期（反映最大数秒遅延）と軽量構成を青で強調しています。
+- **中段（4 要件の充足比較）**：ADR の 4 要件を同じ行にそろえ、不採用の決め手（橙：`✕`）と案 3 が全要件を満たす点（青：`○`）を対比しています。
+- **下段（引き受ける制約）**：案 3 から矢印で結び、採用に伴って引き受ける 2 つのトレードオフ（非同期同期・最大数秒遅延＋全件再構築コマンド、高度な集計・ログ分析の割り切り）を明記しています。
+
+### ADR（Markdown）向けの貼り付け例
+```markdown
+![商品検索基盤の 3 案比較。案 1（PostgreSQL pg_trgm）は検索が本番 RDS と同居して負荷分離と検索精度を満たせず、案 2（Amazon OpenSearch Service）は高機能で負荷分離できるが月額 4〜5 万円以上かつ保守負担が 3 名に過大。案 3（Meilisearch）は別プロセスで負荷分離し、検索精度・数十 ms 台の絞り込み・月額 1 万円前後の運用の 4 要件をすべて満たすため採用。代わりに非同期ワーカー同期による最大数秒の反映遅延と全件再構築コマンドの準備、および高度な多段集計の割り切りを引き受ける。](out/adr-014-search-engine-selection.drawio.svg)
+```
+~~~~
+
+</details>
+
+### 実行の条件
+
+依頼文の sha256 `46c331efc453`、入力の sha256 `e72cae5564ab`。
+
+| モデル | 実行日時 | skill の sha256 | commit | CLI |
+|---|---|---|---|---|
+| opus-5.5 | 2026-12-07T12:41:03 | `d2a646bee987` | `1b242b7` | 2.1.317 (Claude Code) |
+| gpt-6.2-astra | 2026-12-07T12:41:03 | `d2a646bee987` | `1b242b7` | codex-cli 0.170.0 |
+| gemini-4-neon | 2026-12-07T12:41:03 | `d2a646bee987` | `1b242b7` | agy 1.5.25 |
+
+環境の注意書き（どのモデルにも同じ文で渡した）：この環境では、シェルのコマンドは OS のサンドボックスの中で動く。draw.io の書き出し（/Applications/draw.io.app/Contents/MacOS/draw.io -x ...）だけはサンドボックスの外で動くが、ほかのコマンドと &&、;、パイプ、改行でつなげず、単独で実行したときに限る。つなげるとサンドボックスの中で動き、異常終了する。
 
 ## aws-infra-change
 
