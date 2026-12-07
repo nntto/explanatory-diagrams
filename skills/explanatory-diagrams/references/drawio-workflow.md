@@ -1,9 +1,5 @@
 # draw.io での画像の取り込み・書き出し・確認
 
-## 既存図の再利用・引用
-
-既存図を使う場合は出典 URL・図番号・利用条件・加工内容を明記する（CC BY 4.0 は著作者・題名・出典 URL・ライセンス名と URL・改変内容を記載）。許諾のない著作物を引用する場合は、引用部分を枠と見出しで自分の説明と明確に区別し、元の図自体は改変せず最小限の範囲にとどめる。
-
 ## 画像の埋め込み
 
 画像は `data:image/png,<base64>` として XML に埋め込む（外部参照にしない）。
@@ -31,7 +27,7 @@
 - `-e`（XML 埋め込み）、`--embed-svg-fonts false`（文字の PNG 化防止）、`background="#ffffff"` と `--theme light`（ダークモード対策）はすべて必須。
 - PNG は `-f png -e -s 2 -b 20 --theme light`、PDF は `-f pdf -e --crop -b 20 --theme light` で書き出す。GitHub PR 本文・Issue コメントなど添付 SVG の `<foreignObject>` 内日本語が除去される媒体へ貼る場合は、この `.drawio.png` を使う。
 
-## 目視確認と既存図の編集
+## 目視確認と図の再編集
 
 2 倍解像度の確認用 PNG を書き出し、画像読み取りツールで見た目を確認する（macOS Quick Look は端が切れるため使わない）。
 

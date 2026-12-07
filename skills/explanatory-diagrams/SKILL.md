@@ -5,22 +5,22 @@ description: "Explains changes and systems with diagrams: before/after compariso
 
 # 図解で説明する
 
-文章・箇条書き・表より空間配置のほうが関係や差分が速く正確に伝わる場面で、draw.io の図（編集元 XML を埋め込んだ `.drawio.svg`）を作る。公表済みの技術や実画面は、既存図の引用や PNG 埋め込みも候補に入れる（画像生成が必要な場合は対応ツール・スキルを使う）。
+文章・箇条書き・表より空間配置のほうが関係や差分が速く正確に伝わる場面で、draw.io の図（編集元 XML を埋め込んだ `.drawio.svg`）を作る。実画面は PNG 埋め込みも候補に入れる（画像生成が必要な場合は対応ツール・スキルを使う）。
 
 ## 基本原則
 
 - **構造と形で語る（文章カード禁止）**：箱の中に句点（`。`）入りの説明文や要約文を並べず、ラベルは短い名詞句・動詞句にとどめる。描く前に専門用語やファイル名を外した平易な輪郭（前はどう困っていて後どうなるか）を固め、包含（囲み）・整列・矢印・画面モック・シーケンス・紙面レイアウトなど形そのものから変化が読める図にする。
-- **1 枚 1 主題（主題ごとに複数枚へ分ける）**：関連する変化（例：1 つのリファクタリングにおける本番の依存変化とテスト差し替え境界）は共通の段・列にそろえて 1 枚に収める一方、独立した複数 PR や軸の異なる主題（全体配置と個別画面の動き等）は無理に 1 枚へ詰め込まず複数枚へ分ける。今の変更・後続予定・対象外を混ぜない。
+- **今の変更・後続予定・対象外を混ぜない**：この変更で実際に動く経路（実線）と、後続予定の経路（破線＋直接ラベル）や対象外を明確に区別する。
 - **図法と表現は手本から借りる**：`samples/` は固定テンプレートではなく表現の引き出し（一覧は [samples/README.md](samples/README.md)）。作法と根拠は [practices/README.md](practices/README.md)、配色・線・サイズは [references/drawio-style.md](references/drawio-style.md)、アセット仕様は [references/drawio-assets.md](references/drawio-assets.md) を参照する。
 
 ## 画像を埋め込む場面
 
-画面の前後比較や既存資料との対応など、実物を見せたほうが正確な場面では、必要範囲だけ切り出した PNG を `data:image/png,<base64>` で埋め込み、枠・番号・対比表で結ぶ（機密情報はマスクする）。詳細は [references/drawio-workflow.md](references/drawio-workflow.md) に従う。
+画面の前後比較など、実物を見せたほうが正確な場面では、必要範囲だけ切り出した PNG を `data:image/png,<base64>` で埋め込み、枠・番号・対比表で結ぶ（機密情報はマスクする）。詳細は [references/drawio-workflow.md](references/drawio-workflow.md) に従う。
 
 ## 手順
 
 1. **事実を固める**：差分・コード・資料から要素名・個数の変化・依存の向き・設定値を裏付け、構造と配置を決める。
-2. **XML を組む**：`<mxGraphModel background="#ffffff">` を使い、子要素を持つコンテナには `verticalAlign=top` を指定する。
+2. **XML を組む**：`<mxGraphModel background="#ffffff">` を使う。
 3. **書き出す**：`draw.io -x -f svg -e -b 20 --embed-svg-fonts false --theme light` を**他のコマンドと連結せず単独で**実行する（サンドボックス環境での異常終了防止）。GitHub PR 本文・Issue コメントなど `<foreignObject>` 内の文字が欠落する媒体へ貼る場合は、編集元 XML 埋め込み済みの 2 倍解像度 PNG（`draw.io -x -f png -e -s 2 -b 20 --theme light`）も書き出す。
 4. **目視で仕上げる**：`draw.io -x -f png -s 2 -b 20 --theme light` で確認用 PNG を書き出して画像読み取りツールで確認し、重なり・改行崩れ・線の貫通・`html=1` 漏れの `<br>` やバッククォート露出・PR 表示幅（約 814px）での読みにくさ・文章カード化（精読しないと変化が分からない状態）を直して再出力する。確認後、中間の `.drawio` と一時 PNG を削除する。
 5. **言語と alt テキスト**：図中の文言と返答は対象文書の言語に合わせ、Markdown/PR 向けの代替テキスト例を添える。
