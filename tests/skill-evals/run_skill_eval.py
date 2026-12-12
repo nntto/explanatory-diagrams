@@ -160,6 +160,19 @@ def codex_command(model: dict, prompt: str, workspace: Path, home: Path) -> tupl
            "--skip-git-repo-check", "--ephemeral", "--json",
            "-C", str(workspace), "--sandbox", "workspace-write", prompt]
     env = {**os.environ, "HOME": str(home.parent), "CODEX_HOME": str(home)}
+    if sys.platform == "darwin":
+        # 一時 HOME にはログインキーチェーンがない。評価用 zsh での書き出しだけ
+        # Electron のキーチェーンとプロファイルを隔離し、普段の draw.io には触れない。
+        zsh_dir = Path(tempfile.mkdtemp(prefix="eval-zsh-", dir=home.parent))
+        (zsh_dir / ".zshenv").write_text("""\
+function /Applications/draw.io.app/Contents/MacOS/draw.io {
+    if [[ $1 == -x || $1 == --export ]]; then
+        set -- "$@" --use-mock-keychain "--user-data-dir=$HOME/drawio-profile"
+    fi
+    command /Applications/draw.io.app/Contents/MacOS/draw.io "$@"
+}
+""")
+        env["ZDOTDIR"] = str(zsh_dir)
     return cmd, env
 
 
