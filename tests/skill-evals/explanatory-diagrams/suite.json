@@ -18,6 +18,7 @@
     {"id": "sonnet-5.5", "vendor": "claude", "model": "claude-sonnet-5-5", "effort": "xhigh"},
     {"id": "haiku-5.5", "vendor": "claude", "model": "claude-haiku-5-5", "effort": "xhigh"},
     {"id": "fable-5.2", "vendor": "claude", "model": "claude-fable-5-2", "effort": "xhigh"},
+    {"id": "gpt-6.3-astra", "vendor": "codex", "model": "gpt-6.3-astra", "effort": "xhigh"},
     {"id": "gpt-6.2-astra", "vendor": "codex", "model": "gpt-6.2-astra", "effort": "xhigh"},
     {"id": "gpt-6.2-sol", "vendor": "codex", "model": "gpt-6.2-sol", "effort": "xhigh"},
     {"id": "gemini-4-neon", "vendor": "antigravity", "model": "gemini-4-neon-xhigh", "effort": "xhigh"},
