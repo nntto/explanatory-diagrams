@@ -2,6 +2,9 @@
   "skill": "skills/explanatory-diagrams",
   "drawio": "/Applications/draw.io.app/Contents/MacOS/draw.io",
   "cases": {
+    "bus-stops": {
+      "references": ["practices/spatial-alignment/library-hours.drawio.svg"]
+    },
     "design-token-change": {
       "references": ["samples/design-before-after/design-before-after.drawio.svg"]
     },
