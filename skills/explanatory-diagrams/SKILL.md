@@ -10,6 +10,7 @@ description: "Explains changes and systems with diagrams: before/after compariso
 ## 基本原則
 
 - **構造と形で語る（文章カード禁止）**：箱の中に句点（`。`）入りの説明文や要約文を並べず、ラベルは短い名詞句・動詞句にとどめる。描く前に専門用語やファイル名を外した平易な輪郭（前はどう困っていて後どうなるか）を固め、包含（囲み）・整列・矢印・画面モック・シーケンス・紙面レイアウトなど形そのものから変化が読める図にする。
+- **読み手の問いに図で答える**　読み手がすでに知っていることを手がかりに、知りたいことを図から直接判断できるようにする。答えを出すために、図のあちこちから情報を拾い集めて頭の中で組み直す必要がないかを確かめる。[二つの問いで読み比べる権限表の例](practices/permission-axes/README.md)
 - **今の変更・後続予定・対象外を混ぜない**：この変更で実際に動く経路（実線）と、後続予定の経路（破線＋直接ラベル）や対象外を明確に区別する。
 - **図法と表現は手本から借りる**：`samples/` は固定テンプレートではなく表現の引き出し（一覧は [samples/README.md](samples/README.md)）。作法と根拠は [practices/README.md](practices/README.md)、配色・線・サイズは [references/drawio-style.md](references/drawio-style.md)、アセット仕様は [references/drawio-assets.md](references/drawio-assets.md) を参照する。
 
