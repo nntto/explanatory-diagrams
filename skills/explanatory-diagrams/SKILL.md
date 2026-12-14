@@ -10,7 +10,7 @@ description: "Explains changes and systems with diagrams: before/after compariso
 ## 基本原則
 
 - **構造と形で語る（文章カード禁止）**：箱の中に句点（`。`）入りの説明文や要約文を並べず、ラベルは短い名詞句・動詞句にとどめる。描く前に専門用語やファイル名を外した平易な輪郭（前はどう困っていて後どうなるか）を固め、包含（囲み）・整列・矢印・画面モック・シーケンス・紙面レイアウトなど形そのものから変化が読める図にする。
-- **読み手が比べたい条件を配置で示す**　同じ名前や条件を繰り返し読んで判断する箇所では、共通点や違いが見出し・整列・囲みから分かるようにする。たとえば権限表で、役割と文書の作成者は別々の条件になる。[同じ権限を二通りに表した例](practices/permission-axes/README.md)
+- **読み手の問いに図で答える**　読み手はすでに何を知っていて、図を見て何を判断したいのか。図のあちこちから情報を拾い集めて頭の中で組み直さなくても、その問いに答えられるかを確かめる。[同じ権限でも、知りたいことによって読みやすい表が変わる例](practices/permission-axes/README.md)
 - **今の変更・後続予定・対象外を混ぜない**：この変更で実際に動く経路（実線）と、後続予定の経路（破線＋直接ラベル）や対象外を明確に区別する。
 - **図法と表現は手本から借りる**：`samples/` は固定テンプレートではなく表現の引き出し（一覧は [samples/README.md](samples/README.md)）。作法と根拠は [practices/README.md](practices/README.md)、配色・線・サイズは [references/drawio-style.md](references/drawio-style.md)、アセット仕様は [references/drawio-assets.md](references/drawio-assets.md) を参照する。
 
