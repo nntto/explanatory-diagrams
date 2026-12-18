@@ -2,7 +2,7 @@
 
 スキル本体やサンプルの改訂ごとに、同じ 3 ケースでの出力品質・所要時間・費用・ツール呼び出し回数の推移を記録する。
 
-- 最新の 9 モデル公開出力一覧：[README.md](README.md)
+- [10 モデルの出力を比較する](README.md)
 
 ## 同じプロンプトでの歴代出力を見比べる
 
@@ -13,6 +13,20 @@
 | `aws-infra-change` | 商品画像の保存・配信を EFS から S3＋CloudFront へ移行する AWS 構成図 | [歴代出力を比較する](history/aws-infra-change.md) |
 | `design-token-change` | 管理画面の状態色（成功・警告・エラー）変更の画面比較＋トークン表 | [歴代出力を比較する](history/design-token-change.md) |
 | `refactor-dependency-inversion` | 出荷処理から外部 SDK 3 種の直接依存を外すリファクタリング前後比較 | [歴代出力を比較する](history/refactor-dependency-inversion.md) |
+
+---
+
+## 2026-12-12 — GPT-6.3-Astra を追加
+
+12 月 6 日の 9 モデルと同じスキル（`26d94d6`、SHA-256 `d2a646bee987`）、依頼文、入力資料で、`gpt-6.3-astra`（`xhigh`）を各ケース 1 回ずつ並列で実行した。既存の 9 モデルの結果はそのまま残した。
+
+下表の時間は各ケースの所要時間。GPT-6.2-Astra は Codex CLI `0.170.0`、GPT-6.3-Astra は `0.177.1` で実行したため、時間差には実行環境の違いも含まれうる。
+
+| ケース | GPT-6.2-Astra | GPT-6.3-Astra | GPT-6.3-Astra の出力 |
+|---|---:|---:|---|
+| 商品画像の保存と配信 | 492.1 秒 | 417.5 秒 | [図を開く](outputs/aws-infra-change/gpt-6.3-astra/run-1/product-images.drawio.svg) |
+| 管理画面の状態色 | 332.1 秒 | 555.4 秒 | [図を開く](outputs/design-token-change/gpt-6.3-astra/run-1/status-colors.drawio.svg) |
+| 出荷処理の依存関係 | 307.4 秒 | 352.6 秒 | [図を開く](outputs/refactor-dependency-inversion/gpt-6.3-astra/run-1/shipping-ports.drawio.svg) |
 
 ---
 

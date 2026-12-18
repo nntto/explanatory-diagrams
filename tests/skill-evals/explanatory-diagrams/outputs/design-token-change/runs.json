@@ -333,6 +333,42 @@
           "cli": "agy 1.5.25"
         }
       ]
+    },
+    "gpt-6.3-astra": {
+      "vendor": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-12T11:06:12",
+          "seconds": 555.4,
+          "cost_usd": null,
+          "input_tokens": 1445878,
+          "output_tokens": 18522,
+          "tool_calls": 24,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "[PR 本文用の比較図を作成しました](./out/status-colors.drawio.svg)。\n\n注文一覧とお届け先の編集画面を変更前後で並べ、5 つのトークンの色見本と対応づけています。入力値はマスク済みです。SVG は draw.io で再編集できます。\n\n**PR 本文への貼り付け例**\n\n```markdown\n![成功・警告・エラーを店の主色になじむ配色に変更。「出荷待ち」の青は維持](out/status-colors.drawio.svg)\n```",
+          "files": [
+            {
+              "path": "gpt-6.3-astra/run-1/status-colors.drawio.svg",
+              "outside_out": false,
+              "location": "out/status-colors.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "d2a646bee987a381d4a769a33db013106a0d28944a5dbac6b6db6c3f043b20c6",
+            "commit": "26d94d63f49c628147af7c2987d8d0f75045d7fd",
+            "dirty": false
+          },
+          "cli": "codex-cli 0.177.1"
+        }
+      ]
     }
   }
 }

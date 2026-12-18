@@ -327,6 +327,42 @@
           "cli": "agy 1.5.25"
         }
       ]
+    },
+    "gpt-6.3-astra": {
+      "vendor": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-12T11:06:12",
+          "seconds": 417.5,
+          "cost_usd": null,
+          "input_tokens": 935464,
+          "output_tokens": 14372,
+          "tool_calls": 18,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "[PR 本文用の構成変更図](out/product-images.drawio.svg) を作成しました。\n\n変更前後を上下に並べ、以下の差分を示しています。\n\n- EFS の廃止と S3 への直接アップロード\n- Lambda によるサムネイル生成と CloudFront 配信\n- ALB のタイムアウト短縮と ECS のメモリ削減\n\nAPI の実装変更が別 PR であることも明記しました。draw.io で再編集できる SVG 形式で、PR 本文幅での視認性も確認済みです。\n\n**PR 用の代替テキスト例**\n\n> 商品画像の保存・配信を、API と EFS を経由する構成から、S3 への直接アップロードと CloudFront 配信に変更する構成比較図。",
+          "files": [
+            {
+              "path": "gpt-6.3-astra/run-1/product-images.drawio.svg",
+              "outside_out": false,
+              "location": "out/product-images.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "d2a646bee987a381d4a769a33db013106a0d28944a5dbac6b6db6c3f043b20c6",
+            "commit": "26d94d63f49c628147af7c2987d8d0f75045d7fd",
+            "dirty": false
+          },
+          "cli": "codex-cli 0.177.1"
+        }
+      ]
     }
   }
 }

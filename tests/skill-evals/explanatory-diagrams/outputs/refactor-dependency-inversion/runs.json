@@ -327,6 +327,42 @@
           "cli": "agy 1.5.25"
         }
       ]
+    },
+    "gpt-6.3-astra": {
+      "vendor": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "runs": [
+        {
+          "run": 1,
+          "started_at": "2026-12-12T11:06:12",
+          "seconds": 352.6,
+          "cost_usd": null,
+          "input_tokens": 1350634,
+          "output_tokens": 11674,
+          "tool_calls": 22,
+          "skill_used": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "errors": [],
+          "final_message": "PR 本文用の図を作成しました。\n\n**[出荷処理のリファクタリング図（SVG）](./out/shipping-ports.drawio.svg)**\n\n`main` と現在のブランチを上下で比較し、SDK への直接依存の解消、本番用の実装、テストの差し替え先の変化を1枚にまとめています。\n\ndraw.io で再編集でき、PR 本文の表示幅でも確認済みです。\n\n**代替テキスト例**\n\n> 出荷処理が3つのSDKを直接呼び出す構造から、インターフェースを介して本番用とテスト用の実装を切り替えられる構造への変更。",
+          "files": [
+            {
+              "path": "gpt-6.3-astra/run-1/shipping-ports.drawio.svg",
+              "outside_out": false,
+              "location": "out/shipping-ports.drawio.svg",
+              "same_as_template": null
+            }
+          ],
+          "skill": {
+            "path": "skills/explanatory-diagrams",
+            "sha256": "d2a646bee987a381d4a769a33db013106a0d28944a5dbac6b6db6c3f043b20c6",
+            "commit": "26d94d63f49c628147af7c2987d8d0f75045d7fd",
+            "dirty": false
+          },
+          "cli": "codex-cli 0.177.1"
+        }
+      ]
     }
   }
 }
